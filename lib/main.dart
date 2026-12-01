@@ -155,11 +155,16 @@ class _HomeScreenState extends State<HomeScreen> {
       'closeBtn': 'Close',
       'quizTitle': 'Quick Career Interest Quiz',
       'quizSubtitle': 'Answer 4 short questions to find the best-fit fields for you.',
+      'quizDisclaimer':
+          'Guidance note: This quick quiz is a self-reflection tool inspired by general career frameworks (such as RIASEC interest themes, O*NET exploration concepts, and NCDA guidance principles). It is not a clinical or official career assessment.',
       'questionOf': 'Question',
       'ofWord': 'of',
       'recommendedTitle': 'Recommended Fields & Majors For You',
       'applyFilter': 'Show Matching Majors',
       'retakeQuiz': 'Retake Quiz',
+      'sourcesTitle': 'References & Methodology',
+      'sourcesBody':
+          'Career tracks and quiz prompts are organized for educational exploration using general career guidance frameworks, including Holland’s RIASEC interest model, O*NET occupational exploration concepts, and NCDA career guidance standards.',
     },
     AppLang.ar: {
       'header': 'CareerMap | خارطة المسار المهني',
@@ -179,11 +184,16 @@ class _HomeScreenState extends State<HomeScreen> {
       'closeBtn': 'إغلاق',
       'quizTitle': 'اختبار الميول المهنية السريع',
       'quizSubtitle': 'أجب عن 4 أسئلة قصيرة لاكتشاف المجالات والتخصصات الأنسب لك.',
+      'quizDisclaimer':
+          'تنويه استرشادي: هذا الاختبار أداة تأمل واستكشاف أولية مستلهمة من أطر إرشاد مهني عامة (مثل أنماط الاهتمام RIASEC ومفاهيم استكشاف المهن في O*NET ومعايير NCDA)، وليس تقييماً نفسياً أو تشخيصاً مهنياً رسمياً.',
       'questionOf': 'السؤال',
       'ofWord': 'من',
       'recommendedTitle': 'المجالات والتخصصات المقترحة لك',
       'applyFilter': 'عرض التخصصات المطابقة',
       'retakeQuiz': 'إعادة الاختبار',
+      'sourcesTitle': 'المرجعيات والمنهجية',
+      'sourcesBody':
+          'يُنظّم محتوى التخصصات والاختبار لأغراض استكشافية وتعليمية بالاستناد إلى أطر إرشاد مهني عامة، منها نموذج هولاند للميول (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA).',
     },
     AppLang.es: {
       'header': 'CareerMap | Guía de Carrera',
@@ -203,11 +213,16 @@ class _HomeScreenState extends State<HomeScreen> {
       'closeBtn': 'Cerrar',
       'quizTitle': 'Test Rápido de Intereses',
       'quizSubtitle': 'Responde 4 preguntas breves para descubrir tus áreas ideales.',
+      'quizDisclaimer':
+          'Nota orientativa: Este test rápido es una herramienta de reflexión inicial inspirada en marcos generales de orientación (como el modelo RIASEC, conceptos de exploración ocupacional de O*NET y principios de NCDA). No sustituye una evaluación profesional oficial.',
       'questionOf': 'Pregunta',
       'ofWord': 'de',
       'recommendedTitle': 'Áreas y Carreras Recomendadas Para Ti',
       'applyFilter': 'Ver Carreras Coincidentes',
       'retakeQuiz': 'Repetir Test',
+      'sourcesTitle': 'Referencias y Metodología',
+      'sourcesBody':
+          'Las áreas y preguntas se organizan con fines educativos y exploratorios a partir de marcos generales de orientación profesional, incluyendo RIASEC, O*NET y estándares de NCDA.',
     },
     AppLang.fr: {
       'header': 'CareerMap | Guide d’Orientation',
@@ -227,11 +242,16 @@ class _HomeScreenState extends State<HomeScreen> {
       'closeBtn': 'Fermer',
       'quizTitle': 'Quiz Rapide d’Orientation',
       'quizSubtitle': 'Répondez à 4 questions courtes pour découvrir vos domaines idéaux.',
+      'quizDisclaimer':
+          'Note d’orientation : Ce quiz rapide est un outil d’exploration inspiré de cadres généraux d’orientation (modèle RIASEC, notions d’exploration O*NET et repères NCDA). Il ne remplace pas un bilan ou conseil professionnel officiel.',
       'questionOf': 'Question',
       'ofWord': 'sur',
       'recommendedTitle': 'Domaines et Filières Recommandés Pour Vous',
       'applyFilter': 'Afficher les Filières',
       'retakeQuiz': 'Recommencer',
+      'sourcesTitle': 'Références et Méthodologie',
+      'sourcesBody':
+          'Les filières et questions sont structurées à des fins éducatives à partir de cadres généraux d’orientation professionnelle, notamment RIASEC, O*NET et les repères de la NCDA.',
     },
   };
 
@@ -1045,7 +1065,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                 value: (stepIndex + 1) / quizQuestions.length,
                                 borderRadius: BorderRadius.circular(8),
                               ),
-                              const SizedBox(height: 16),
+                              const SizedBox(height: 10),
+                              Text(
+                                t['quizDisclaimer']!,
+                                style: TextStyle(
+                                  color: Colors.blueGrey.shade600,
+                                  fontSize: 12,
+                                  height: 1.4,
+                                ),
+                              ),
+                              const SizedBox(height: 14),
                               Text(
                                 quizQuestions[stepIndex].question[lang]!,
                                 style: const TextStyle(
@@ -1129,6 +1158,15 @@ class _HomeScreenState extends State<HomeScreen> {
                                     item.careers[lang]!.join(' • '),
                                     style: const TextStyle(fontSize: 12),
                                   ),
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              Text(
+                                t['quizDisclaimer']!,
+                                style: TextStyle(
+                                  color: Colors.blueGrey.shade600,
+                                  fontSize: 12,
+                                  height: 1.4,
                                 ),
                               ),
                             ],
@@ -1585,6 +1623,45 @@ class _HomeScreenState extends State<HomeScreen> {
                     ),
                   );
                 }),
+              const SizedBox(height: 16),
+              Container(
+                padding: const EdgeInsets.all(20),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: Colors.blueGrey.shade100),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.menu_book_outlined,
+                            size: 18, color: Color(0xFF1E3A8A)),
+                        const SizedBox(width: 8),
+                        Text(
+                          t['sourcesTitle']!,
+                          style: const TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.bold,
+                            color: Color(0xFF1E3A8A),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      t['sourcesBody']!,
+                      style: TextStyle(
+                        fontSize: 13.5,
+                        height: 1.55,
+                        color: Colors.blueGrey.shade700,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 12),
             ],
           ),
         ),

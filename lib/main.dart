@@ -147,11 +147,11 @@ class _HomeScreenState extends State<HomeScreen> {
       'selectInterest': 'Select your area of interest:',
       'skillsLabel': 'Key Skills Required:',
       'careersLabel': 'Career Paths:',
-      'resultsCount': 'Majors found:',
+      'resultsCount': 'Majors & tracks found:',
       'noResults': 'No matching majors found. Try another keyword or category.',
       'viewDetails': 'View Details & Advice',
-      'coursesLabel': 'Sample University Courses',
-      'adviceLabel': 'Pre-University Advice',
+      'coursesLabel': 'Sample University Courses & Modules',
+      'adviceLabel': 'Pre-Study & Practical Advice',
       'closeBtn': 'Close',
       'quizTitle': 'Quick Career Interest Quiz',
       'quizSubtitle': 'Answer 4 short questions to find the best-fit fields for you.',
@@ -176,11 +176,11 @@ class _HomeScreenState extends State<HomeScreen> {
       'selectInterest': 'اختر مجال اهتمامك:',
       'skillsLabel': 'أهم المهارات المطلوبة:',
       'careersLabel': 'المسارات الوظيفية:',
-      'resultsCount': 'عدد التخصصات:',
+      'resultsCount': 'عدد التخصصات والمسارات:',
       'noResults': 'لا توجد تخصصات مطابقة لبحثك. جرّب كلمة أخرى أو قسماً مختلفاً.',
       'viewDetails': 'عرض التفاصيل والنصائح',
-      'coursesLabel': 'مواد دراسية نموذجية',
-      'adviceLabel': 'نصيحة قبل دخول الجامعة',
+      'coursesLabel': 'مواد دراسية ومحاور أساسية نموذجية',
+      'adviceLabel': 'نصيحة قبل البداية',
       'closeBtn': 'إغلاق',
       'quizTitle': 'اختبار الميول المهنية السريع',
       'quizSubtitle': 'أجب عن 4 أسئلة قصيرة لاكتشاف المجالات والتخصصات الأنسب لك.',
@@ -205,11 +205,11 @@ class _HomeScreenState extends State<HomeScreen> {
       'selectInterest': 'Selecciona tu área de interés:',
       'skillsLabel': 'Habilidades Clave Requeridas:',
       'careersLabel': 'Salidas Profesionales:',
-      'resultsCount': 'Carreras encontradas:',
+      'resultsCount': 'Carreras y áreas encontradas:',
       'noResults': 'No se encontraron carreras. Prueba otra palabra clave o categoría.',
       'viewDetails': 'Ver Detalles y Consejos',
-      'coursesLabel': 'Asignaturas Universitarias Típicas',
-      'adviceLabel': 'Consejo Antes de la Universidad',
+      'coursesLabel': 'Asignaturas y Módulos Típicos',
+      'adviceLabel': 'Consejo Antes de Empezar',
       'closeBtn': 'Cerrar',
       'quizTitle': 'Test Rápido de Intereses',
       'quizSubtitle': 'Responde 4 preguntas breves para descubrir tus áreas ideales.',
@@ -237,8 +237,8 @@ class _HomeScreenState extends State<HomeScreen> {
       'resultsCount': 'Filières trouvées :',
       'noResults': 'Aucune filière trouvée. Essayez un autre mot-clé ou domaine.',
       'viewDetails': 'Voir Détails & Conseils',
-      'coursesLabel': 'Cours Universitaires Types',
-      'adviceLabel': 'Conseil Avant l’Université',
+      'coursesLabel': 'Cours et Modules Types',
+      'adviceLabel': 'Conseil Avant de Commencer',
       'closeBtn': 'Fermer',
       'quizTitle': 'Quiz Rapide d’Orientation',
       'quizSubtitle': 'Répondez à 4 questions courtes pour découvrir vos domaines idéaux.',
@@ -303,10 +303,28 @@ class _HomeScreenState extends State<HomeScreen> {
         QuizOption(
           categoryKey: 'design',
           text: {
-            AppLang.en: 'Crafting visual experiences, interfaces, and creative media',
-            AppLang.ar: 'تصميم التجارب البصرية والواجهات والمحتوى الإبداعي',
-            AppLang.es: 'Crear experiencias visuales, interfaces y medios creativos',
-            AppLang.fr: 'Concevoir des expériences visuelles, interfaces et médias créatifs',
+            AppLang.en: 'Crafting digital experiences, interfaces, and creative media',
+            AppLang.ar: 'تصميم التجارب الرقمية والواجهات والمحتوى الإعلامي الإبداعي',
+            AppLang.es: 'Crear experiencias digitales, interfaces y medios creativos',
+            AppLang.fr: 'Concevoir des expériences numériques, interfaces et médias',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'humanities',
+          text: {
+            AppLang.en: 'Exploring languages, literature, human behavior, or teaching',
+            AppLang.ar: 'استكشاف اللغات والأدب والسلوك البشري أو التعليم والتربية',
+            AppLang.es: 'Explorar idiomas, literatura, conducta humana o docencia',
+            AppLang.fr: 'Explorer langues, littérature, psychologie, sociologie ou enseignement',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'crafts_agri',
+          text: {
+            AppLang.en: 'Hands-on arts, carpentry, electrical/plumbing, sewing, or farming',
+            AppLang.ar: 'الفنون، النجارة، الكهرباء والسباكة، الخياطة، أو الزراعة والبيئة',
+            AppLang.es: 'Artes, carpintería, electricidad, fontanería, costura o agricultura',
+            AppLang.fr: 'Arts, menuiserie, électricité, plomberie, couture ou agriculture',
           },
         ),
       ],
@@ -322,7 +340,7 @@ class _HomeScreenState extends State<HomeScreen> {
         QuizOption(
           categoryKey: 'tech',
           text: {
-            AppLang.en: 'Tech labs, remote/hybrid teams, and fast-evolving digital spaces',
+            AppLang.en: 'Tech labs, remote/hybrid teams, and digital spaces',
             AppLang.ar: 'مختبرات التقنية وفرق العمل الرقمية والبيئات المتجددة',
             AppLang.es: 'Entornos tecnológicos, equipos digitales y en evolución',
             AppLang.fr: 'Environnements tech, équipes numériques et innovants',
@@ -358,10 +376,28 @@ class _HomeScreenState extends State<HomeScreen> {
         QuizOption(
           categoryKey: 'design',
           text: {
-            AppLang.en: 'Creative studios collaborating with designers, writers, and product builders',
-            AppLang.ar: 'استوديوهات إبداعية بالتعاون مع مصممي ومنتجي المحتوى',
-            AppLang.es: 'Estudios creativos colaborando en diseño y producto',
-            AppLang.fr: 'Studios créatifs en collaboration design et produit',
+            AppLang.en: 'Creative studios collaborating with product and media teams',
+            AppLang.ar: 'استوديوهات رقمية وإعلامية بالتعاون مع فرق المنتجات والمحتوى',
+            AppLang.es: 'Estudios creativos colaborando en diseño y medios',
+            AppLang.fr: 'Studios créatifs en collaboration design et médias',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'humanities',
+          text: {
+            AppLang.en: 'Schools, universities, cultural centers, or community initiatives',
+            AppLang.ar: 'المدارس والجامعات والمراكز الثقافية والمبادرات المجتمعية',
+            AppLang.es: 'Escuelas, universidades, centros culturales o entornos sociales',
+            AppLang.fr: 'Écoles, universités, centres culturels ou milieux sociaux',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'crafts_agri',
+          text: {
+            AppLang.en: 'Workshops, art studios, field sites, farms, or greenhouses',
+            AppLang.ar: 'الورش الفنية والحرفية، المواقع الميدانية، المزارع، أو البيوت المحمية',
+            AppLang.es: 'Talleres, estudios de arte, obras o campos agrícolas',
+            AppLang.fr: 'Ateliers, studios d’art, chantiers ou exploitations agricoles',
           },
         ),
       ],
@@ -414,9 +450,27 @@ class _HomeScreenState extends State<HomeScreen> {
           categoryKey: 'design',
           text: {
             AppLang.en: 'Visual imagination, empathy for users, and storytelling',
-            AppLang.ar: 'الخيال البصري، فهم احتياجات المستخدم، والسرد الإبداعي',
+            AppLang.ar: 'الخيال البصري، فهم احتياجات المستخدم، والسرد الرقمي',
             AppLang.es: 'Imaginación visual, empatía con el usuario y narrativa',
             AppLang.fr: 'Imagination visuelle, empathie utilisateur et narration',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'humanities',
+          text: {
+            AppLang.en: 'Expressive communication, critical reading, and understanding people',
+            AppLang.ar: 'القدرة على التعبير والقراءة النقدية وفهم الناس والمجتمع',
+            AppLang.es: 'Comunicación expresiva, lectura crítica y comprensión social',
+            AppLang.fr: 'Expression claire, lecture critique et écoute humaine',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'crafts_agri',
+          text: {
+            AppLang.en: 'Manual dexterity, artistic sense, safety care, and patience with nature',
+            AppLang.ar: 'المهارة اليدوية، الحس الفني، مراعاة السلامة، والصبر مع الطبيعة',
+            AppLang.es: 'Destreza manual, sensibilidad artística y cuidado del entorno',
+            AppLang.fr: 'Dextérité manuelle, sens artistique et soin du vivant',
           },
         ),
       ],
@@ -468,10 +522,28 @@ class _HomeScreenState extends State<HomeScreen> {
         QuizOption(
           categoryKey: 'design',
           text: {
-            AppLang.en: 'Making complex ideas simple, clear, and human-friendly',
-            AppLang.ar: 'جعل الأفكار المعقدة بسيطة وواضحة ومريحة للإنسان',
-            AppLang.es: 'Hacer ideas complejas simples, claras y humanas',
-            AppLang.fr: 'Rendre des idées complexes simples, claires et humaines',
+            AppLang.en: 'Making digital ideas clear, accessible, and engaging',
+            AppLang.ar: 'جعل الأفكار الرقمية واضحة وممتعة وسهلة الوصول',
+            AppLang.es: 'Hacer ideas digitales claras, accesibles y atractivas',
+            AppLang.fr: 'Rendre les idées numériques claires et accessibles',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'humanities',
+          text: {
+            AppLang.en: 'Educating generations, bridging cultures, and strengthening communities',
+            AppLang.ar: 'تعليم الأجيال، التقريب بين الثقافات، وتعزيز التماسك المجتمعي',
+            AppLang.es: 'Educar, conectar culturas y fortalecer la comunidad',
+            AppLang.fr: 'Éduquer, relier les cultures et renforcer le lien social',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'crafts_agri',
+          text: {
+            AppLang.en: 'Creating lasting crafted works, reliable spaces, and healthy food',
+            AppLang.ar: 'إنتاج أعمال فنية وحرفية متقنة، خدمات موثوقة، وغذاء مستدام',
+            AppLang.es: 'Crear obras duraderas, servicios fiables y alimentos sanos',
+            AppLang.fr: 'Créer des œuvres durables, des services fiables et une alimentation saine',
           },
         ),
       ],
@@ -531,6 +603,24 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.ar: 'التصميم والإعلام',
         AppLang.es: 'Diseño y Medios',
         AppLang.fr: 'Design & Médias',
+      },
+    ),
+    CategoryItem(
+      key: 'humanities',
+      labels: {
+        AppLang.en: 'Languages, Humanities & Education',
+        AppLang.ar: 'اللغات، الإنسانيات والتربية',
+        AppLang.es: 'Humanidades, Idiomas y Educación',
+        AppLang.fr: 'Langues, Sciences Humaines & Éducation',
+      },
+    ),
+    CategoryItem(
+      key: 'crafts_agri',
+      labels: {
+        AppLang.en: 'Arts, Crafts & Agriculture',
+        AppLang.ar: 'الفنون، الحرف والزراعة',
+        AppLang.es: 'Artes, Oficios y Agricultura',
+        AppLang.fr: 'Arts, Métiers & Agriculture',
       },
     ),
   ];
@@ -968,6 +1058,438 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       icon: Icons.palette,
     ),
+    CareerTrack(
+      categoryKey: 'humanities',
+      title: {
+        AppLang.en: 'Languages, Literature & Translation',
+        AppLang.ar: 'اللغات، الأدب والترجمة',
+        AppLang.es: 'Idiomas, Literatura y Traducción',
+        AppLang.fr: 'Langues, Littérature et Traduction',
+      },
+      category: {
+        AppLang.en: 'Languages, Humanities & Education',
+        AppLang.ar: 'اللغات، الإنسانيات والتربية',
+        AppLang.es: 'Humanidades, Idiomas y Educación',
+        AppLang.fr: 'Langues, Sciences Humaines & Éducation',
+      },
+      summary: {
+        AppLang.en:
+            'Analyze literary texts, master foreign languages, and bridge cultures through accurate translation and communication.',
+        AppLang.ar:
+            'تحليل النصوص الأدبية، إتقان اللغات، والتقريب بين الثقافات عبر الترجمة الدقيقة والتواصل اللغوي.',
+        AppLang.es:
+            'Analiza textos literarios, domina idiomas y conecta culturas mediante la traducción y la comunicación.',
+        AppLang.fr:
+            'Analysez les textes littéraires, maîtrisez les langues et rapprochez les cultures par la traduction.',
+      },
+      skills: {
+        AppLang.en: ['Language Proficiency', 'Critical Reading', 'Cultural Awareness'],
+        AppLang.ar: ['إتقان اللغات', 'القراءة النقدية', 'الوعي الثقافي'],
+        AppLang.es: ['Dominio de Idiomas', 'Lectura Crítica', 'Sensibilidad Cultural'],
+        AppLang.fr: ['Maîtrise des Langues', 'Lecture Critique', 'Sensibilité Culturelle'],
+      },
+      careers: {
+        AppLang.en: ['Translator / Interpreter', 'Content Editor', 'Linguist / Cultural Specialist'],
+        AppLang.ar: ['مترجم أو مترجم فوري', 'محرر لغوي ومحتوى', 'أخصائي لغويات وثقافة'],
+        AppLang.es: ['Traductor / Intérprete', 'Editor de Contenido', 'Especialista Lingüístico'],
+        AppLang.fr: ['Traducteur / Interprète', 'Éditeur de Contenu', 'Spécialiste Linguistique'],
+      },
+      courses: {
+        AppLang.en: ['Comparative Literature', 'Syntax & Semantics', 'Translation Theory', 'Academic Writing'],
+        AppLang.ar: ['الأدب المقارن', 'النحو والدلالة', 'نظريات الترجمة', 'الكتابة والتحرير'],
+        AppLang.es: ['Literatura Comparada', 'Gramática y Semántica', 'Teoría de la Traducción', 'Redacción'],
+        AppLang.fr: ['Littérature Comparée', 'Syntaxe & Sémantique', 'Traductologie', 'Rédaction'],
+      },
+      advice: {
+        AppLang.en:
+            'Read diverse books and articles regularly, write short summaries in your target languages, and listen to native media.',
+        AppLang.ar:
+            'اقرأ كتباً ومقالات متنوعة بانتظام، واكتب ملخصات قصيرة باللغة المستهدفة لتقوية الثروة اللغوية والأسلوب.',
+        AppLang.es:
+            'Lee libros y artículos variados con regularidad y redacta resúmenes breves para mejorar tu expresión.',
+        AppLang.fr:
+            'Lisez régulièrement des œuvres variées et rédigez de courts résumés pour affiner votre style.',
+      },
+      icon: Icons.translate,
+    ),
+    CareerTrack(
+      categoryKey: 'humanities',
+      title: {
+        AppLang.en: 'Psychology & Behavioral Sciences',
+        AppLang.ar: 'علم النفس والعلوم السلوكية',
+        AppLang.es: 'Psicología y Ciencias del Comportamiento',
+        AppLang.fr: 'Psychologie et Sciences du Comportement',
+      },
+      category: {
+        AppLang.en: 'Languages, Humanities & Education',
+        AppLang.ar: 'اللغات، الإنسانيات والتربية',
+        AppLang.es: 'Humanidades, Idiomas y Educación',
+        AppLang.fr: 'Langues, Sciences Humaines & Éducation',
+      },
+      summary: {
+        AppLang.en:
+            'Study human mind, emotions, learning, and behavior using scientific observation and ethical practice.',
+        AppLang.ar:
+            'دراسة العقل البشري، الانفعالات، التعلم، والسلوك بأسلوب علمي وممارسة أخلاقية مسؤولة.',
+        AppLang.es:
+            'Estudia la mente humana, las emociones, el aprendizaje y la conducta con método científico y ética.',
+        AppLang.fr:
+            'Étudiez l’esprit humain, les émotions, l’apprentissage et les comportements avec rigueur et éthique.',
+      },
+      skills: {
+        AppLang.en: ['Active Listening', 'Empathy & Ethics', 'Research Methods'],
+        AppLang.ar: ['الاستماع الفعّال', 'التعاطف والأخلاقيات', 'مناهج البحث'],
+        AppLang.es: ['Escucha Activa', 'Empatía y Ética', 'Métodos de Investigación'],
+        AppLang.fr: ['Écoute Active', 'Empathie & Éthique', 'Méthodes de Recherche'],
+      },
+      careers: {
+        AppLang.en: ['Educational / HR Specialist', 'Behavioral Researcher', 'Counselor (with licensure)'],
+        AppLang.ar: ['أخصائي إرشاد أو موارد بشرية', 'باحث سلوكي', 'مرشد نفسي (بعد التراخيص)'],
+        AppLang.es: ['Especialista Educativo / RR. HH.', 'Investigador Conductual', 'Orientador (con habilitación)'],
+        AppLang.fr: ['Spécialiste Éducation / RH', 'Chercheur en Comportement', 'Conseiller (selon habilitation)'],
+      },
+      courses: {
+        AppLang.en: ['Developmental Psychology', 'Cognitive Psychology', 'Social Psychology', 'Research & Statistics'],
+        AppLang.ar: ['علم النفس التطوري', 'علم النفس المعرفي', 'علم النفس الاجتماعي', 'مناهج البحث والإحصاء'],
+        AppLang.es: ['Psicología del Desarrollo', 'Psicología Cognitiva', 'Psicología Social', 'Estadística Aplicada'],
+        AppLang.fr: ['Psychologie du Développement', 'Psychologie Cognitive', 'Psychologie Sociale', 'Méthodologie'],
+      },
+      advice: {
+        AppLang.en:
+            'Develop strong listening skills, read introductory psychology books, and keep a reflective journal.',
+        AppLang.ar:
+            'نمِّ مهارة الإنصات والوعي الذاتي، واقرأ مراجع تمهيدية موثوقة في علم النفس قبل التخصص.',
+        AppLang.es:
+            'Cultiva la escucha activa, lee introducciones fiables a la psicología y lleva un diario reflexivo.',
+        AppLang.fr:
+            'Développez l’écoute active, lisez des introductions rigoureuses à la psychologie et tenez un journal.',
+      },
+      icon: Icons.psychology,
+    ),
+    CareerTrack(
+      categoryKey: 'humanities',
+      title: {
+        AppLang.en: 'Sociology & Social Studies',
+        AppLang.ar: 'علم الاجتماع والدراسات الاجتماعية',
+        AppLang.es: 'Sociología y Estudios Sociales',
+        AppLang.fr: 'Sociologie et Études Sociales',
+      },
+      category: {
+        AppLang.en: 'Languages, Humanities & Education',
+        AppLang.ar: 'اللغات، الإنسانيات والتربية',
+        AppLang.es: 'Humanidades, Idiomas y Educación',
+        AppLang.fr: 'Langues, Sciences Humaines & Éducation',
+      },
+      summary: {
+        AppLang.en:
+            'Examine social structures, institutions, cultural shifts, and community needs through data and field study.',
+        AppLang.ar:
+            'فهم البنى الاجتماعية، المؤسسات، التحولات الثقافية، واحتياجات المجتمع عبر البحث والدراسة الميدانية.',
+        AppLang.es:
+            'Analiza estructuras sociales, instituciones, cambios culturales y necesidades comunitarias.',
+        AppLang.fr:
+            'Analysez les structures sociales, les institutions, les mutations culturelles et les besoins collectifs.',
+      },
+      skills: {
+        AppLang.en: ['Social Analysis', 'Survey & Field Research', 'Report Writing'],
+        AppLang.ar: ['التحليل الاجتماعي', 'البحث الميداني والاستبيانات', 'كتابة التقارير'],
+        AppLang.es: ['Análisis Social', 'Investigación de Campo', 'Redacción de Informes'],
+        AppLang.fr: ['Analyse Sociale', 'Enquête de Terrain', 'Rédaction de Rapports'],
+      },
+      careers: {
+        AppLang.en: ['Social Researcher', 'Community Program Specialist', 'Policy / NGO Analyst'],
+        AppLang.ar: ['باحث اجتماعي', 'أخصائي برامج مجتمعية', 'محلل تنمية ومبادرات'],
+        AppLang.es: ['Investigador Social', 'Gestor de Programas Sociales', 'Analista Comunitario'],
+        AppLang.fr: ['Chercheur en Sociologie', 'Chargé de Projets Sociaux', 'Analyste Associatif'],
+      },
+      courses: {
+        AppLang.en: ['Introduction to Sociology', 'Social Research Methods', 'Urban & Family Studies', 'Public Policy'],
+        AppLang.ar: ['مقدمة في علم الاجتماع', 'مناهج البحث الاجتماعي', 'دراسات الأسرة والمجتمع', 'السياسات الاجتماعية'],
+        AppLang.es: ['Introducción a la Sociología', 'Métodos de Investigación Social', 'Estudios Comunitarios', 'Política Social'],
+        AppLang.fr: ['Introduction à la Sociologie', 'Méthodes d’Enquête', 'Études Sociales', 'Politiques Publiques'],
+      },
+      advice: {
+        AppLang.en:
+            'Observe everyday community dynamics thoughtfully and practice summarizing real social issues objectively.',
+        AppLang.ar:
+            'تأمّل الظواهر المجتمعية بموضوعية، وتدرّب على جمع المعلومات وتحليلها بعيداً عن الأحكام المسبقة.',
+        AppLang.es:
+            'Observa los fenómenos sociales con objetividad y practica analizar datos sin prejuicios.',
+        AppLang.fr:
+            'Observez les réalités sociales avec objectivité et exercez-vous à analyser des faits sans préjugés.',
+      },
+      icon: Icons.groups,
+    ),
+    CareerTrack(
+      categoryKey: 'humanities',
+      title: {
+        AppLang.en: 'Education & Teaching',
+        AppLang.ar: 'التربية والتعليم',
+        AppLang.es: 'Educación y Docencia',
+        AppLang.fr: 'Éducation et Enseignement',
+      },
+      category: {
+        AppLang.en: 'Languages, Humanities & Education',
+        AppLang.ar: 'اللغات، الإنسانيات والتربية',
+        AppLang.es: 'Humanidades, Idiomas y Educación',
+        AppLang.fr: 'Langues, Sciences Humaines & Éducation',
+      },
+      summary: {
+        AppLang.en:
+            'Design engaging lessons, support diverse learners, and build educational programs that inspire growth.',
+        AppLang.ar:
+            'تصميم الدروس التفاعلية، دعم أنماط التعلّم المختلفة، وبناء البرامج التعليمية التي تنمّي الطلاب.',
+        AppLang.es:
+            'Diseña clases dinámicas, apoya a distintos estudiantes y crea programas educativos efectivos.',
+        AppLang.fr:
+            'Concevez des cours vivants, accompagnez les apprenants et créez des dispositifs pédagogiques.',
+      },
+      skills: {
+        AppLang.en: ['Clear Explanation', 'Patience & Classroom Care', 'Curriculum Planning'],
+        AppLang.ar: ['تبسيط الشرح', 'الصبر والاحتواء التربوي', 'تخطيط الأنشطة التعليمية'],
+        AppLang.es: ['Explicación Clara', 'Paciencia y Pedagogía', 'Planificación Didáctica'],
+        AppLang.fr: ['Clarté Pédagogique', 'Patience & Bienveillance', 'Ingénierie Pédagogique'],
+      },
+      careers: {
+        AppLang.en: ['Subject Teacher', 'Curriculum / Learning Designer', 'Educational Advisor'],
+        AppLang.ar: ['معلم تخصصي', 'مصمم محتوى وبرامج تعليمية', 'مرشد وميسّر تعليمي'],
+        AppLang.es: ['Docente / Profesor', 'Diseñador Instruccional', 'Asesor Educativo'],
+        AppLang.fr: ['Enseignant', 'Concepteur Pédagogique', 'Conseiller Éducatif'],
+      },
+      courses: {
+        AppLang.en: ['Educational Psychology', 'Teaching Methods', 'Curriculum Design', 'Classroom Assessment'],
+        AppLang.ar: ['علم النفس التربوي', 'طرق التدريس', 'تصميم المناهج', 'التقويم التربوي'],
+        AppLang.es: ['Psicología Educativa', 'Didáctica General', 'Diseño Curricular', 'Evaluación Educativa'],
+        AppLang.fr: ['Psychologie de l’Éducation', 'Didactique', 'Conception de Programmes', 'Évaluation'],
+      },
+      advice: {
+        AppLang.en:
+            'Try tutoring classmates or explaining a topic simply in 3 minutes to test how clearly you communicate.',
+        AppLang.ar:
+            'جرّب شرح درس لزميل أو إعداد ملخص مبسّط لتختبري قدرتك على تبسيط الأفكار ومراعاة الفروق الفردية.',
+        AppLang.es:
+            'Ayuda a compañeros a repasar o explica un tema de forma sencilla para practicar tu didáctica.',
+        AppLang.fr:
+            'Aidez d’autres élèves à réviser ou expliquez une notion simplement pour tester votre pédagogie.',
+      },
+      icon: Icons.cast_for_education,
+    ),
+    CareerTrack(
+      categoryKey: 'crafts_agri',
+      title: {
+        AppLang.en: 'Fine Arts & Applied Crafts',
+        AppLang.ar: 'الفنون التشكيلية والتطبيقية',
+        AppLang.es: 'Bellas Artes y Artes Aplicadas',
+        AppLang.fr: 'Beaux-Arts et Arts Appliqués',
+      },
+      category: {
+        AppLang.en: 'Arts, Crafts & Agriculture',
+        AppLang.ar: 'الفنون، الحرف والزراعة',
+        AppLang.es: 'Artes, Oficios y Agricultura',
+        AppLang.fr: 'Arts, Métiers & Agriculture',
+      },
+      summary: {
+        AppLang.en:
+            'Create works in drawing, painting, sculpture, ceramics, and decorative crafts with expressive form.',
+        AppLang.ar:
+            'إبداع الأعمال الفنية في الرسم، التلوين، النحت، الخزف، والفنون التطبيقية بأسلوب بصري متكامل.',
+        AppLang.es:
+            'Crea obras de dibujo, pintura, escultura, cerámica y artes aplicadas con identidad visual.',
+        AppLang.fr:
+            'Créez des œuvres de dessin, peinture, sculpture, céramique et arts appliqués.',
+      },
+      skills: {
+        AppLang.en: ['Drawing & Composition', 'Color & Texture Sense', 'Artistic Discipline'],
+        AppLang.ar: ['الرسم والتكوين', 'إدراك الألوان والخامات', 'الاستمرارية الفنية'],
+        AppLang.es: ['Dibujo y Composición', 'Color y Textura', 'Práctica Artística'],
+        AppLang.fr: ['Dessin & Composition', 'Couleurs & Matières', 'Pratique Artistique'],
+      },
+      careers: {
+        AppLang.en: ['Visual Artist / Painter', 'Sculptor / Ceramicist', 'Art Workshop Instructor'],
+        AppLang.ar: ['فنان تشكيلي / رسام', 'نحّات أو خزّاف', 'مدرب ورش فنية'],
+        AppLang.es: ['Artista Visual / Pintor', 'Escultor / Ceramista', 'Instructor de Taller'],
+        AppLang.fr: ['Artiste Plasticien', 'Sculpteur / Céramiste', 'Animateur d’Atelier'],
+      },
+      courses: {
+        AppLang.en: ['Fundamentals of Drawing', 'Color Theory & Painting', 'Sculpture & Ceramics', 'Art History'],
+        AppLang.ar: ['أسس الرسم والتكوين', 'نظرية اللون والتصوير', 'النحت والخزف', 'تاريخ الفنون'],
+        AppLang.es: ['Fundamentos de Dibujo', 'Teoría del Color', 'Escultura y Cerámica', 'Historia del Arte'],
+        AppLang.fr: ['Bases du Dessin', 'Couleur & Peinture', 'Sculpture & Céramique', 'Histoire de l’Art'],
+      },
+      advice: {
+        AppLang.en:
+            'Keep a daily sketchbook and experiment with different pencils, paints, and textures without fear of mistakes.',
+        AppLang.ar:
+            'احتفظي بدفتر رسم يومي وجرّبي خامات متنوعة (الرصاص، الألوان، الخزف) لتطوير أسلوبك الخاص.',
+        AppLang.es:
+            'Mantén un cuaderno de bocetos diario y experimenta con distintos materiales sin temor a equivocarte.',
+        AppLang.fr:
+            'Tenez un carnet de croquis régulier et testez divers médiums pour développer votre regard.',
+      },
+      icon: Icons.brush,
+    ),
+    CareerTrack(
+      categoryKey: 'crafts_agri',
+      title: {
+        AppLang.en: 'Carpentry, Electrical, Plumbing & Trades',
+        AppLang.ar: 'النجارة، الكهرباء، السباكة والحرف',
+        AppLang.es: 'Carpintería, Electricidad, Fontanería y Oficios',
+        AppLang.fr: 'Menuiserie, Électricité, Plomberie & Métiers',
+      },
+      category: {
+        AppLang.en: 'Arts, Crafts & Agriculture',
+        AppLang.ar: 'الفنون، الحرف والزراعة',
+        AppLang.es: 'Artes, Oficios y Agricultura',
+        AppLang.fr: 'Arts, Métiers & Agriculture',
+      },
+      summary: {
+        AppLang.en:
+            'Build and maintain essential spaces through carpentry, electrical wiring, plumbing, and skilled craftwork.',
+        AppLang.ar:
+            'تنفيذ وصيانة الأعمال الأساسية في النجارة، التمديدات الكهربائية، السباكة، والحرف التطبيقية بدقة وسلامة.',
+        AppLang.es:
+            'Construye y mantiene espacios mediante carpintería, instalaciones eléctricas, fontanería y oficios técnicos.',
+        AppLang.fr:
+            'Réalisez et entretenez les installations en menuiserie, électricité, plomberie et métiers techniques.',
+      },
+      skills: {
+        AppLang.en: ['Safety First', 'Technical Measurement', 'Practical Troubleshooting'],
+        AppLang.ar: ['الالتزام بالسلامة', 'الدقة في القياس', 'تشخيص الأعطال عملياً'],
+        AppLang.es: ['Seguridad Laboral', 'Medición Precisa', 'Resolución Práctica'],
+        AppLang.fr: ['Sécurité Avant Tout', 'Mesures Précises', 'Diagnostic Pratique'],
+      },
+      careers: {
+        AppLang.en: ['Woodworker / Carpenter', 'Electrical / Plumbing Technician', 'Maintenance & Craft Specialist'],
+        AppLang.ar: ['نجّار أو حرفي خشب', 'فني تمديدات كهربائية أو سباكة', 'فني صيانة وحرف تطبيقية'],
+        AppLang.es: ['Carpintero / Ebanista', 'Técnico Electricista / Fontanero', 'Especialista en Oficios'],
+        AppLang.fr: ['Menuisier', 'Électricien / Plombier', 'Technicien des Métiers'],
+      },
+      courses: {
+        AppLang.en: ['Workshop Safety & Tools', 'Woodworking & Joinery', 'Electrical Circuits & Wiring', 'Plumbing Systems'],
+        AppLang.ar: ['السلامة المهنية والعدد', 'أعمال الخشب والنجارة', 'التمديدات والدوائر الكهربائية', 'أنظمة السباكة والمياه'],
+        AppLang.es: ['Seguridad y Herramientas', 'Carpintería y Ensambles', 'Instalaciones Eléctricas', 'Sistemas de Fontanería'],
+        AppLang.fr: ['Sécurité & Outillage', 'Travail du Bois', 'Installations Électriques', 'Plomberie & Réseaux'],
+      },
+      advice: {
+        AppLang.en:
+            'Prioritize safety rules and measuring accuracy, and learn through accredited vocational training and supervised practice.',
+        AppLang.ar:
+            'اجعلي قواعد السلامة ودقة القياس أولوية دائمة، وتدرّبي عبر برامج مهنية معتمدة بإشراف مختصين.',
+        AppLang.es:
+            'Prioriza siempre la seguridad y la precisión al medir, y fórmate con práctica supervisada.',
+        AppLang.fr:
+            'Faites de la sécurité et de la précision vos priorités et formez-vous par une pratique encadrée.',
+      },
+      icon: Icons.handyman,
+    ),
+    CareerTrack(
+      categoryKey: 'crafts_agri',
+      title: {
+        AppLang.en: 'Sewing, Tailoring & Textile Craft',
+        AppLang.ar: 'الخياطة، التفصيل والحرف النسيجية',
+        AppLang.es: 'Costura, Patronaje y Artes Textiles',
+        AppLang.fr: 'Couture, Modélisme & Arts Textiles',
+      },
+      category: {
+        AppLang.en: 'Arts, Crafts & Agriculture',
+        AppLang.ar: 'الفنون، الحرف والزراعة',
+        AppLang.es: 'Artes, Oficios y Agricultura',
+        AppLang.fr: 'Arts, Métiers & Agriculture',
+      },
+      summary: {
+        AppLang.en:
+            'Craft garments, patterns, alterations, and textile pieces with attention to fabric behavior and finishing.',
+        AppLang.ar:
+            'تصميم وتفصيل وخياطة الملابس والأعمال النسيجية مع فهم طبيعة الأقمشة ودقة التشطيب.',
+        AppLang.es:
+            'Confecciona prendas, patrones, arreglos y piezas textiles cuidando tejidos y acabados.',
+        AppLang.fr:
+            'Confectionnez vêtements, patrons, retouches et pièces textiles avec soin des matières et finitions.',
+      },
+      skills: {
+        AppLang.en: ['Pattern & Measurement', 'Fabric Knowledge', 'Sewing & Finishing'],
+        AppLang.ar: ['أخذ المقاسات والبترون', 'معرفة أنواع الأقمشة', 'الخياطة ودقة التشطيب'],
+        AppLang.es: ['Patronaje y Medidas', 'Conocimiento de Tejidos', 'Costura y Acabados'],
+        AppLang.fr: ['Patronage & Mesures', 'Connaissance des Tissus', 'Couture & Finitions'],
+      },
+      careers: {
+        AppLang.en: ['Tailor / Garment Maker', 'Pattern Specialist', 'Custom Textile / Bridal Crafter'],
+        AppLang.ar: ['خياط أو منفذ أزياء', 'مختص تفصيل وبترون', 'حرفي تطريز وأقمشة'],
+        AppLang.es: ['Sastre / Confeccionista', 'Patronista', 'Artesano Textil'],
+        AppLang.fr: ['Couturier / Confectionneur', 'Modéliste', 'Artisan Textile'],
+      },
+      courses: {
+        AppLang.en: ['Garment Measurement & Drafting', 'Textile & Fabric Science', 'Machine & Hand Sewing', 'Alterations & Finishing'],
+        AppLang.ar: ['أخذ المقاسات ورسم البترون', 'خامات الأقمشة والمنسوجات', 'تقنيات الخياطة اليدوية والآلية', 'التعديل والتشطيب'],
+        AppLang.es: ['Toma de Medidas y Patronaje', 'Materiales Textiles', 'Técnicas de Costura', 'Arreglos y Acabados'],
+        AppLang.fr: ['Prise de Mesures & Patronage', 'Sciences des Textiles', 'Techniques de Couture', 'Retouches & Finitions'],
+      },
+      advice: {
+        AppLang.en:
+            'Start with simple straight seams, basic alterations, and understanding how cotton, linen, and knit fabrics behave.',
+        AppLang.ar:
+            'ابدئي بالغرز الأساسية والتعديلات البسيطة وتعرّفي على سلوك الأقمشة المختلفة قبل تنفيذ قطع معقدة.',
+        AppLang.es:
+            'Empieza con costuras básicas y arreglos sencillos para conocer cómo responde cada tela.',
+        AppLang.fr:
+            'Commencez par des coutures simples et des retouches pour bien connaître le comportement des tissus.',
+      },
+      icon: Icons.checkroom,
+    ),
+    CareerTrack(
+      categoryKey: 'crafts_agri',
+      title: {
+        AppLang.en: 'Agriculture & Sustainable Farming',
+        AppLang.ar: 'الزراعة والعلوم الزراعية المستدامة',
+        AppLang.es: 'Agricultura y Producción Sostenible',
+        AppLang.fr: 'Agriculture et Production Durable',
+      },
+      category: {
+        AppLang.en: 'Arts, Crafts & Agriculture',
+        AppLang.ar: 'الفنون، الحرف والزراعة',
+        AppLang.es: 'Artes, Oficios y Agricultura',
+        AppLang.fr: 'Arts, Métiers & Agriculture',
+      },
+      summary: {
+        AppLang.en:
+            'Grow healthy crops, manage soil and water efficiently, and support sustainable food production.',
+        AppLang.ar:
+            'إنتاج المحاصيل، إدارة التربة والمياه بكفاءة، ودعم الزراعة المستدامة والأمن الغذائي.',
+        AppLang.es:
+            'Cultiva alimentos sanos, gestiona suelo y agua de forma eficiente e impulsa la agricultura sostenible.',
+        AppLang.fr:
+            'Cultivez des productions saines, gérez l’eau et les sols et soutenez une agriculture durable.',
+      },
+      skills: {
+        AppLang.en: ['Plant & Soil Care', 'Water Efficiency', 'Field Observation'],
+        AppLang.ar: ['العناية بالنبات والتربة', 'ترشيد الري والمياه', 'المتابعة الميدانية'],
+        AppLang.es: ['Cuidado de Suelos y Cultivos', 'Uso Eficiente del Agua', 'Observación en Campo'],
+        AppLang.fr: ['Soin des Sols & Cultures', 'Gestion de l’Eau', 'Observation Terrain'],
+      },
+      careers: {
+        AppLang.en: ['Agronomist / Crop Specialist', 'Irrigation & Greenhouse Specialist', 'Sustainable Farm Manager'],
+        AppLang.ar: ['مهندس أو أخصائي زراعي', 'أخصائي ري وبيوت محمية', 'مدير مزرعة أو مشروع زراعي'],
+        AppLang.es: ['Agrónomo / Especialista Agrícola', 'Técnico de Riego e Invernaderos', 'Gestor Agrícola'],
+        AppLang.fr: ['Agronome', 'Spécialiste Irrigation & Serres', 'Responsable d’Exploitation'],
+      },
+      courses: {
+        AppLang.en: ['Soil Science & Fertility', 'Plant Production & Care', 'Irrigation Systems', 'Pest & Resource Management'],
+        AppLang.ar: ['علوم التربة وخصوبتها', 'إنتاج النبات ورعايته', 'أنظمة الري الحديثة', 'إدارة الموارد والآفات'],
+        AppLang.es: ['Ciencia del Suelo', 'Producción Vegetal', 'Sistemas de Riego', 'Manejo Sostenible'],
+        AppLang.fr: ['Science des Sols', 'Production Végétale', 'Systèmes d’Irrigation', 'Gestion Durable'],
+      },
+      advice: {
+        AppLang.en:
+            'Start with a small balcony or garden plant, track sunlight and watering needs, and observe plant growth.',
+        AppLang.ar:
+            'ابدئي بزراعة نبتة أو حوض صغير وراقبي احتياجها للضوء والماء والتربة لتكوّني خبرة عملية مبكرة.',
+        AppLang.es:
+            'Empieza cuidando plantas en maceta o huerto y observa sus necesidades de luz, agua y suelo.',
+        AppLang.fr:
+            'Commencez par cultiver quelques plantes et observez leurs besoins en lumière, eau et sol.',
+      },
+      icon: Icons.eco,
+    ),
   ];
 
   String _langLabel(AppLang lang) {
@@ -1014,6 +1536,8 @@ class _HomeScreenState extends State<HomeScreen> {
       'engineering': 0,
       'business': 0,
       'design': 0,
+      'humanities': 0,
+      'crafts_agri': 0,
     };
 
     showDialog(

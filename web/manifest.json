@@ -1,0 +1,12 @@
+{
+  "name": "CareerMap",
+  "short_name": "CareerMap",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1e3a8a",
+  "description": "CareerMap - Student Career & Academic Guidance",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": []
+}

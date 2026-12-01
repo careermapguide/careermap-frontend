@@ -74,6 +74,8 @@ class CareerTrack {
   final Map<AppLang, String> summary;
   final Map<AppLang, List<String>> skills;
   final Map<AppLang, List<String>> careers;
+  final Map<AppLang, List<String>> courses;
+  final Map<AppLang, String> advice;
   final IconData icon;
 
   const CareerTrack({
@@ -83,7 +85,29 @@ class CareerTrack {
     required this.summary,
     required this.skills,
     required this.careers,
+    required this.courses,
+    required this.advice,
     required this.icon,
+  });
+}
+
+class QuizOption {
+  final String categoryKey;
+  final Map<AppLang, String> text;
+
+  const QuizOption({
+    required this.categoryKey,
+    required this.text,
+  });
+}
+
+class QuizQuestion {
+  final Map<AppLang, String> question;
+  final List<QuizOption> options;
+
+  const QuizQuestion({
+    required this.question,
+    required this.options,
   });
 }
 
@@ -118,50 +142,321 @@ class _HomeScreenState extends State<HomeScreen> {
       'heroTitle': 'Discover Your University Major & Career Path with Confidence',
       'heroSubtitle':
           'An open platform for students worldwide to explore academic majors, key skills, and future careers.',
+      'startQuiz': 'Take Interest Quiz',
       'searchHint': 'Search majors, skills, or careers...',
       'selectInterest': 'Select your area of interest:',
       'skillsLabel': 'Key Skills Required:',
       'careersLabel': 'Career Paths:',
       'resultsCount': 'Majors found:',
       'noResults': 'No matching majors found. Try another keyword or category.',
+      'viewDetails': 'View Details & Advice',
+      'coursesLabel': 'Sample University Courses',
+      'adviceLabel': 'Pre-University Advice',
+      'closeBtn': 'Close',
+      'quizTitle': 'Quick Career Interest Quiz',
+      'quizSubtitle': 'Answer 4 short questions to find the best-fit fields for you.',
+      'questionOf': 'Question',
+      'ofWord': 'of',
+      'recommendedTitle': 'Recommended Fields & Majors For You',
+      'applyFilter': 'Show Matching Majors',
+      'retakeQuiz': 'Retake Quiz',
     },
     AppLang.ar: {
       'header': 'CareerMap | خارطة المسار المهني',
       'heroTitle': 'اكتشف تخصصك الجامعي ومسارك المهني بثقة',
       'heroSubtitle':
           'منصة مفتوحة للطلاب حول العالم لاستكشاف التخصصات، المهارات المطلوبة، ووظائف المستقبل.',
+      'startQuiz': 'ابدأ اختبار الميول',
       'searchHint': 'ابحث عن تخصص، مهارة، أو مسار وظيفي...',
       'selectInterest': 'اختر مجال اهتمامك:',
       'skillsLabel': 'أهم المهارات المطلوبة:',
       'careersLabel': 'المسارات الوظيفية:',
       'resultsCount': 'عدد التخصصات:',
       'noResults': 'لا توجد تخصصات مطابقة لبحثك. جرّب كلمة أخرى أو قسماً مختلفاً.',
+      'viewDetails': 'عرض التفاصيل والنصائح',
+      'coursesLabel': 'مواد دراسية نموذجية',
+      'adviceLabel': 'نصيحة قبل دخول الجامعة',
+      'closeBtn': 'إغلاق',
+      'quizTitle': 'اختبار الميول المهنية السريع',
+      'quizSubtitle': 'أجب عن 4 أسئلة قصيرة لاكتشاف المجالات والتخصصات الأنسب لك.',
+      'questionOf': 'السؤال',
+      'ofWord': 'من',
+      'recommendedTitle': 'المجالات والتخصصات المقترحة لك',
+      'applyFilter': 'عرض التخصصات المطابقة',
+      'retakeQuiz': 'إعادة الاختبار',
     },
     AppLang.es: {
       'header': 'CareerMap | Guía de Carrera',
       'heroTitle': 'Descubre tu Carrera Universitaria y Futuro Profesional con Confianza',
       'heroSubtitle':
           'Una plataforma abierta para estudiantes de todo el mundo para explorar carreras, habilidades clave y empleos del futuro.',
+      'startQuiz': 'Hacer Test Vocacional',
       'searchHint': 'Buscar carreras, habilidades o empleos...',
       'selectInterest': 'Selecciona tu área de interés:',
       'skillsLabel': 'Habilidades Clave Requeridas:',
       'careersLabel': 'Salidas Profesionales:',
       'resultsCount': 'Carreras encontradas:',
       'noResults': 'No se encontraron carreras. Prueba otra palabra clave o categoría.',
+      'viewDetails': 'Ver Detalles y Consejos',
+      'coursesLabel': 'Asignaturas Universitarias Típicas',
+      'adviceLabel': 'Consejo Antes de la Universidad',
+      'closeBtn': 'Cerrar',
+      'quizTitle': 'Test Rápido de Intereses',
+      'quizSubtitle': 'Responde 4 preguntas breves para descubrir tus áreas ideales.',
+      'questionOf': 'Pregunta',
+      'ofWord': 'de',
+      'recommendedTitle': 'Áreas y Carreras Recomendadas Para Ti',
+      'applyFilter': 'Ver Carreras Coincidentes',
+      'retakeQuiz': 'Repetir Test',
     },
     AppLang.fr: {
       'header': 'CareerMap | Guide d’Orientation',
       'heroTitle': 'Découvrez Votre Filière Universitaire et Parcours Professionnel',
       'heroSubtitle':
           'Une plateforme ouverte aux étudiants du monde entier pour explorer les études, les compétences clés et les métiers d’avenir.',
+      'startQuiz': 'Faire le Quiz d’Orientation',
       'searchHint': 'Rechercher une filière, compétence ou métier...',
       'selectInterest': 'Choisissez votre domaine d’intérêt :',
       'skillsLabel': 'Compétences Clés Requises :',
       'careersLabel': 'Débouchés Professionnels :',
       'resultsCount': 'Filières trouvées :',
       'noResults': 'Aucune filière trouvée. Essayez un autre mot-clé ou domaine.',
+      'viewDetails': 'Voir Détails & Conseils',
+      'coursesLabel': 'Cours Universitaires Types',
+      'adviceLabel': 'Conseil Avant l’Université',
+      'closeBtn': 'Fermer',
+      'quizTitle': 'Quiz Rapide d’Orientation',
+      'quizSubtitle': 'Répondez à 4 questions courtes pour découvrir vos domaines idéaux.',
+      'questionOf': 'Question',
+      'ofWord': 'sur',
+      'recommendedTitle': 'Domaines et Filières Recommandés Pour Vous',
+      'applyFilter': 'Afficher les Filières',
+      'retakeQuiz': 'Recommencer',
     },
   };
+
+  final List<QuizQuestion> quizQuestions = const [
+    QuizQuestion(
+      question: {
+        AppLang.en: 'Which activity sounds most exciting to you?',
+        AppLang.ar: 'أي نشاط يبدو الأكثر حماساً بالنسبة لك؟',
+        AppLang.es: '¿Qué actividad te resulta más emocionante?',
+        AppLang.fr: 'Quelle activité vous attire le plus ?',
+      },
+      options: [
+        QuizOption(
+          categoryKey: 'tech',
+          text: {
+            AppLang.en: 'Building smart software, AI tools, or digital systems',
+            AppLang.ar: 'بناء برامج ذكية، أدوات ذكاء اصطناعي، أو أنظمة رقمية',
+            AppLang.es: 'Crear software inteligente, herramientas de IA o sistemas',
+            AppLang.fr: 'Créer des logiciels intelligents, outils IA ou systèmes',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'health',
+          text: {
+            AppLang.en: 'Helping people stay healthy and understanding human biology',
+            AppLang.ar: 'مساعدة الناس على صحة أفضل وفهم جسم الإنسان والعلوم الحيوية',
+            AppLang.es: 'Ayudar a mejorar la salud y comprender la biología humana',
+            AppLang.fr: 'Aider à préserver la santé et comprendre la biologie humaine',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'engineering',
+          text: {
+            AppLang.en: 'Designing sustainable energy or physical engineering solutions',
+            AppLang.ar: 'تصميم حلول الطاقة المستدامة أو الأنظمة الهندسية التطبيقية',
+            AppLang.es: 'Diseñar energía sostenible o soluciones de ingeniería',
+            AppLang.fr: 'Concevoir des énergies durables ou des solutions d’ingénierie',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'business',
+          text: {
+            AppLang.en: 'Launching projects, leading teams, or analyzing markets',
+            AppLang.ar: 'إطلاق المشاريع، قيادة الفرق، أو تحليل الأسواق والمال',
+            AppLang.es: 'Lanzar proyectos, liderar equipos o analizar mercados',
+            AppLang.fr: 'Lancer des projets, diriger des équipes ou analyser les marchés',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'design',
+          text: {
+            AppLang.en: 'Crafting visual experiences, interfaces, and creative media',
+            AppLang.ar: 'تصميم التجارب البصرية والواجهات والمحتوى الإبداعي',
+            AppLang.es: 'Crear experiencias visuales, interfaces y medios creativos',
+            AppLang.fr: 'Concevoir des expériences visuelles, interfaces et médias créatifs',
+          },
+        ),
+      ],
+    ),
+    QuizQuestion(
+      question: {
+        AppLang.en: 'What kind of environment do you enjoy working in?',
+        AppLang.ar: 'في أي بيئة عمل تستمتع بالإنجاز أكثر؟',
+        AppLang.es: '¿En qué tipo de entorno disfrutas más trabajar?',
+        AppLang.fr: 'Dans quel environnement aimez-vous le plus travailler ?',
+      },
+      options: [
+        QuizOption(
+          categoryKey: 'tech',
+          text: {
+            AppLang.en: 'Tech labs, remote/hybrid teams, and fast-evolving digital spaces',
+            AppLang.ar: 'مختبرات التقنية وفرق العمل الرقمية والبيئات المتجددة',
+            AppLang.es: 'Entornos tecnológicos, equipos digitales y en evolución',
+            AppLang.fr: 'Environnements tech, équipes numériques et innovants',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'health',
+          text: {
+            AppLang.en: 'Hospitals, research centers, or care-focused organizations',
+            AppLang.ar: 'المستشفيات ومراكز الأبحاث والمؤسسات الصحية',
+            AppLang.es: 'Hospitales, centros de investigación u organizaciones de salud',
+            AppLang.fr: 'Hôpitaux, centres de recherche ou structures de santé',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'engineering',
+          text: {
+            AppLang.en: 'Engineering studios, energy sites, and technical projects',
+            AppLang.ar: 'مكاتب ومشاريع الهندسة والطاقة والأنظمة التطبيقية',
+            AppLang.es: 'Estudios de ingeniería, proyectos técnicos y energía',
+            AppLang.fr: 'Bureaux d’études, projets techniques et énergie',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'business',
+          text: {
+            AppLang.en: 'Startups, strategy rooms, and global business networks',
+            AppLang.ar: 'الشركات الناشئة والتخطيط الاستراتيجي والأسواق العالمية',
+            AppLang.es: 'Startups, planificación estratégica y negocios globales',
+            AppLang.fr: 'Startups, stratégie d’entreprise et marchés mondiaux',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'design',
+          text: {
+            AppLang.en: 'Creative studios collaborating with designers, writers, and product builders',
+            AppLang.ar: 'استوديوهات إبداعية بالتعاون مع مصممي ومنتجي المحتوى',
+            AppLang.es: 'Estudios creativos colaborando en diseño y producto',
+            AppLang.fr: 'Studios créatifs en collaboration design et produit',
+          },
+        ),
+      ],
+    ),
+    QuizQuestion(
+      question: {
+        AppLang.en: 'Which strength describes you best?',
+        AppLang.ar: 'أي نقطة قوة تصفك بشكل أفضل؟',
+        AppLang.es: '¿Qué fortaleza te describe mejor?',
+        AppLang.fr: 'Quel point fort vous décrit le mieux ?',
+      },
+      options: [
+        QuizOption(
+          categoryKey: 'tech',
+          text: {
+            AppLang.en: 'Logical problem-solving and analytical thinking',
+            AppLang.ar: 'التفكير المنطقي وحل المشكلات التقنية',
+            AppLang.es: 'Resolución lógica de problemas y pensamiento analítico',
+            AppLang.fr: 'Résolution logique de problèmes et esprit analytique',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'health',
+          text: {
+            AppLang.en: 'Empathy, patience, and careful scientific observation',
+            AppLang.ar: 'التعاطف، الصبر، والدقة العلمية والملاحظة',
+            AppLang.es: 'Empatía, paciencia y observación científica cuidadosa',
+            AppLang.fr: 'Empathie, patience et rigueur d’observation scientifique',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'engineering',
+          text: {
+            AppLang.en: 'Applying math, physics, and structured system design',
+            AppLang.ar: 'تطبيق الرياضيات والفيزياء وتصميم الأنظمة المنظمة',
+            AppLang.es: 'Aplicar matemáticas, física y diseño estructurado',
+            AppLang.fr: 'Appliquer les maths, la physique et la conception système',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'business',
+          text: {
+            AppLang.en: 'Decision-making, communication, and financial/strategic sense',
+            AppLang.ar: 'اتخاذ القرار، التواصل، والحس المالي والاستراتيجي',
+            AppLang.es: 'Toma de decisiones, comunicación y visión estratégica',
+            AppLang.fr: 'Prise de décision, communication et sens stratégique',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'design',
+          text: {
+            AppLang.en: 'Visual imagination, empathy for users, and storytelling',
+            AppLang.ar: 'الخيال البصري، فهم احتياجات المستخدم، والسرد الإبداعي',
+            AppLang.es: 'Imaginación visual, empatía con el usuario y narrativa',
+            AppLang.fr: 'Imagination visuelle, empathie utilisateur et narration',
+          },
+        ),
+      ],
+    ),
+    QuizQuestion(
+      question: {
+        AppLang.en: 'What impact do you want your future career to have?',
+        AppLang.ar: 'ما الأثر الذي تطمح أن يتركه مستقبلك المهني؟',
+        AppLang.es: '¿Qué impacto deseas generar con tu carrera?',
+        AppLang.fr: 'Quel impact souhaitez-vous avoir avec votre carrière ?',
+      },
+      options: [
+        QuizOption(
+          categoryKey: 'tech',
+          text: {
+            AppLang.en: 'Powering smarter tools and safer digital experiences',
+            AppLang.ar: 'بناء أدوات أذكى وتجارب رقمية أكثر أماناً وكفاءة',
+            AppLang.es: 'Impulsar herramientas más inteligentes y seguras',
+            AppLang.fr: 'Créer des outils plus intelligents et plus sûrs',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'health',
+          text: {
+            AppLang.en: 'Improving quality of life and advancing medical care',
+            AppLang.ar: 'تحسين جودة حياة الناس وتطوير الرعاية الصحية',
+            AppLang.es: 'Mejorar la calidad de vida y avanzar en salud',
+            AppLang.fr: 'Améliorer la qualité de vie et faire progresser la santé',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'engineering',
+          text: {
+            AppLang.en: 'Building clean energy and sustainable infrastructure',
+            AppLang.ar: 'بناء طاقة نظيفة وبنية تحتية مستدامة للمستقبل',
+            AppLang.es: 'Construir energía limpia e infraestructura sostenible',
+            AppLang.fr: 'Développer une énergie propre et des infrastructures durables',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'business',
+          text: {
+            AppLang.en: 'Growing impactful ventures and sustainable economies',
+            AppLang.ar: 'تنمية مشاريع مؤثرة ودعم اقتصادات مزدهرة ومستدامة',
+            AppLang.es: 'Hacer crecer proyectos con impacto y economías sólidas',
+            AppLang.fr: 'Développer des projets à fort impact et des économies durables',
+          },
+        ),
+        QuizOption(
+          categoryKey: 'design',
+          text: {
+            AppLang.en: 'Making complex ideas simple, clear, and human-friendly',
+            AppLang.ar: 'جعل الأفكار المعقدة بسيطة وواضحة ومريحة للإنسان',
+            AppLang.es: 'Hacer ideas complejas simples, claras y humanas',
+            AppLang.fr: 'Rendre des idées complexes simples, claires et humaines',
+          },
+        ),
+      ],
+    ),
+  ];
 
   final List<CategoryItem> categories = const [
     CategoryItem(
@@ -257,6 +552,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.es: ['Ingeniero de IA', 'Desarrollador de Apps', 'Científico de Datos'],
         AppLang.fr: ['Ingénieur IA', 'Développeur d’Applications', 'Data Scientist'],
       },
+      courses: {
+        AppLang.en: ['Data Structures & Algorithms', 'Machine Learning', 'Database Systems', 'Linear Algebra'],
+        AppLang.ar: ['هياكل البيانات والخوارزميات', 'تعلم الآلة', 'قواعد البيانات', 'الجبر الخطي'],
+        AppLang.es: ['Estructuras de Datos y Algoritmos', 'Aprendizaje Automático', 'Bases de Datos', 'Álgebra Lineal'],
+        AppLang.fr: ['Structures de Données & Algorithmes', 'Apprentissage Automatique', 'Bases de Données', 'Algèbre Linéaire'],
+      },
+      advice: {
+        AppLang.en:
+            'Start learning Python basics early and build small personal coding projects to strengthen problem-solving.',
+        AppLang.ar:
+            'ابدأ بتعلّم أساسيات لغة Python مبكراً وابنِ مشاريع برمجية صغيرة لتقوية مهارة حل المشكلات.',
+        AppLang.es:
+            'Empieza a aprender lo básico de Python pronto y crea pequeños proyectos propios para mejorar tu lógica.',
+        AppLang.fr:
+            'Commencez tôt à apprendre les bases de Python et réalisez de petits projets pour renforcer votre logique.',
+      },
       icon: Icons.computer,
     ),
     CareerTrack(
@@ -294,6 +605,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.ar: ['محلل أمن سيبراني', 'مهندس سحابة', 'مختبر اختراق'],
         AppLang.es: ['Analista de Seguridad', 'Arquitecto Cloud', 'Hacker Ético'],
         AppLang.fr: ['Analyste Sécurité', 'Architecte Cloud', 'Pentester'],
+      },
+      courses: {
+        AppLang.en: ['Computer Networks', 'Cryptography', 'Operating Systems', 'Cloud Architecture'],
+        AppLang.ar: ['شبكات الحاسب', 'التشفير وأمن المعلومات', 'أنظمة التشغيل', 'معمارية السحابة'],
+        AppLang.es: ['Redes de Computadoras', 'Criptografía', 'Sistemas Operativos', 'Arquitectura Cloud'],
+        AppLang.fr: ['Réseaux Informatiques', 'Cryptographie', 'Systèmes d’Exploitation', 'Architecture Cloud'],
+      },
+      advice: {
+        AppLang.en:
+            'Practice using Linux commands and understand how the internet, IP addresses, and firewalls work.',
+        AppLang.ar:
+            'تدرّب على استخدام أوامر نظام Linux وافهم طريقة عمل الشبكات وعناوين IP وجدران الحماية.',
+        AppLang.es:
+            'Practica comandos de Linux y comprende cómo funcionan las redes, las direcciones IP y los cortafuegos.',
+        AppLang.fr:
+            'Pratiquez les commandes Linux et comprenez le fonctionnement des réseaux, des adresses IP et des pare-feu.',
       },
       icon: Icons.security,
     ),
@@ -333,6 +660,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.es: ['Médico / Especialista', 'Investigador Clínico', 'Especialista en Salud'],
         AppLang.fr: ['Médecin / Spécialiste', 'Chercheur Clinique', 'Spécialiste de Santé'],
       },
+      courses: {
+        AppLang.en: ['Human Anatomy', 'Physiology', 'Pathology', 'Clinical Skills'],
+        AppLang.ar: ['علم التشريح', 'علم وظائف الأعضاء', 'علم الأمراض', 'المهارات السريرية'],
+        AppLang.es: ['Anatomía Humana', 'Fisiología', 'Patología', 'Habilidades Clínicas'],
+        AppLang.fr: ['Anatomie Humaine', 'Physiologie', 'Pathologie', 'Compétences Cliniques'],
+      },
+      advice: {
+        AppLang.en:
+            'Volunteer in community health initiatives and build strong habits in biology, chemistry, and time management.',
+        AppLang.ar:
+            'تطوّع في المبادرات الصحية المجتمعية وطوّر أساساً قوياً في الأحياء والكيمياء وإدارة الوقت.',
+        AppLang.es:
+            'Participa como voluntario en salud comunitaria y fortalece tus bases en biología, química y gestión del tiempo.',
+        AppLang.fr:
+            'Faites du bénévolat dans la santé et renforcez vos bases en biologie, chimie et gestion du temps.',
+      },
       icon: Icons.medical_services,
     ),
     CareerTrack(
@@ -370,6 +713,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.ar: ['صيدلي سريري', 'باحث تقنية حيوية', 'أخصائي شؤون دوائية'],
         AppLang.es: ['Farmacéutico Clínico', 'Investigador Biotecnológico', 'Especialista Regulatorio'],
         AppLang.fr: ['Pharmacien Clinicien', 'Chercheur Biotech', 'Spécialiste Réglementaire'],
+      },
+      courses: {
+        AppLang.en: ['Organic Chemistry', 'Pharmacology', 'Molecular Biology', 'Pharmaceutics'],
+        AppLang.ar: ['الكيمياء العضوية', 'علم الأدوية', 'الأحياء الجزيئية', 'الصيدلانيات'],
+        AppLang.es: ['Química Orgánica', 'Farmacología', 'Biología Molecular', 'Farmacotecnia'],
+        AppLang.fr: ['Chimie Organique', 'Pharmacologie', 'Biologie Moléculaire', 'Pharmacie Galénique'],
+      },
+      advice: {
+        AppLang.en:
+            'Focus on organic chemistry concepts and enjoy laboratory experiments with high accuracy and patience.',
+        AppLang.ar:
+            'ركّز على مفاهيم الكيمياء العضوية وتدرّب على الدقة والصبر أثناء التجارب المخبرية.',
+        AppLang.es:
+            'Enfócate en la química orgánica y disfruta del trabajo de laboratorio con alta precisión y paciencia.',
+        AppLang.fr:
+            'Concentrez-vous sur la chimie organique et cultivez la précision et la patience en laboratoire.',
       },
       icon: Icons.biotech,
     ),
@@ -409,6 +768,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.es: ['Ingeniero de Energías Renovables', 'Ingeniero de Sistemas', 'Consultor Ambiental'],
         AppLang.fr: ['Ingénieur Énergies Renouvelables', 'Ingénieur Systèmes', 'Consultant Durabilité'],
       },
+      courses: {
+        AppLang.en: ['Thermodynamics', 'Solar & Wind Systems', 'Calculus & Physics', 'Environmental Engineering'],
+        AppLang.ar: ['الديناميكا الحرارية', 'أنظمة الطاقة الشمسية والرياح', 'التفاضل والتكامل والفيزياء', 'الهندسة البيئية'],
+        AppLang.es: ['Termodinámica', 'Energía Solar y Eólica', 'Cálculo y Física', 'Ingeniería Ambiental'],
+        AppLang.fr: ['Thermodynamique', 'Énergie Solaire & Éolienne', 'Calcul & Physique', 'Génie Environnemental'],
+      },
+      advice: {
+        AppLang.en:
+            'Strengthen your calculus and physics foundations and explore hands-on science or robotics clubs.',
+        AppLang.ar:
+            'قوِّ أساسك في الرياضيات والفيزياء وشارك في أندية العلوم أو الروبوتات والتجارب العملية.',
+        AppLang.es:
+            'Refuerza tus bases en cálculo y física y participa en clubes de ciencia o robótica.',
+        AppLang.fr:
+            'Renforcez vos bases en mathématiques et physique et rejoignez des clubs scientifiques ou de robotique.',
+      },
       icon: Icons.engineering,
     ),
     CareerTrack(
@@ -446,6 +821,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.ar: ['رائد أعمال', 'مدير منتجات', 'محلل استراتيجي'],
         AppLang.es: ['Emprendedor', 'Gerente de Producto', 'Analista Estratégico'],
         AppLang.fr: ['Entrepreneur', 'Chef de Produit', 'Analyste Stratégique'],
+      },
+      courses: {
+        AppLang.en: ['Principles of Management', 'Marketing Strategy', 'Corporate Finance', 'Organizational Behavior'],
+        AppLang.ar: ['مبادئ الإدارة', 'استراتيجيات التسويق', 'تمويل الشركات', 'السلوك التنظيمي'],
+        AppLang.es: ['Principios de Gestión', 'Estrategia de Marketing', 'Finanzas Corporativas', 'Comportamiento Organizacional'],
+        AppLang.fr: ['Principes de Management', 'Stratégie Marketing', 'Finance d’Entreprise', 'Comportement Organisationnel'],
+      },
+      advice: {
+        AppLang.en:
+            'Try launching a small student project or online store to learn teamwork, budgeting, and customer needs.',
+        AppLang.ar:
+            'جرّب إطلاق مشروع طلابي صغير أو متجر إلكتروني لتتعلّم العمل الجماعي والميزانية وفهم العملاء.',
+        AppLang.es:
+            'Intenta lanzar un pequeño proyecto estudiantil para aprender trabajo en equipo, presupuestos y trato con clientes.',
+        AppLang.fr:
+            'Lancez un petit projet étudiant pour apprendre le travail d’équipe, la gestion de budget et l’écoute client.',
       },
       icon: Icons.business_center,
     ),
@@ -485,6 +876,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.es: ['Analista Financiero', 'Gestor de Inversiones', 'Especialista FinTech'],
         AppLang.fr: ['Analyste Financier', 'Gérant de Portefeuille', 'Spécialiste FinTech'],
       },
+      courses: {
+        AppLang.en: ['Macroeconomics', 'Investment Analysis', 'Financial Modeling', 'Digital Payments & FinTech'],
+        AppLang.ar: ['الاقتصاد الكلي', 'تحليل الاستثمارات', 'النمذجة المالية', 'المدفوعات والتقنية المالية'],
+        AppLang.es: ['Macroeconomía', 'Análisis de Inversiones', 'Modelado Financiero', 'Pagos Digitales y FinTech'],
+        AppLang.fr: ['Macroéconomie', 'Analyse des Investissements', 'Modélisation Financière', 'Paiements Numériques & FinTech'],
+      },
+      advice: {
+        AppLang.en:
+            'Learn spreadsheet modeling (Excel/Sheets) and follow global economic news to see theory in action.',
+        AppLang.ar:
+            'تعلّم الجداول المالية (Excel/Sheets) وتابع الأخبار الاقتصادية العالمية لربط النظرية بالواقع.',
+        AppLang.es:
+            'Aprende hojas de cálculo (Excel/Sheets) y sigue las noticias económicas globales para ver la teoría en acción.',
+        AppLang.fr:
+            'Maîtrisez les tableurs (Excel/Sheets) et suivez l’actualité économique mondiale pour relier théorie et pratique.',
+      },
       icon: Icons.trending_up,
     ),
     CareerTrack(
@@ -523,6 +930,22 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.es: ['Diseñador UX/UI', 'Diseñador de Producto', 'Director Creativo'],
         AppLang.fr: ['Designer UX/UI', 'Product Designer', 'Directeur Créatif'],
       },
+      courses: {
+        AppLang.en: ['Human-Computer Interaction', 'Typography & Color', 'Wireframing & Prototyping', 'Digital Storytelling'],
+        AppLang.ar: ['التفاعل بين الإنسان والحاسوب', 'الخطوط والألوان', 'تصميم النماذج الأولية', 'السرد الرقمي'],
+        AppLang.es: ['Interacción Humano-Computadora', 'Tipografía y Color', 'Prototipado UX', 'Narrativa Digital'],
+        AppLang.fr: ['Interaction Homme-Machine', 'Typographie & Couleur', 'Prototypage UX', 'Narration Numérique'],
+      },
+      advice: {
+        AppLang.en:
+            'Start building a visual portfolio using free design tools like Figma and redesign apps you use daily.',
+        AppLang.ar:
+            'ابدأ ببناء معرض أعمال بصري باستخدام أدوات مجانية مثل Figma وأعد تصميم واجهات تطبيقات تستخدمها يومياً.',
+        AppLang.es:
+            'Crea un portafolio visual con herramientas gratuitas como Figma y rediseña aplicaciones que uses a diario.',
+        AppLang.fr:
+            'Créez un portfolio visuel avec des outils gratuits comme Figma et repensez des applications du quotidien.',
+      },
       icon: Icons.palette,
     ),
   ];
@@ -540,6 +963,14 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  String _categoryLabel(String key, AppLang lang) {
+    final item = categories.firstWhere(
+      (c) => c.key == key,
+      orElse: () => categories.first,
+    );
+    return item.labels[lang]!;
+  }
+
   bool _matchesQuery(CareerTrack track, AppLang lang, String query) {
     if (query.trim().isEmpty) return true;
     final q = query.trim().toLowerCase();
@@ -551,6 +982,303 @@ class _HomeScreenState extends State<HomeScreen> {
         summary.contains(q) ||
         skills.contains(q) ||
         careers.contains(q);
+  }
+
+  void _openInterestQuiz(BuildContext context, AppLang lang) {
+    final t = uiText[lang]!;
+    final isRtl = lang == AppLang.ar;
+    int stepIndex = 0;
+    final Map<String, int> scores = {
+      'tech': 0,
+      'health': 0,
+      'engineering': 0,
+      'business': 0,
+      'design': 0,
+    };
+
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            final bool isFinished = stepIndex >= quizQuestions.length;
+
+            String topCategoryKey = 'tech';
+            int highestScore = -1;
+            scores.forEach((key, value) {
+              if (value > highestScore) {
+                highestScore = value;
+                topCategoryKey = key;
+              }
+            });
+
+            final recommendedTracks = tracks
+                .where((item) => item.categoryKey == topCategoryKey)
+                .toList();
+
+            return Directionality(
+              textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+              child: AlertDialog(
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+                title: Text(
+                  t['quizTitle']!,
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
+                ),
+                content: SingleChildScrollView(
+                  child: SizedBox(
+                    width: 480,
+                    child: !isFinished
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                '${t['questionOf']!} ${stepIndex + 1} ${t['ofWord']!} ${quizQuestions.length}',
+                                style: TextStyle(
+                                  color: Colors.blueGrey.shade600,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: 13,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              LinearProgressIndicator(
+                                value: (stepIndex + 1) / quizQuestions.length,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              const SizedBox(height: 16),
+                              Text(
+                                quizQuestions[stepIndex].question[lang]!,
+                                style: const TextStyle(
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(height: 12),
+                              ...quizQuestions[stepIndex].options.map(
+                                    (opt) => Padding(
+                                      padding: const EdgeInsets.only(bottom: 8),
+                                      child: OutlinedButton(
+                                        onPressed: () {
+                                          setDialogState(() {
+                                            scores[opt.categoryKey] =
+                                                (scores[opt.categoryKey] ?? 0) + 1;
+                                            stepIndex++;
+                                          });
+                                        },
+                                        style: OutlinedButton.styleFrom(
+                                          alignment: AlignmentDirectional.centerStart,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 14,
+                                            vertical: 12,
+                                          ),
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius: BorderRadius.circular(12),
+                                          ),
+                                        ),
+                                        child: Text(
+                                          opt.text[lang]!,
+                                          style: const TextStyle(fontSize: 14),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                            ],
+                          )
+                        : Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Text(
+                                t['recommendedTitle']!,
+                                style: TextStyle(
+                                  color: Colors.blueGrey.shade700,
+                                  fontSize: 14,
+                                ),
+                              ),
+                              const SizedBox(height: 8),
+                              Container(
+                                width: double.infinity,
+                                padding: const EdgeInsets.all(14),
+                                decoration: BoxDecoration(
+                                  color: const Color(0xFFEFF6FF),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(color: const Color(0xFFBFDBFE)),
+                                ),
+                                child: Text(
+                                  _categoryLabel(topCategoryKey, lang),
+                                  style: const TextStyle(
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                    color: Color(0xFF1E3A8A),
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(height: 14),
+                              ...recommendedTracks.map(
+                                (item) => ListTile(
+                                  contentPadding: EdgeInsets.zero,
+                                  leading: CircleAvatar(
+                                    backgroundColor: const Color(0xFFDBEAFE),
+                                    child: Icon(item.icon, color: const Color(0xFF1E3A8A)),
+                                  ),
+                                  title: Text(
+                                    item.title[lang]!,
+                                    style: const TextStyle(fontWeight: FontWeight.bold),
+                                  ),
+                                  subtitle: Text(
+                                    item.careers[lang]!.join(' • '),
+                                    style: const TextStyle(fontSize: 12),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                  ),
+                ),
+                actions: isFinished
+                    ? [
+                        TextButton(
+                          onPressed: () {
+                            setDialogState(() {
+                              stepIndex = 0;
+                              scores.updateAll((key, value) => 0);
+                            });
+                          },
+                          child: Text(t['retakeQuiz']!),
+                        ),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              selectedCategoryKey = topCategoryKey;
+                            });
+                            Navigator.of(dialogContext).pop();
+                          },
+                          child: Text(t['applyFilter']!),
+                        ),
+                      ]
+                    : [
+                        TextButton(
+                          onPressed: () => Navigator.of(dialogContext).pop(),
+                          child: Text(t['closeBtn']!),
+                        ),
+                      ],
+              ),
+            );
+          },
+        );
+      },
+    );
+  }
+
+  void _showTrackDetails(BuildContext context, CareerTrack track, AppLang lang) {
+    final t = uiText[lang]!;
+    final isRtl = lang == AppLang.ar;
+
+    showDialog(
+      context: context,
+      builder: (context) => Directionality(
+        textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
+        child: AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18)),
+          title: Row(
+            children: [
+              CircleAvatar(
+                backgroundColor: const Color(0xFFDBEAFE),
+                child: Icon(track.icon, color: const Color(0xFF1E3A8A)),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(
+                  track.title[lang]!,
+                  style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                ),
+              ),
+            ],
+          ),
+          content: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  track.summary[lang]!,
+                  style: const TextStyle(fontSize: 14, height: 1.5),
+                ),
+                const SizedBox(height: 16),
+                Row(
+                  children: [
+                    const Icon(Icons.menu_book, size: 18, color: Color(0xFF1E3A8A)),
+                    const SizedBox(width: 6),
+                    Text(
+                      t['coursesLabel']!,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 15,
+                        color: Color(0xFF1E3A8A),
+                      ),
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 8),
+                ...track.courses[lang]!.map(
+                  (course) => Padding(
+                    padding: const EdgeInsets.only(bottom: 4),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
+                        Expanded(child: Text(course)),
+                      ],
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  padding: const EdgeInsets.all(12),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFFEFF6FF),
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: const Color(0xFFBFDBFE)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Icon(Icons.lightbulb, size: 18, color: Color(0xFF1D4ED8)),
+                          const SizedBox(width: 6),
+                          Text(
+                            t['adviceLabel']!,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              color: Color(0xFF1E3A8A),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        track.advice[lang]!,
+                        style: const TextStyle(fontSize: 14, height: 1.45),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(
+                t['closeBtn']!,
+                style: const TextStyle(fontWeight: FontWeight.bold),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
@@ -662,6 +1390,26 @@ class _HomeScreenState extends State<HomeScreen> {
                     Text(
                       t['heroSubtitle']!,
                       style: const TextStyle(fontSize: 16, color: Colors.white70),
+                    ),
+                    const SizedBox(height: 18),
+                    ElevatedButton.icon(
+                      onPressed: () => _openInterestQuiz(context, lang),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.white,
+                        foregroundColor: const Color(0xFF1E3A8A),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 18,
+                          vertical: 12,
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      icon: const Icon(Icons.psychology_alt),
+                      label: Text(
+                        t['startQuiz']!,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
                     ),
                   ],
                 ),
@@ -821,6 +1569,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             style: const TextStyle(
                               color: Color(0xFF1E3A8A),
                               fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Align(
+                            alignment: AlignmentDirectional.centerEnd,
+                            child: OutlinedButton.icon(
+                              onPressed: () => _showTrackDetails(context, track, lang),
+                              icon: const Icon(Icons.info_outline, size: 18),
+                              label: Text(t['viewDetails']!),
                             ),
                           ),
                         ],

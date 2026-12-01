@@ -14,7 +14,7 @@ class CareerMapApp extends StatefulWidget {
 }
 
 class _CareerMapAppState extends State<CareerMapApp> {
-  AppLang currentLang = AppLang.en; // English by default
+  AppLang currentLang = AppLang.en;
 
   void _changeLanguage(AppLang newLang) {
     setState(() {
@@ -55,6 +55,16 @@ class _CareerMapAppState extends State<CareerMapApp> {
       ),
     );
   }
+}
+
+class CategoryItem {
+  final String key;
+  final Map<AppLang, String> labels;
+
+  const CategoryItem({
+    required this.key,
+    required this.labels,
+  });
 }
 
 class CareerTrack {
@@ -133,52 +143,52 @@ class _HomeScreenState extends State<HomeScreen> {
     },
   };
 
-  final List> categories = const [
-    {
-      'key': 'all',
-      'labels': {
+  final List<CategoryItem> categories = const [
+    CategoryItem(
+      key: 'all',
+      labels: {
         AppLang.en: 'All',
         AppLang.ar: 'الكل',
         AppLang.es: 'Todos',
         AppLang.fr: 'Tout',
       },
-    },
-    {
-      'key': 'tech',
-      'labels': {
+    ),
+    CategoryItem(
+      key: 'tech',
+      labels: {
         AppLang.en: 'Tech & Data',
         AppLang.ar: 'التقنية والبيانات',
         AppLang.es: 'Tecnología y Datos',
         AppLang.fr: 'Tech & Données',
       },
-    },
-    {
-      'key': 'health',
-      'labels': {
+    ),
+    CategoryItem(
+      key: 'health',
+      labels: {
         AppLang.en: 'Health Sciences',
         AppLang.ar: 'العلوم الصحية',
         AppLang.es: 'Ciencias de la Salud',
         AppLang.fr: 'Sciences de la Santé',
       },
-    },
-    {
-      'key': 'engineering',
-      'labels': {
+    ),
+    CategoryItem(
+      key: 'engineering',
+      labels: {
         AppLang.en: 'Engineering',
         AppLang.ar: 'الهندسة',
         AppLang.es: 'Ingeniería',
         AppLang.fr: 'Ingénierie',
       },
-    },
-    {
-      'key': 'business',
-      'labels': {
+    ),
+    CategoryItem(
+      key: 'business',
+      labels: {
         AppLang.en: 'Business & Economy',
         AppLang.ar: 'الأعمال والاقتصاد',
         AppLang.es: 'Negocios y Economía',
         AppLang.fr: 'Commerce & Économie',
       },
-    },
+    ),
   ];
 
   final List<CareerTrack> tracks = const [
@@ -470,15 +480,13 @@ class _HomeScreenState extends State<HomeScreen> {
                 spacing: 8,
                 runSpacing: 8,
                 children: categories.map((cat) {
-                  final key = cat['key'] as String;
-                  final labels = cat['labels'] as Map<AppLang, String>;
-                  final isSelected = selectedCategoryKey == key;
+                  final isSelected = selectedCategoryKey == cat.key;
                   return ChoiceChip(
-                    label: Text(labels[lang]!),
+                    label: Text(cat.labels[lang]!),
                     selected: isSelected,
                     onSelected: (_) {
                       setState(() {
-                        selectedCategoryKey = key;
+                        selectedCategoryKey = cat.key;
                       });
                     },
                   );
@@ -574,4 +582,5 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
+
 

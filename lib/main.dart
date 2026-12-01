@@ -103,6 +103,14 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   String selectedCategoryKey = 'all';
+  String searchQuery = '';
+  final TextEditingController _searchController = TextEditingController();
+
+  @override
+  void dispose() {
+    _searchController.dispose();
+    super.dispose();
+  }
 
   final Map<AppLang, Map<String, String>> uiText = const {
     AppLang.en: {
@@ -110,36 +118,48 @@ class _HomeScreenState extends State<HomeScreen> {
       'heroTitle': 'Discover Your University Major & Career Path with Confidence',
       'heroSubtitle':
           'An open platform for students worldwide to explore academic majors, key skills, and future careers.',
+      'searchHint': 'Search majors, skills, or careers...',
       'selectInterest': 'Select your area of interest:',
       'skillsLabel': 'Key Skills Required:',
       'careersLabel': 'Career Paths:',
+      'resultsCount': 'Majors found:',
+      'noResults': 'No matching majors found. Try another keyword or category.',
     },
     AppLang.ar: {
       'header': 'CareerMap | خارطة المسار المهني',
       'heroTitle': 'اكتشف تخصصك الجامعي ومسارك المهني بثقة',
       'heroSubtitle':
           'منصة مفتوحة للطلاب حول العالم لاستكشاف التخصصات، المهارات المطلوبة، ووظائف المستقبل.',
+      'searchHint': 'ابحث عن تخصص، مهارة، أو مسار وظيفي...',
       'selectInterest': 'اختر مجال اهتمامك:',
       'skillsLabel': 'أهم المهارات المطلوبة:',
       'careersLabel': 'المسارات الوظيفية:',
+      'resultsCount': 'عدد التخصصات:',
+      'noResults': 'لا توجد تخصصات مطابقة لبحثك. جرّب كلمة أخرى أو قسماً مختلفاً.',
     },
     AppLang.es: {
       'header': 'CareerMap | Guía de Carrera',
       'heroTitle': 'Descubre tu Carrera Universitaria y Futuro Profesional con Confianza',
       'heroSubtitle':
           'Una plataforma abierta para estudiantes de todo el mundo para explorar carreras, habilidades clave y empleos del futuro.',
+      'searchHint': 'Buscar carreras, habilidades o empleos...',
       'selectInterest': 'Selecciona tu área de interés:',
       'skillsLabel': 'Habilidades Clave Requeridas:',
       'careersLabel': 'Salidas Profesionales:',
+      'resultsCount': 'Carreras encontradas:',
+      'noResults': 'No se encontraron carreras. Prueba otra palabra clave o categoría.',
     },
     AppLang.fr: {
       'header': 'CareerMap | Guide d’Orientation',
       'heroTitle': 'Découvrez Votre Filière Universitaire et Parcours Professionnel',
       'heroSubtitle':
           'Une plateforme ouverte aux étudiants du monde entier pour explorer les études, les compétences clés et les métiers d’avenir.',
+      'searchHint': 'Rechercher une filière, compétence ou métier...',
       'selectInterest': 'Choisissez votre domaine d’intérêt :',
       'skillsLabel': 'Compétences Clés Requises :',
       'careersLabel': 'Débouchés Professionnels :',
+      'resultsCount': 'Filières trouvées :',
+      'noResults': 'Aucune filière trouvée. Essayez un autre mot-clé ou domaine.',
     },
   };
 
@@ -189,6 +209,15 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.fr: 'Commerce & Économie',
       },
     ),
+    CategoryItem(
+      key: 'design',
+      labels: {
+        AppLang.en: 'Design & Media',
+        AppLang.ar: 'التصميم والإعلام',
+        AppLang.es: 'Diseño y Medios',
+        AppLang.fr: 'Design & Médias',
+      },
+    ),
   ];
 
   final List<CareerTrack> tracks = const [
@@ -231,6 +260,44 @@ class _HomeScreenState extends State<HomeScreen> {
       icon: Icons.computer,
     ),
     CareerTrack(
+      categoryKey: 'tech',
+      title: {
+        AppLang.en: 'Cybersecurity & Cloud Systems',
+        AppLang.ar: 'الأمن السيبراني والأنظمة السحابية',
+        AppLang.es: 'Ciberseguridad y Sistemas en la Nube',
+        AppLang.fr: 'Cybersécurité et Systèmes Cloud',
+      },
+      category: {
+        AppLang.en: 'Tech & Data',
+        AppLang.ar: 'التقنية والبيانات',
+        AppLang.es: 'Tecnología y Datos',
+        AppLang.fr: 'Tech & Données',
+      },
+      summary: {
+        AppLang.en:
+            'Protect digital networks, secure user data, and manage resilient cloud infrastructure for global organizations.',
+        AppLang.ar:
+            'حماية الشبكات الرقمية، تأمين البيانات، وإدارة البنية السحابية للمؤسسات حول العالم.',
+        AppLang.es:
+            'Protege redes digitales, asegura datos y gestiona infraestructuras en la nube para organizaciones globales.',
+        AppLang.fr:
+            'Protégez les réseaux numériques, sécurisez les données et gérez les infrastructures cloud des organisations.',
+      },
+      skills: {
+        AppLang.en: ['Network Security', 'Risk Assessment', 'Linux & Cloud'],
+        AppLang.ar: ['أمن الشبكات', 'تقييم المخاطر', 'الحوسبة السحابية'],
+        AppLang.es: ['Seguridad de Redes', 'Evaluación de Riesgos', 'Nube y Linux'],
+        AppLang.fr: ['Sécurité Réseau', 'Analyse des Risques', 'Cloud & Linux'],
+      },
+      careers: {
+        AppLang.en: ['Security Analyst', 'Cloud Architect', 'Ethical Hacker'],
+        AppLang.ar: ['محلل أمن سيبراني', 'مهندس سحابة', 'مختبر اختراق'],
+        AppLang.es: ['Analista de Seguridad', 'Arquitecto Cloud', 'Hacker Ético'],
+        AppLang.fr: ['Analyste Sécurité', 'Architecte Cloud', 'Pentester'],
+      },
+      icon: Icons.security,
+    ),
+    CareerTrack(
       categoryKey: 'health',
       title: {
         AppLang.en: 'Medicine & Health Sciences',
@@ -267,6 +334,44 @@ class _HomeScreenState extends State<HomeScreen> {
         AppLang.fr: ['Médecin / Spécialiste', 'Chercheur Clinique', 'Spécialiste de Santé'],
       },
       icon: Icons.medical_services,
+    ),
+    CareerTrack(
+      categoryKey: 'health',
+      title: {
+        AppLang.en: 'Pharmacy & Biotechnology',
+        AppLang.ar: 'الصيدلة والتقنية الحيوية',
+        AppLang.es: 'Farmacia y Biotecnología',
+        AppLang.fr: 'Pharmacie et Biotechnologie',
+      },
+      category: {
+        AppLang.en: 'Health Sciences',
+        AppLang.ar: 'العلوم الصحية',
+        AppLang.es: 'Ciencias de la Salud',
+        AppLang.fr: 'Sciences de la Santé',
+      },
+      summary: {
+        AppLang.en:
+            'Develop innovative medications, study biological therapeutics, and ensure safe pharmaceutical care.',
+        AppLang.ar:
+            'تطوير الأدوية المبتكرة، دراسة العلاجات الحيوية، وضمان الاستخدام الآمن للدواء.',
+        AppLang.es:
+            'Desarrolla medicamentos innovadores, estudia terapias biológicas y garantiza el cuidado farmacéutico seguro.',
+        AppLang.fr:
+            'Développez des médicaments innovants, étudiez les biothérapies et assurez des soins pharmaceutiques sûrs.',
+      },
+      skills: {
+        AppLang.en: ['Chemistry & Biology', 'Lab Precision', 'Patient Counseling'],
+        AppLang.ar: ['الكيمياء والأحياء', 'الدقة المخبرية', 'الإرشاد الدوائي'],
+        AppLang.es: ['Química y Biología', 'Precisión de Laboratorio', 'Atención al Paciente'],
+        AppLang.fr: ['Chimie & Biologie', 'Rigueur en Laboratoire', 'Conseil Patient'],
+      },
+      careers: {
+        AppLang.en: ['Clinical Pharmacist', 'Biotech Researcher', 'Regulatory Specialist'],
+        AppLang.ar: ['صيدلي سريري', 'باحث تقنية حيوية', 'أخصائي شؤون دوائية'],
+        AppLang.es: ['Farmacéutico Clínico', 'Investigador Biotecnológico', 'Especialista Regulatorio'],
+        AppLang.fr: ['Pharmacien Clinicien', 'Chercheur Biotech', 'Spécialiste Réglementaire'],
+      },
+      icon: Icons.biotech,
     ),
     CareerTrack(
       categoryKey: 'engineering',
@@ -344,6 +449,82 @@ class _HomeScreenState extends State<HomeScreen> {
       },
       icon: Icons.business_center,
     ),
+    CareerTrack(
+      categoryKey: 'business',
+      title: {
+        AppLang.en: 'Finance & Digital Economy',
+        AppLang.ar: 'المالية والاقتصاد الرقمي',
+        AppLang.es: 'Finanzas y Economía Digital',
+        AppLang.fr: 'Finance et Économie Numérique',
+      },
+      category: {
+        AppLang.en: 'Business & Economy',
+        AppLang.ar: 'الأعمال والاقتصاد',
+        AppLang.es: 'Negocios y Economía',
+        AppLang.fr: 'Commerce & Économie',
+      },
+      summary: {
+        AppLang.en:
+            'Analyze global markets, manage investments, and innovate in financial technology (FinTech).',
+        AppLang.ar:
+            'تحليل الأسواق العالمية، إدارة الاستثمارات، والابتكار في التقنيات المالية.',
+        AppLang.es:
+            'Analiza mercados globales, gestiona inversiones e innova en tecnología financiera (FinTech).',
+        AppLang.fr:
+            'Analysez les marchés mondiaux, gérez les investissements et innovez dans la FinTech.',
+      },
+      skills: {
+        AppLang.en: ['Quantitative Analysis', 'Economics', 'Risk Management'],
+        AppLang.ar: ['التحليل الكمي', 'الاقتصاد', 'إدارة المخاطر'],
+        AppLang.es: ['Análisis Cuantitativo', 'Economía', 'Gestión de Riesgos'],
+        AppLang.fr: ['Analyse Quantitative', 'Économie', 'Gestion des Risques'],
+      },
+      careers: {
+        AppLang.en: ['Financial Analyst', 'Investment Manager', 'FinTech Specialist'],
+        AppLang.ar: ['محلل مالي', 'مدير استثمار', 'أخصائي تقنية مالية'],
+        AppLang.es: ['Analista Financiero', 'Gestor de Inversiones', 'Especialista FinTech'],
+        AppLang.fr: ['Analyste Financier', 'Gérant de Portefeuille', 'Spécialiste FinTech'],
+      },
+      icon: Icons.trending_up,
+    ),
+    CareerTrack(
+      categoryKey: 'design',
+      title: {
+        AppLang.en: 'UX/UI Design & Digital Media',
+        AppLang.ar: 'تصميم تجربة المستخدم والإعلام الرقمي',
+        AppLang.es: 'Diseño UX/UI y Medios Digitales',
+        AppLang.fr: 'Design UX/UI et Médias Numériques',
+      },
+      category: {
+        AppLang.en: 'Design & Media',
+        AppLang.ar: 'التصميم والإعلام',
+        AppLang.es: 'Diseño y Medios',
+        AppLang.fr: 'Design & Médias',
+      },
+      summary: {
+        AppLang.en:
+            'Craft intuitive digital products, visual identities, and interactive storytelling for global audiences.',
+        AppLang.ar:
+            'تصميم المنتجات الرقمية سهلة الاستخدام، الهويات البصرية، والمحتوى التفاعلي للجمهور العالمي.',
+        AppLang.es:
+            'Crea productos digitales intuitivos, identidades visuales y narrativa interactiva para audiencias globales.',
+        AppLang.fr:
+            'Concevez des produits numériques intuitifs, des identités visuelles et des contenus interactifs.',
+      },
+      skills: {
+        AppLang.en: ['User Research', 'Visual Design', 'Prototyping'],
+        AppLang.ar: ['أبحاث المستخدمين', 'التصميم البصري', 'النماذج الأولية'],
+        AppLang.es: ['Investigación UX', 'Diseño Visual', 'Prototipado'],
+        AppLang.fr: ['Recherche Utilisateur', 'Design Visuel', 'Prototypage'],
+      },
+      careers: {
+        AppLang.en: ['UX/UI Designer', 'Product Designer', 'Creative Director'],
+        AppLang.ar: ['مصمم تجربة مستخدم', 'مصمم منتجات رقمية', 'مدير إبداعي'],
+        AppLang.es: ['Diseñador UX/UI', 'Diseñador de Producto', 'Director Creativo'],
+        AppLang.fr: ['Designer UX/UI', 'Product Designer', 'Directeur Créatif'],
+      },
+      icon: Icons.palette,
+    ),
   ];
 
   String _langLabel(AppLang lang) {
@@ -359,13 +540,28 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  bool _matchesQuery(CareerTrack track, AppLang lang, String query) {
+    if (query.trim().isEmpty) return true;
+    final q = query.trim().toLowerCase();
+    final title = track.title[lang]!.toLowerCase();
+    final summary = track.summary[lang]!.toLowerCase();
+    final skills = track.skills[lang]!.join(' ').toLowerCase();
+    final careers = track.careers[lang]!.join(' ').toLowerCase();
+    return title.contains(q) ||
+        summary.contains(q) ||
+        skills.contains(q) ||
+        careers.contains(q);
+  }
+
   @override
   Widget build(BuildContext context) {
     final lang = widget.currentLang;
     final t = uiText[lang]!;
-    final filteredTracks = selectedCategoryKey == 'all'
-        ? tracks
-        : tracks.where((item) => item.categoryKey == selectedCategoryKey).toList();
+    final filteredTracks = tracks.where((item) {
+      final matchesCategory =
+          selectedCategoryKey == 'all' || item.categoryKey == selectedCategoryKey;
+      return matchesCategory && _matchesQuery(item, lang, searchQuery);
+    }).toList();
 
     return Scaffold(
       backgroundColor: const Color(0xFFF8FAFC),
@@ -470,7 +666,41 @@ class _HomeScreenState extends State<HomeScreen> {
                   ],
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 20),
+              TextField(
+                controller: _searchController,
+                onChanged: (value) {
+                  setState(() {
+                    searchQuery = value;
+                  });
+                },
+                decoration: InputDecoration(
+                  hintText: t['searchHint']!,
+                  prefixIcon: const Icon(Icons.search),
+                  suffixIcon: searchQuery.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(Icons.clear),
+                          onPressed: () {
+                            _searchController.clear();
+                            setState(() {
+                              searchQuery = '';
+                            });
+                          },
+                        )
+                      : null,
+                  filled: true,
+                  fillColor: Colors.white,
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.blueGrey.shade200),
+                  ),
+                  enabledBorder: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(14),
+                    borderSide: BorderSide(color: Colors.blueGrey.shade200),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 20),
               Text(
                 t['selectInterest']!,
                 style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
@@ -492,89 +722,112 @@ class _HomeScreenState extends State<HomeScreen> {
                   );
                 }).toList(),
               ),
-              const SizedBox(height: 24),
-              ...filteredTracks.map((track) {
-                final title = track.title[lang]!;
-                final category = track.category[lang]!;
-                final summary = track.summary[lang]!;
-                final skills = track.skills[lang]!;
-                final careers = track.careers[lang]!;
-
-                return Card(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
+              const SizedBox(height: 16),
+              Text(
+                '${t['resultsCount']!} ${filteredTracks.length}',
+                style: TextStyle(
+                  color: Colors.blueGrey.shade700,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 12),
+              if (filteredTracks.isEmpty)
+                Container(
+                  padding: const EdgeInsets.all(24),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
                     borderRadius: BorderRadius.circular(14),
                   ),
-                  child: Padding(
-                    padding: const EdgeInsets.all(20),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            CircleAvatar(
-                              backgroundColor: const Color(0xFFDBEAFE),
-                              child: Icon(track.icon, color: const Color(0xFF1E3A8A)),
-                            ),
-                            const SizedBox(width: 12),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    title,
-                                    style: const TextStyle(
-                                      fontSize: 19,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Text(
-                                    category,
-                                    style: TextStyle(
-                                      color: Colors.blueGrey.shade600,
-                                      fontSize: 13,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          summary,
-                          style: const TextStyle(fontSize: 15, height: 1.5),
-                        ),
-                        const SizedBox(height: 14),
-                        Text(
-                          t['skillsLabel']!,
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        const SizedBox(height: 6),
-                        Wrap(
-                          spacing: 6,
-                          runSpacing: 6,
-                          children: skills
-                              .map((s) => Chip(
-                                    label: Text(s, style: const TextStyle(fontSize: 12)),
-                                    backgroundColor: const Color(0xFFF1F5F9),
-                                  ))
-                              .toList(),
-                        ),
-                        const SizedBox(height: 10),
-                        Text(
-                          '${t['careersLabel']!} ${careers.join(' • ')}',
-                          style: const TextStyle(
-                            color: Color(0xFF1E3A8A),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      ],
+                  child: Center(
+                    child: Text(
+                      t['noResults']!,
+                      style: TextStyle(color: Colors.blueGrey.shade600, fontSize: 15),
                     ),
                   ),
-                );
-              }),
+                )
+              else
+                ...filteredTracks.map((track) {
+                  final title = track.title[lang]!;
+                  final category = track.category[lang]!;
+                  final summary = track.summary[lang]!;
+                  final skills = track.skills[lang]!;
+                  final careers = track.careers[lang]!;
+
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    elevation: 2,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(14),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(20),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            children: [
+                              CircleAvatar(
+                                backgroundColor: const Color(0xFFDBEAFE),
+                                child: Icon(track.icon, color: const Color(0xFF1E3A8A)),
+                              ),
+                              const SizedBox(width: 12),
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      title,
+                                      style: const TextStyle(
+                                        fontSize: 19,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    Text(
+                                      category,
+                                      style: TextStyle(
+                                        color: Colors.blueGrey.shade600,
+                                        fontSize: 13,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 12),
+                          Text(
+                            summary,
+                            style: const TextStyle(fontSize: 15, height: 1.5),
+                          ),
+                          const SizedBox(height: 14),
+                          Text(
+                            t['skillsLabel']!,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          const SizedBox(height: 6),
+                          Wrap(
+                            spacing: 6,
+                            runSpacing: 6,
+                            children: skills
+                                .map((s) => Chip(
+                                      label: Text(s, style: const TextStyle(fontSize: 12)),
+                                      backgroundColor: const Color(0xFFF1F5F9),
+                                    ))
+                                .toList(),
+                          ),
+                          const SizedBox(height: 10),
+                          Text(
+                            '${t['careersLabel']!} ${careers.join(' • ')}',
+                            style: const TextStyle(
+                              color: Color(0xFF1E3A8A),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }),
             ],
           ),
         ),
@@ -582,5 +835,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
-

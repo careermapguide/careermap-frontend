@@ -28,37 +28,35 @@ class _CareerMapAppState extends State<CareerMapApp> {
   String searchText = '';
   final TextEditingController _searchController = TextEditingController();
 
-  // حالة الاختبارات الثلاثة (20 سؤالاً لكل اختبار)
-  int? activeQuizIndex; // 0: المجال الدراسي، 1: الحرفية والعملية، 2: أسلوب العمل
+  int? activeQuizIndex;
   int questionStep = 0;
   final List<String> quizAnswers = [];
 
-  // حالة التعليقات المحمية
   String senderRole = 'طالب';
   final TextEditingController _authorController = TextEditingController();
   final TextEditingController _commentController = TextEditingController();
   String? commentFeedback;
   bool commentAccepted = false;
 
-  final List> commentsList = [
-    {
+  final List> commentsList = >[
+    <String, String>{
       'role': 'طالب',
       'author': 'مشارك تجريبي',
       'text': 'الدليل يساعد على مقارنة التخصصات الجامعية والمسارات العملية بوضوح.',
     },
-    {
+    <String, String>{
       'role': 'ولي أمر',
       'author': 'ولي أمر',
       'text': 'وجود تنويه أن النتائج استرشادية وليست مضمونة 100% خطوة واقعية ومهمة.',
     },
-    {
+    <String, String>{
       'role': 'جامعة',
       'author': 'جهة إرشاد أكاديمي',
       'text': 'الربط بين التخصصات الجامعية والمهارات والمرجعيات يخدم الطلبة في بداية القرار.',
     },
   ];
 
-  static const Map<String, String> domainLabelsAr = {
+  static const Map<String, String> domainLabelsAr = <String, String>{
     'all': 'الكل',
     'business': 'الأعمال والمحاسبة والتمويل والتسويق',
     'law': 'القانون',
@@ -68,8 +66,8 @@ class _CareerMapAppState extends State<CareerMapApp> {
     'crafts': 'الفنون والحرف والنجارة والسباكة والخياطة والزراعة العملية',
   };
 
-  static const List> majorsData = [
-    {
+  static const List> majorsData = >[
+    <String, dynamic>{
       'id': 'biz',
       'domain': 'business',
       'type': 'تخصص جامعي',
@@ -81,7 +79,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
       'advice':
           'اربط الفهم النظري للإدارة والمحاسبة والتمويل والتسويق بتحليل الحالات الواقعية وحساب التكلفة والعائد بهدوء.',
     },
-    {
+    <String, dynamic>{
       'id': 'law',
       'domain': 'law',
       'type': 'تخصص جامعي',
@@ -93,7 +91,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
       'advice':
           'تدرّب على قراءة النصوص والبنود بدقة وكتابة حجج متماسكة، مع مراعاة اختلاف الأنظمة والتراخيص المهنية.',
     },
-    {
+    <String, dynamic>{
       'id': 'tech',
       'domain': 'tech',
       'type': 'تخصص جامعي',
@@ -105,7 +103,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
       'advice':
           'ركّز على فهم المنطق وتقسيم المشكلة واختبار الحالات المختلفة في مشاريع عملية صغيرة.',
     },
-    {
+    <String, dynamic>{
       'id': 'eng',
       'domain': 'engineering',
       'type': 'تخصص هندسي جامعي',
@@ -117,7 +115,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
       'advice':
           'قوِّ الأساس الرياضي والعلمي، وفرّق بين الدراسة الهندسية الجامعية وبين الأعمال الحرفية أو الزراعة العملية اليومية.',
     },
-    {
+    <String, dynamic>{
       'id': 'health',
       'domain': 'health',
       'type': 'تخصص صحي جامعي',
@@ -129,7 +127,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
       'advice':
           'تتطلب هذه المسارات صبراً واستمرارية في التحصيل العلمي والمخبري مع الالتزام بالضوابط المهنية.',
     },
-    {
+    <String, dynamic>{
       'id': 'crafts',
       'domain': 'crafts',
       'type': 'مسار حرفي وعملي',
@@ -144,20 +142,20 @@ class _CareerMapAppState extends State<CareerMapApp> {
     },
   ];
 
-  static const List> quizMeta = [
-    {
+  static const List> quizMeta = >[
+    <String, String>{
       'title': '1. اختبار المجال الدراسي (20 سؤالاً)',
       'desc':
           'يساعد على استكشاف الميول الدراسية في التخصصات الجامعية والهندسية والصحية والإدارية والمحاسبية والتمويلية والتسويقية والقانونية والتقنية.',
       'defaultTarget': 'business',
     },
-    {
+    <String, String>{
       'title': '2. اختبار المسارات الحرفية والعملية (20 سؤالاً)',
       'desc':
           'يساعد على استكشاف الميول التطبيقية والحرفية في الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية.',
       'defaultTarget': 'crafts',
     },
-    {
+    <String, String>{
       'title': '3. اختبار أسلوب العمل والبيئة المفضلة (20 سؤالاً)',
       'desc':
           'يركّز على طريقة حل المشكلات، طبيعة المهام اليومية، وتفضيل العمل التحليلي أو التنظيمي أو التواصلي أو العملي.',
@@ -165,38 +163,38 @@ class _CareerMapAppState extends State<CareerMapApp> {
     },
   ];
 
-  static const List> booksData = [
-    {
+  static const List> booksData = >[
+    <String, String>{
       'title': 'العادات السبع للناس الأكثر فعالية',
       'author': 'ستيفن كوفي',
       'note':
           'يساعد الطالب على المبادرة، تحديد الأولويات، وتحمّل المسؤولية في الدراسة والحياة.',
     },
-    {
+    <String, String>{
       'title': 'الأب الغني والأب الفقير',
       'author': 'روبرت كيوساكي',
       'note':
           'يقرّب مفاهيم الثقافة المالية، الفرق بين الأصول والالتزامات، والتفكير العملي في الموارد.',
     },
-    {
+    <String, String>{
       'title': 'الرجال من المريخ والنساء من الزهرة',
       'author': 'جون غراي',
       'note':
           'يعرّف باختلاف أساليب التعبير والتواصل وفهم الآخرين في الحياة والعمل.',
     },
-    {
+    <String, String>{
       'title': 'العادات الذرية',
       'author': 'جيمس كلير',
       'note':
           'يوضّح أثر التحسينات الصغيرة المنتظمة في بناء عادة دراسية أو عملية مستمرة.',
     },
-    {
+    <String, String>{
       'title': 'سيكولوجية المال',
       'author': 'مورغان هاوسل',
       'note':
           'يركّز على سلوك الإنسان تجاه المال والصبر والقرارات طويلة المدى.',
     },
-    {
+    <String, String>{
       'title': 'كيف تكسب الأصدقاء وتؤثر في الناس',
       'author': 'ديل كارنيغي',
       'note':
@@ -233,9 +231,17 @@ class _CareerMapAppState extends State<CareerMapApp> {
     ).hasMatch(clean)) {
       return 'تم منع التعليق لاحتوائه على روابط أو أرقام هواتف أو رسائل ترويجية.';
     }
-    const blockedWords = ['غبي', 'تافه', 'حقير', 'كلب', 'حمار', 'stupid', 'idiot'];
+    const List<String> blockedWords = <String>[
+      'غبي',
+      'تافه',
+      'حقير',
+      'كلب',
+      'حمار',
+      'stupid',
+      'idiot',
+    ];
     final norm = _normalizeText(clean);
-    for (final w in blockedWords) {
+    for (final String w in blockedWords) {
       if (norm.contains(_normalizeText(w))) {
         return 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.';
       }
@@ -255,7 +261,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
       final author = _authorController.text.trim().isEmpty
           ? senderRole
           : _authorController.text.trim();
-      commentsList.insert(0, {
+      commentsList.insert(0, <String, String>{
         'role': senderRole,
         'author': author,
         'text': rawText.trim(),
@@ -279,50 +285,50 @@ class _CareerMapAppState extends State<CareerMapApp> {
 
   List> _quizOptionsFor(int quizIdx) {
     if (quizIdx == 1) {
-      return [
-        {
+      return >[
+        <String, String>{
           'domain': 'crafts',
           'label':
               'العمل اليدوي في النجارة أو التمديدات أو السباكة مع الالتزام بالسلامة',
         },
-        {
+        <String, String>{
           'domain': 'crafts',
           'label':
               'التفصيل والخياطة أو الفنون التشكيلية والحرف اليدوية والاهتمام بالتفاصيل',
         },
-        {
+        <String, String>{
           'domain': 'crafts',
           'label':
               'الزراعة العملية ومتابعة التربة والري ونمو المحاصيل في الهواء الطلق أو البيوت المحمية',
         },
-        {
+        <String, String>{
           'domain': 'engineering',
           'label': 'الربط بين التطبيق العملي والهندسة والأنظمة التقنية',
         },
       ];
     }
-    return [
-      {
+    return >[
+      <String, String>{
         'domain': 'business',
         'label': 'تحليل الأعمال والأرقام والمحاسبة والتمويل والتسويق',
       },
-      {
+      <String, String>{
         'domain': 'law',
         'label': 'قراءة النصوص والأنظمة والقانون وبناء الحجج والمنطق',
       },
-      {
+      <String, String>{
         'domain': 'tech',
         'label': 'البرمجة والحوسبة وحل المشكلات التقنية والبيانات',
       },
-      {
+      <String, String>{
         'domain': 'engineering',
         'label': 'الهندسة الكهربائية أو المعمارية أو الزراعية والتصميم',
       },
-      {
+      <String, String>{
         'domain': 'health',
         'label': 'العلوم الصحية والطب والصيدلة وفهم جسم الإنسان',
       },
-      {
+      <String, String>{
         'domain': 'crafts',
         'label':
             'المسارات الحرفية والعملية (الحرف، النجارة، السباكة، الخياطة، الزراعة العملية)',
@@ -334,18 +340,22 @@ class _CareerMapAppState extends State<CareerMapApp> {
     final isRtl = lang == AppLang.ar;
     showDialog<void>(
       context: context,
-      builder: (ctx) => Directionality(
+      builder: (BuildContext ctx) => Directionality(
         textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
         child: AlertDialog(
           title: Text(
             item['title'] as String,
-            style: const TextStyle(fontWeight: FontWeight.bold, color: kNavy, fontSize: 17),
+            style: const TextStyle(
+              fontWeight: FontWeight.bold,
+              color: kNavy,
+              fontSize: 17,
+            ),
           ),
           content: SingleChildScrollView(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               mainAxisSize: MainAxisSize.min,
-              children: [
+              children: <Widget>[
                 Text(item['summary'] as String, style: const TextStyle(height: 1.5)),
                 const SizedBox(height: 12),
                 const Text(
@@ -364,7 +374,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
               ],
             ),
           ),
-          actions: [
+          actions: <Widget>[
             TextButton(
               onPressed: () => Navigator.of(ctx).pop(),
               child: const Text('إغلاق'),
@@ -379,8 +389,10 @@ class _CareerMapAppState extends State<CareerMapApp> {
   Widget build(BuildContext context) {
     final isRtl = lang == AppLang.ar;
 
-    final filteredMajors = majorsData.where((item) {
-      final matchesDomain = selectedDomain == 'all' || item['domain'] == selectedDomain;
+    final List> filteredMajors =
+        majorsData.where((Map<String, dynamic> item) {
+      final matchesDomain =
+          selectedDomain == 'all' || item['domain'] == selectedDomain;
       if (!matchesDomain) return false;
       if (searchText.trim().isEmpty) return true;
       final q = searchText.trim().toLowerCase();
@@ -407,7 +419,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
             backgroundColor: kNavy,
             foregroundColor: Colors.white,
             title: Row(
-              children: [
+              children: <Widget>[
                 Container(
                   width: 34,
                   height: 34,
@@ -416,13 +428,17 @@ class _CareerMapAppState extends State<CareerMapApp> {
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(color: kGold, width: 1.3),
                   ),
-                  child: const Icon(Icons.explore_outlined, color: Colors.white, size: 20),
+                  child: const Icon(
+                    Icons.explore_outlined,
+                    color: Colors.white,
+                    size: 20,
+                  ),
                 ),
                 const SizedBox(width: 10),
                 const Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
+                    children: <Widget>[
                       Text(
                         'CareerMap',
                         style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
@@ -437,21 +453,24 @@ class _CareerMapAppState extends State<CareerMapApp> {
                 ),
               ],
             ),
-            actions: [
+            actions: <Widget>[
               DropdownButton<AppLang>(
                 value: lang,
                 dropdownColor: kNavy,
-                style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.bold,
+                ),
                 underline: const SizedBox.shrink(),
                 items: AppLang.values
                     .map(
-                      (l) => DropdownMenuItem<AppLang>(
+                      (AppLang l) => DropdownMenuItem<AppLang>(
                         value: l,
                         child: Text(l.name.toUpperCase()),
                       ),
                     )
                     .toList(),
-                onChanged: (v) {
+                onChanged: (AppLang? v) {
                   if (v != null) setState(() => lang = v);
                 },
               ),
@@ -459,7 +478,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
             ],
           ),
           body: Column(
-            children: [
+            children: <Widget>[
               Container(height: 3, color: kGold),
               Container(
                 color: Colors.white,
@@ -468,7 +487,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
                   child: Row(
-                    children: [
+                    children: <Widget>[
                       _navChip(NavSection.majors, 'التخصصات والمسارات'),
                       const SizedBox(width: 8),
                       _navChip(NavSection.quizzes, 'الاختبارات (3 × 20)'),
@@ -495,8 +514,9 @@ class _CareerMapAppState extends State<CareerMapApp> {
                     constraints: const BoxConstraints(maxWidth: 980),
                     child: ListView(
                       padding: const EdgeInsets.all(16),
-                      children: [
-                        if (section == NavSection.majors) _buildMajorsView(filteredMajors),
+                      children: <Widget>[
+                        if (section == NavSection.majors)
+                          _buildMajorsView(filteredMajors),
                         if (section == NavSection.quizzes) _buildQuizzesView(),
                         if (section == NavSection.library) _buildLibraryView(),
                         if (section == NavSection.community) _buildCommunityView(),
@@ -529,10 +549,10 @@ class _CareerMapAppState extends State<CareerMapApp> {
   Widget _buildMajorsView(List> items) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+      children: <Widget>[
         TextField(
           controller: _searchController,
-          onChanged: (v) => setState(() => searchText = v),
+          onChanged: (String v) => setState(() => searchText = v),
           decoration: InputDecoration(
             hintText:
                 'ابحث عن إدارة الأعمال، المحاسبة، التمويل، التسويق، القانون، الهندسة، أو الحرف...',
@@ -546,24 +566,26 @@ class _CareerMapAppState extends State<CareerMapApp> {
         Wrap(
           spacing: 8,
           runSpacing: 8,
-          children: domainLabelsAr.entries.map((e) {
-            return ChoiceChip(
-              label: Text(e.value),
-              selected: selectedDomain == e.key,
-              onSelected: (_) => setState(() => selectedDomain = e.key),
-            );
-          }).toList(),
+          children: domainLabelsAr.entries
+              .map(
+                (MapEntry<String, String> e) => ChoiceChip(
+                  label: Text(e.value),
+                  selected: selectedDomain == e.key,
+                  onSelected: (_) => setState(() => selectedDomain = e.key),
+                ),
+              )
+              .toList(),
         ),
         const SizedBox(height: 14),
-        ...items.map((item) {
-          return Card(
+        ...items.map(
+          (Map<String, dynamic> item) => Card(
             color: Colors.white,
             margin: const EdgeInsets.only(bottom: 12),
             child: Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
+                children: <Widget>[
                   Text(
                     '${item['type']} — ${item['title']}',
                     style: const TextStyle(
@@ -594,24 +616,24 @@ class _CareerMapAppState extends State<CareerMapApp> {
                 ],
               ),
             ),
-          );
-        }),
+          ),
+        ),
       ],
     );
   }
 
   Widget _buildQuizzesView() {
     if (activeQuizIndex != null) {
-      final qIdx = activeQuizIndex!;
+      final int qIdx = activeQuizIndex!;
       if (questionStep < 20) {
-        final opts = _quizOptionsFor(qIdx);
+        final List> opts = _quizOptionsFor(qIdx);
         return Card(
           color: Colors.white,
           child: Padding(
             padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 Text(
                   quizMeta[qIdx]['title']!,
                   style: const TextStyle(
@@ -632,8 +654,8 @@ class _CareerMapAppState extends State<CareerMapApp> {
                   ),
                 ),
                 const SizedBox(height: 12),
-                ...opts.map((opt) {
-                  return Padding(
+                ...opts.map(
+                  (Map<String, String> opt) => Padding(
                     padding: const EdgeInsets.only(bottom: 8),
                     child: SizedBox(
                       width: double.infinity,
@@ -650,8 +672,8 @@ class _CareerMapAppState extends State<CareerMapApp> {
                         ),
                       ),
                     ),
-                  );
-                }),
+                  ),
+                ),
                 TextButton(
                   onPressed: () => setState(() => activeQuizIndex = null),
                   child: const Text('العودة إلى قائمة الاختبارات'),
@@ -661,13 +683,13 @@ class _CareerMapAppState extends State<CareerMapApp> {
           ),
         );
       } else {
-        final Map<String, int> counts = {};
-        for (final d in quizAnswers) {
+        final Map<String, int> counts = <String, int>{};
+        for (final String d in quizAnswers) {
           counts[d] = (counts[d] ?? 0) + 1;
         }
         String bestDomain = quizMeta[qIdx]['defaultTarget']!;
         int bestScore = -1;
-        counts.forEach((k, v) {
+        counts.forEach((String k, int v) {
           if (v > bestScore) {
             bestScore = v;
             bestDomain = k;
@@ -680,7 +702,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
             padding: const EdgeInsets.all(18),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 const Text(
                   'نتيجة الاختبار (مؤشر استرشادي غير مضمون بنسبة 100%)',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: kNavy),
@@ -702,7 +724,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
                 const SizedBox(height: 14),
                 Wrap(
                   spacing: 10,
-                  children: [
+                  children: <Widget>[
                     ElevatedButton(
                       onPressed: () {
                         setState(() {
@@ -732,8 +754,8 @@ class _CareerMapAppState extends State<CareerMapApp> {
     }
 
     return Column(
-      children: List.generate(quizMeta.length, (index) {
-        final q = quizMeta[index];
+      children: List<Widget>.generate(quizMeta.length, (int index) {
+        final Map<String, String> q = quizMeta[index];
         return Card(
           color: Colors.white,
           margin: const EdgeInsets.only(bottom: 12),
@@ -765,37 +787,39 @@ class _CareerMapAppState extends State<CareerMapApp> {
 
   Widget _buildLibraryView() {
     return Column(
-      children: booksData.map((b) {
-        return Card(
-          color: Colors.white,
-          margin: const EdgeInsets.only(bottom: 12),
-          child: ListTile(
-            contentPadding: const EdgeInsets.all(16),
-            title: Text(
-              '${b['title']} — ${b['author']}',
-              style: const TextStyle(fontWeight: FontWeight.bold, color: kNavy),
+      children: booksData
+          .map(
+            (Map<String, String> b) => Card(
+              color: Colors.white,
+              margin: const EdgeInsets.only(bottom: 12),
+              child: ListTile(
+                contentPadding: const EdgeInsets.all(16),
+                title: Text(
+                  '${b['title']} — ${b['author']}',
+                  style: const TextStyle(fontWeight: FontWeight.bold, color: kNavy),
+                ),
+                subtitle: Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text(b['note']!),
+                ),
+              ),
             ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(b['note']!),
-            ),
-          ),
-        );
-      }).toList(),
+          )
+          .toList(),
     );
   }
 
   Widget _buildCommunityView() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
+      children: <Widget>[
         Card(
           color: Colors.white,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: <Widget>[
                 const Text(
                   'مشاركات الطلاب وأولياء الأمور والجامعات (مع حماية وفلترة)',
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold, color: kNavy),
@@ -803,13 +827,15 @@ class _CareerMapAppState extends State<CareerMapApp> {
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
-                  children: ['طالب', 'ولي أمر', 'جامعة'].map((r) {
-                    return ChoiceChip(
-                      label: Text(r),
-                      selected: senderRole == r,
-                      onSelected: (_) => setState(() => senderRole = r),
-                    );
-                  }).toList(),
+                  children: <String>['طالب', 'ولي أمر', 'جامعة']
+                      .map(
+                        (String r) => ChoiceChip(
+                          label: Text(r),
+                          selected: senderRole == r,
+                          onSelected: (_) => setState(() => senderRole = r),
+                        ),
+                      )
+                      .toList(),
                 ),
                 const SizedBox(height: 10),
                 TextField(
@@ -834,7 +860,7 @@ class _CareerMapAppState extends State<CareerMapApp> {
                   onPressed: _addComment,
                   child: const Text('إرسال التعليق'),
                 ),
-                if (commentFeedback != null) ...[
+                if (commentFeedback != null) ...<Widget>[
                   const SizedBox(height: 8),
                   Text(
                     commentFeedback!,
@@ -851,8 +877,8 @@ class _CareerMapAppState extends State<CareerMapApp> {
           ),
         ),
         const SizedBox(height: 12),
-        ...commentsList.map((c) {
-          return Card(
+        ...commentsList.map(
+          (Map<String, String> c) => Card(
             color: Colors.white,
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
@@ -865,8 +891,8 @@ class _CareerMapAppState extends State<CareerMapApp> {
                 child: Text(c['text']!),
               ),
             ),
-          );
-        }),
+          ),
+        ),
         const SizedBox(height: 12),
         const Card(
           color: Colors.white,
@@ -882,3 +908,4 @@ class _CareerMapAppState extends State<CareerMapApp> {
     );
   }
 }
+

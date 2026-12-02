@@ -61,11 +61,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'author_EN': 'Academic Guidance',
       'author_FR': 'Orientation académique',
       'text_AR':
-          'الربط بين التخصصات والاختبارات الثلاثة والكتب والمصادر يخدم الطلبة في بداية القرار.',
+          'الربط بين التخصصات والاختبارات والكتب والمصادر يخدم الطلبة في بداية القرار.',
       'text_EN':
-          'Connecting tracks, the three 20-question quizzes, books, and sources supports early exploration.',
+          'Connecting tracks, quizzes, books, and sources supports early exploration.',
       'text_FR':
-          'Relier les parcours, les trois tests de 20 questions, les livres et les sources aide à l’orientation.',
+          'Relier les parcours, les tests, les livres et les sources aide à l’orientation.',
     },
   ];
 
@@ -75,7 +75,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'disclaimer':
           'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
       'tab0': 'التخصصات والمسارات',
-      'tab1': 'الاختبارات (3 × 20)',
+      'tab1': 'اختبر نفسك',
       'tab2': 'المكتبة',
       'tab3': 'التعليقات والمصادر',
       'search': 'ابحث عن تخصص أو مسار حرفي أو زراعي...',
@@ -87,12 +87,27 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'نبذة عن المجال:',
       'skills': 'أبرز المهارات المطلوبة:',
       'steps': 'خطوات عملية للبدء والاستكشاف:',
-      'toQuiz': 'انتقل إلى الاختبارات',
-      'start': 'بدء',
+      'toQuiz': 'انتقل إلى اختبر نفسك',
+      'start': 'فتح الاختبار',
       'backQuizzes': 'العودة إلى قائمة الاختبارات',
-      'resultTitle': 'نتيجة الاختبار (استرشادية وليست مضمونة بنسبة 100%)',
+      'undoStep': 'السؤال السابق',
+      'quizGuide':
+          'اختر الخيار الأقرب لشخصيتك وميولك وقيمك وقدرتك على الاستمرار فيه.',
+      'capAnalytical': 'شخصية تحليلية وتنظيمية (إدارة، محاسبة، تمويل، تسويق، قانون)',
+      'capTechnical': 'موهبة تقنية وهندسية وصحية وعلمية',
+      'capCraft': 'موهبة حرفية وتطبيقية وزراعية ومهارة يدوية',
+      'riasecR': 'الواقعي (R) — عمل عملي، أدوات، نجارة، كهرباء، سباكة، زراعة',
+      'riasecI': 'الاستقصائي (I) — بحث، تحليل، علوم، برمجة، هندسة',
+      'riasecA': 'الفني (A) — إبداع، تصميم، فنون، حرف، خياطة، ابتكار بصري',
+      'riasecS': 'الاجتماعي (S) — تواصل، إرشاد، صحة، خدمة الآخرين، فريق',
+      'riasecE': 'المغامر (E) — قيادة، مبادرة، إدارة، تسويق، أعمال، إقناع',
+      'riasecC': 'التقليدي (C) — تنظيم، دقة، محاسبة، أنظمة، جداول، إجراءات',
+      'valAchievement': 'قيمة الإنجاز والتأثير والنتائج الملموسة',
+      'valAutonomy': 'قيمة الاستقلالية والإبداع والمرونة',
+      'valStability': 'قيمة الاستقرار والانضباط والخدمة والعمل المنظّم',
+      'resultTitle': 'ملخص شخصيتك وميولك وقيمك (استرشادي وليس مضموناً بنسبة 100%)',
       'resultNote':
-          'تنويه: قد تتأثر النتيجة بنسبة خطأ بسبب سوء فهم الأسئلة أو اختيار إجابات غير دقيقة، وهي أداة مساعدة للاستكشاف وليست ضماناً قطعياً.',
+          'تنويه: قد تتأثر النتيجة بنسبة خطأ بسبب سوء فهم الأسئلة أو عدم دقة الإجابات، وهي أداة مساعدة لاستكشاف نفسك وليست ضماناً قطعياً.',
       'showTracks': 'عرض التخصصات أو المسارات المرتبطة',
       'retake': 'إعادة الاختبار',
       'shelfAll': 'الكل',
@@ -111,14 +126,14 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errBad': 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.',
       'posted': 'تم نشر التعليق بعد اجتياز فحص الحماية.',
       'refs':
-          'المصادر: يستند التنظيم الاسترشادي للتخصصات والاختبارات إلى أطر إرشاد مهني عامة منها نموذج هولاند (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA)، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
+          'المصادر: يستند التنظيم الاسترشادي للتخصصات والاختبارات إلى أطر إرشاد مهني عامة منها نموذج هولاند (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA)، وأبعاد الشخصية (مثل MBTI) والقيم المهنية، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
     },
     'EN': {
       'title': 'CareerMap | Clear Pathway',
       'disclaimer':
           'Disclaimer: Results are for student guidance only and are not 100% guaranteed or accurate due to potential misunderstanding of questions or imprecise answers.',
       'tab0': 'Majors & Pathways',
-      'tab1': 'Quizzes (3 × 20)',
+      'tab1': 'Test Yourself',
       'tab2': 'Library',
       'tab3': 'Community & Sources',
       'search': 'Search a major, craft, or agricultural pathway...',
@@ -130,14 +145,29 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'About the Field:',
       'skills': 'Key Skills:',
       'steps': 'Practical Steps to Explore:',
-      'toQuiz': 'Go to Quizzes',
-      'start': 'Start',
-      'backQuizzes': 'Back to Quizzes',
-      'resultTitle': 'Quiz Result (Guidance Only — Not 100% Guaranteed)',
+      'toQuiz': 'Go to Test Yourself',
+      'start': 'Open Test',
+      'backQuizzes': 'Back to Tests List',
+      'undoStep': 'Previous Question',
+      'quizGuide':
+          'Choose the option closest to your personality, interests, values, and sustained capability.',
+      'capAnalytical': 'Analytical & Organizational Personality (Business, Accounting, Finance, Marketing, Law)',
+      'capTechnical': 'Technical, Engineering, Science & Health Talent',
+      'capCraft': 'Craft, Hands-On & Agricultural Talent',
+      'riasecR': 'Realistic (R) — Hands-on work, tools, carpentry, wiring, plumbing, agriculture',
+      'riasecI': 'Investigative (I) — Research, analysis, science, coding, engineering',
+      'riasecA': 'Artistic (A) — Creativity, design, arts, crafts, tailoring, visual expression',
+      'riasecS': 'Social (S) — Communication, guidance, health, helping others, teamwork',
+      'riasecE': 'Enterprising (E) — Leadership, initiative, management, marketing, business, persuasion',
+      'riasecC': 'Conventional (C) — Organization, accuracy, accounting, systems, records, procedures',
+      'valAchievement': 'Value of Achievement, Impact & Tangible Results',
+      'valAutonomy': 'Value of Autonomy, Creativity & Flexibility',
+      'valStability': 'Value of Stability, Discipline, Service & Structure',
+      'resultTitle': 'Personality, Interests & Values Summary (Guidance Only — Not 100% Guaranteed)',
       'resultNote':
-          'Disclaimer: Results may include error due to misunderstanding questions or imprecise choices, and serve as an exploratory aid rather than a guarantee.',
+          'Disclaimer: Results may include error due to misunderstanding questions or imprecise answers, and serve as an exploratory aid rather than a guarantee.',
       'showTracks': 'View Matching Majors & Pathways',
-      'retake': 'Retake Quiz',
+      'retake': 'Retake Test',
       'shelfAll': 'All',
       'shelfDev': 'Personal Growth',
       'shelfFin': 'Financial Literacy',
@@ -156,14 +186,14 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errBad': 'Comment blocked due to inappropriate language.',
       'posted': 'Comment published after passing safety checks.',
       'refs':
-          'Sources: Guidance structure draws on general career frameworks including Holland (RIASEC), O*NET occupational exploration concepts, and NCDA career counseling standards, distinguishing university study from craft and practical pathways.',
+          'Sources: Guidance structure draws on general career frameworks including Holland (RIASEC), O*NET occupational exploration concepts, NCDA career counseling standards, personality dimensions (such as MBTI), and work values, distinguishing university study from craft and practical pathways.',
     },
     'FR': {
       'title': 'CareerMap | Parcours Clair',
       'disclaimer':
           'Avertissement : Les résultats sont purement indicatifs pour aider l’étudiant et ne sont pas garantis ni exacts à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
       'tab0': 'Filières & Parcours',
-      'tab1': 'Tests (3 × 20)',
+      'tab1': 'Testez-vous',
       'tab2': 'Bibliothèque',
       'tab3': 'Communauté & Sources',
       'search': 'Rechercher une filière, un métier ou un parcours agricole...',
@@ -175,12 +205,27 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'À propos du domaine :',
       'skills': 'Compétences clés :',
       'steps': 'Étapes pratiques pour explorer :',
-      'toQuiz': 'Aller aux tests',
-      'start': 'Commencer',
-      'backQuizzes': 'Retour aux tests',
-      'resultTitle': 'Résultat du test (Indicatif — Non garanti à 100 %)',
+      'toQuiz': 'Aller à Testez-vous',
+      'start': 'Ouvrir le test',
+      'backQuizzes': 'Retour à la liste des tests',
+      'undoStep': 'Question précédente',
+      'quizGuide':
+          'Choisissez l’option la plus proche de votre personnalité, de vos intérêts, de vos valeurs et de votre motivation durable.',
+      'capAnalytical': 'Personnalité analytique et organisationnelle (Gestion, Comptabilité, Finance, Marketing, Droit)',
+      'capTechnical': 'Talent technique, ingénierie, sciences et santé',
+      'capCraft': 'Talent artisanal, pratique et agricole',
+      'riasecR': 'Réaliste (R) — Travail manuel, outils, menuiserie, électricité, plomberie, agriculture',
+      'riasecI': 'Investigateur (I) — Recherche, analyse, sciences, programmation, ingénierie',
+      'riasecA': 'Artistique (A) — Créativité, design, arts, artisanat, couture, création visuelle',
+      'riasecS': 'Social (S) — Communication, accompagnement, santé, aide aux autres, équipe',
+      'riasecE': 'Entreprenant (E) — Leadership, initiative, gestion, marketing, affaires, persuasion',
+      'riasecC': 'Conventionnel (C) — Organisation, rigueur, comptabilité, systèmes, procédures',
+      'valAchievement': 'Valeur d’accomplissement, d’impact et de résultats concrets',
+      'valAutonomy': 'Valeur d’autonomie, de créativité et de souplesse',
+      'valStability': 'Valeur de stabilité, de discipline, de service et de structure',
+      'resultTitle': 'Bilan personnalité, intérêts et valeurs (Indicatif — Non garanti à 100 %)',
       'resultNote':
-          'Avertissement : Le résultat peut comporter une marge d’erreur due à l’interprétation des questions ou à des réponses imprécises ; il sert d’aide à l’orientation.',
+          'Avertissement : Le résultat peut comporter une marge d’erreur due à l’interprétation des questions ou à des réponses imprécises ; il aide à explorer votre profil sans garantie absolue.',
       'showTracks': 'Voir les filières ou parcours associés',
       'retake': 'Refaire le test',
       'shelfAll': 'Tous',
@@ -203,7 +248,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errBad': 'Commentaire bloqué en raison d’un langage inapproprié.',
       'posted': 'Commentaire publié après contrôle de sécurité.',
       'refs':
-          'Sources : L’organisation indicative s’appuie sur des cadres généraux d’orientation incluant le modèle de Holland (RIASEC), les concepts d’exploration d’O*NET et les standards de la NCDA, en distinguant études universitaires et voies pratiques/métiers.',
+          'Sources : L’organisation indicative s’appuie sur des cadres généraux d’orientation incluant le modèle de Holland (RIASEC), les concepts d’exploration d’O*NET, les standards de la NCDA, les dimensions de personnalité (type MBTI) et les valeurs professionnelles, en distinguant études universitaires et voies pratiques/métiers.',
     },
   };
 
@@ -357,39 +402,55 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
+  // 4 اختبارات مستقلة؛ كل اختبار يُفتح في نافذة/عرض خاص به داخل "اختبر نفسك"
   static const List quizzes = [
     {
-      'title_AR': '1. اختبار المجال الدراسي (20 سؤالاً)',
-      'title_EN': '1. Academic Field Quiz (20 Questions)',
-      'title_FR': '1. Test du domaine académique (20 questions)',
+      'kind': 'CAP',
+      'title_AR': '1. اختبار المجال الدراسي والشخصية الأكاديمية (15 سؤالاً)',
+      'title_EN': '1. Academic Field & Study Personality Test (15 Questions)',
+      'title_FR': '1. Test des filières et personnalité d’étude (15 questions)',
       'desc_AR':
-          'يساعد على استكشاف الميول الدراسية في التخصصات الجامعية (الأعمال والمحاسبة والتمويل والتسويق، القانون، التقنية، الهندسات، والعلوم الصحية).',
+          'يستكشف شخصيتك وميولك عبر 15 سؤالاً في التحليل والتنظيم والأعمال والقانون والتقنية والهندسة والعلوم الصحية والعمل التطبيقي.',
       'desc_EN':
-          'Helps explore study interests across university majors (Business, Accounting, Finance, Marketing, Law, Tech, Engineering, and Health Sciences).',
+          'Explores your personality and interests across 15 questions on analysis, business, law, tech, engineering, health, and hands-on work.',
       'desc_FR':
-          'Aide à explorer les intérêts d’études universitaires (Gestion, Comptabilité, Finance, Marketing, Droit, Tech, Ingénierie et Santé).',
+          'Explore votre personnalité et vos intérêts sur 15 questions : analyse, gestion, droit, tech, ingénierie, santé et pratique.',
     },
     {
-      'title_AR': '2. اختبار المسارات الحرفية والعملية (20 سؤالاً)',
-      'title_EN': '2. Craft & Practical Pathways Quiz (20 Questions)',
-      'title_FR': '2. Test des métiers et parcours pratiques (20 questions)',
+      'kind': 'CAP',
+      'title_AR': '2. اختبار المواهب الحرفية والعملية والزراعية (15 سؤالاً)',
+      'title_EN': '2. Craft, Practical & Agricultural Talents Test (15 Questions)',
+      'title_FR': '2. Test des talents manuels, pratiques et agricoles (15 questions)',
       'desc_AR':
-          'يساعد على استكشاف الميول التطبيقية والحرفية (الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية).',
+          'يختبر مواهبك في الفنون والحرف، والنجارة، والتمديدات الكهربائية، والسباكة، والخياطة، والزراعة العملية مع السلامة عبر 15 سؤالاً.',
       'desc_EN':
-          'Helps explore hands-on and craft interests (Arts & Crafts, Carpentry, Wiring, Plumbing, Tailoring, and Practical Agriculture).',
+          'Explores your talents in arts & crafts, carpentry, wiring, plumbing, tailoring, and practical agriculture with safety across 15 questions.',
       'desc_FR':
-          'Aide à explorer les intérêts pratiques et manuels (Arts et métiers, Menuiserie, Électricité, Plomberie, Couture et Agriculture pratique).',
+          'Explore vos talents en arts, menuiserie, électricité, plomberie, couture et agriculture pratique avec sécurité sur 15 questions.',
     },
     {
-      'title_AR': '3. اختبار أسلوب العمل والبيئة المفضلة (20 سؤالاً)',
-      'title_EN': '3. Work Style & Environment Quiz (20 Questions)',
-      'title_FR': '3. Test du style et de l’environnement de travail (20 questions)',
+      'kind': 'RIASEC',
+      'title_AR': '3. اختبار هولاند للميول المهنية (RIASEC — 15 سؤالاً)',
+      'title_EN': '3. Holland Occupational Themes Test (RIASEC — 15 Questions)',
+      'title_FR': '3. Test des intérêts professionnels de Holland (RIASEC — 15 questions)',
       'desc_AR':
-          'يركّز على طريقة حل المشكلات وتفضيل العمل التحليلي أو التنظيمي أو المكتبي أو الميداني العملي.',
+          'نافذة خاصة لاختبار هولاند للميول الستة (R الواقعي، I الاستقصائي، A الفني، S الاجتماعي، E المغامر، C التقليدي) وتوجيهك الاسترشادي.',
       'desc_EN':
-          'Focuses on how you solve problems and prefer analytical, organizational, desk, or hands-on field work.',
+          'Dedicated test window for Holland’s 6 themes (Realistic, Investigative, Artistic, Social, Enterprising, Conventional) with pathway guidance.',
       'desc_FR':
-          'Porte sur la résolution de problèmes et la préférence pour un travail analytique, organisationnel, de bureau ou de terrain.',
+          'Fenêtre dédiée au modèle RIASEC de Holland (Réaliste, Investigateur, Artistique, Social, Entreprenant, Conventionnel).',
+    },
+    {
+      'kind': 'VALUES',
+      'title_AR': '4. اختبار تحليل الشخصية والقيم (MBTI والقيم المهنية — 15 سؤالاً)',
+      'title_EN': '4. Personality & Work Values Analysis Test (MBTI & Values — 15 Questions)',
+      'title_FR': '4. Test d’analyse de personnalité et valeurs (MBTI & Valeurs — 15 questions)',
+      'desc_AR':
+          'نافذة خاصة لتحليل أبعاد الشخصية (مثل MBTI) والقيم المهنية (الإنجاز، الاستقلالية والإبداع، الاستقرار والخدمة) عبر 15 سؤالاً.',
+      'desc_EN':
+          'Dedicated test window analyzing personality dimensions (such as MBTI) and work values (achievement, autonomy/creativity, stability/service).',
+      'desc_FR':
+          'Fenêtre dédiée à l’analyse des dimensions de personnalité (type MBTI) et valeurs professionnelles sur 15 questions.',
     },
   ];
 
@@ -486,780 +547,74 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  String _t(String key) {
-    final map = ui[lang] ?? ui['AR']!;
-    return map[key] ?? '';
-  }
-
-  String _groupLabel(String code) {
-    if (code == 'UNI') return _t('grpUni');
-    if (code == 'CRAFT') return _t('grpCraft');
-    return _t('grpAll');
-  }
-
-  String _roleLabel(String code) {
-    if (code == 'PARENT') return _t('roleParent');
-    if (code == 'UNIVERSITY') return _t('roleUni');
-    return _t('roleStudent');
-  }
-
-  String _field(Map item, String prefix) {
-    final localized = item['${prefix}_$lang'];
-    if (localized != null && localized.toString().isNotEmpty) {
-      return localized.toString();
-    }
-    return (item['${prefix}_AR'] ?? '').toString();
-  }
-
-  String _commentAuthor(Map c) {
-    final direct = (c['author'] ?? '').toString();
-    if (direct.isNotEmpty) return direct;
-    return _field(c, 'author');
-  }
-
-  String _commentText(Map c) {
-    final direct = (c['text'] ?? '').toString();
-    if (direct.isNotEmpty) return direct;
-    return _field(c, 'text');
-  }
-
-  @override
-  void dispose() {
-    _authorController.dispose();
-    _commentController.dispose();
-    super.dispose();
-  }
-
-  void _toggleTrackDetails(String keyId) {
-    setState(() {
-      expandedTrackTitle = expandedTrackTitle == keyId ? null : keyId;
-    });
-  }
-
-  String _normalize(String s) {
-    return s
-        .toLowerCase()
-        .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
-        .replaceAll(RegExp(r'[أإآ]'), 'ا')
-        .replaceAll('ة', 'ه')
-        .replaceAll('ى', 'ي')
-        .trim();
-  }
-
-  String? _guardComment(String raw) {
-    final trimmed = raw.trim();
-    if (trimmed.length < 8) {
-      return _t('errShort');
-    }
-    if (RegExp(
-      r'(http://|https://|www\.|\.com|\.net|\.org|t\.me/|wa\.me/|\+?\d{8,})',
-      caseSensitive: false,
-    ).hasMatch(trimmed)) {
-      return _t('errLink');
-    }
-    const blocked = [
-      'غبي',
-      'تافه',
-      'حقير',
-      'كلب',
-      'حمار',
-      'وسخ',
-      'stupid',
-      'idiot',
-      'moron',
-      'stupide',
-    ];
-    final norm = _normalize(trimmed);
-    for (final w in blocked) {
-      if (norm.contains(_normalize(w))) {
-        return _t('errBad');
-      }
-    }
-    return null;
-  }
-
-  void _submitComment() {
-    final err = _guardComment(_commentController.text);
-    setState(() {
-      if (err != null) {
-        commentOk = false;
-        commentMsg = err;
-        return;
-      }
-      final author = _authorController.text.trim().isEmpty
-          ? _roleLabel(senderRole)
-          : _authorController.text.trim();
-      comments.insert(0, {
-        'role': senderRole,
-        'author': author,
-        'text': _commentController.text.trim(),
-      });
-      _commentController.clear();
-      commentOk = true;
-      commentMsg = _t('posted');
-    });
-  }
-
-  String _questionPrompt(int qIndex, int qStep) {
-    final num = qStep + 1;
-    if (lang == 'EN') {
-      if (qIndex == 0) {
-        return 'Question $num of 20 (Academic Field): Which study activity appeals to you most?';
-      } else if (qIndex == 1) {
-        return 'Question $num of 20 (Craft & Practical): Which hands-on task with safety care interests you most?';
-      } else {
-        return 'Question $num of 20 (Work Style & Environment): How do you prefer solving tasks and problems?';
-      }
-    } else if (lang == 'FR') {
-      if (qIndex == 0) {
-        return 'Question $num sur 20 (Domaine académique) : Quelle activité d’étude préférez-vous ?';
-      } else if (qIndex == 1) {
-        return 'Question $num sur 20 (Métiers et pratique) : Quelle tâche pratique avec sécurité vous attire le plus ?';
-      } else {
-        return 'Question $num sur 20 (Style et environnement) : Comment préférez-vous résoudre les tâches et problèmes ?';
-      }
-    } else {
-      if (qIndex == 0) {
-        return 'سؤال $num من 20 (المجال الدراسي): ما النشاط الأكاديمي الذي تفضّله أكثر؟';
-      } else if (qIndex == 1) {
-        return 'سؤال $num من 20 (المسارات الحرفية والعملية): أي عمل تطبيقي يشدّك أكثر مع مراعاة السلامة؟';
-      } else {
-        return 'سؤال $num من 20 (أسلوب العمل والبيئة المفضلة): كيف تفضّل إنجاز المهام وحل المشكلات؟';
-      }
-    }
-  }
-
-  List _optionsForQuiz(int qIndex) {
-    if (lang == 'EN') {
-      if (qIndex == 1) {
-        return [
-          {
-            'group': 'CRAFT',
-            'label': 'Carpentry, electrical wiring, plumbing, or practical measurements',
-          },
-          {
-            'group': 'CRAFT',
-            'label': 'Tailoring, pattern making, visual arts, or handcrafts',
-          },
-          {
-            'group': 'CRAFT',
-            'label': 'Practical agriculture, soil care, irrigation, and crops',
-          },
-          {
-            'group': 'UNI',
-            'label': 'Engineering or technical analytical study',
-          },
-        ];
-      }
-      return [
+  // أسئلة الاختبار 0 (المجال الدراسي والشخصية الأكاديمية — 15 سؤالاً)
+  static const List> quiz0Questions = [
+    {
+      'q_AR': '1. أي نشاط يشدّ فضولك أكثر عند قراءة موضوع جديد؟',
+      'q_EN': '1. Which activity sparks your curiosity most when reading a new topic?',
+      'q_FR': '1. Quelle activité éveille le plus votre curiosité sur un nouveau sujet ?',
+      'opts': [
         {
           'group': 'UNI',
-          'label': 'Business, accounting, finance, marketing, or law',
+          'cap': 'ANALYTICAL',
+          'AR': 'فهم الأرقام والخطط والأنظمة والقواعد المنظمة',
+          'EN': 'Understanding numbers, plans, systems, and structured rules',
+          'FR': 'Comprendre les chiffres, plans, systèmes et règles structurées',
         },
         {
           'group': 'UNI',
-          'label': 'Programming, tech systems, engineering, or health sciences',
+          'cap': 'TECHNICAL',
+          'AR': 'معرفة كيف تعمل الأنظمة التقنية أو الهندسية أو الحيوية',
+          'EN': 'Figuring out how tech, engineering, or life systems work',
+          'FR': 'Comprendre le fonctionnement des systèmes tech, ingénierie ou santé',
         },
         {
           'group': 'CRAFT',
-          'label': 'Hands-on craft work or practical agriculture',
+          'cap': 'CRAFT',
+          'AR': 'تجربة الفكرة عملياً باليد أو في ورشة أو حقل زراعي',
+          'EN': 'Testing the idea hands-on in a workshop or agricultural field',
+          'FR': 'Tester l’idée en pratique dans un atelier ou un champ agricole',
         },
-      ];
-    } else if (lang == 'FR') {
-      if (qIndex == 1) {
-        return [
-          {
-            'group': 'CRAFT',
-            'label': 'Menuiserie, électricité, plomberie ou mesures pratiques',
-          },
-          {
-            'group': 'CRAFT',
-            'label': 'Couture, arts visuels ou travaux manuels et artisanaux',
-          },
-          {
-            'group': 'CRAFT',
-            'label': 'Agriculture pratique, sols, irrigation et cultures',
-          },
-          {
-            'group': 'UNI',
-            'label': 'Études d’ingénierie ou d’analyse technique',
-          },
-        ];
-      }
-      return [
+      ],
+    },
+    {
+      'q_AR': '2. في المشاريع الجماعية، أي دور يناسب شخصيتك وموهبتك أكثر؟',
+      'q_EN': '2. In group projects, which role fits your personality and talent best?',
+      'q_FR': '2. Dans un projet de groupe, quel rôle correspond le mieux à votre profil ?',
+      'opts': [
         {
           'group': 'UNI',
-          'label': 'Gestion, comptabilité, finance, marketing ou droit',
+          'cap': 'ANALYTICAL',
+          'AR': 'التنظيم والتخطيط وتنسيق المهام والعرض والحسابات',
+          'EN': 'Organizing, planning, coordinating tasks, pitching, and numbers',
+          'FR': 'Organiser, planifier, coordonner, présenter et gérer les chiffres',
         },
         {
           'group': 'UNI',
-          'label': 'Programmation, systèmes techniques, ingénierie ou santé',
+          'cap': 'TECHNICAL',
+          'AR': 'بناء النموذج التقني أو التحليل العلمي أو حل المشكلات المعقدة',
+          'EN': 'Building the technical model, scientific analysis, or solving complex issues',
+          'FR': 'Concevoir le modèle technique, l’analyse ou résoudre des problèmes complexes',
         },
         {
           'group': 'CRAFT',
-          'label': 'Travail manuel artisanal ou agriculture pratique',
+          'cap': 'CRAFT',
+          'AR': 'التنفيذ الميداني واليدوي وإخراج القطعة أو العمل بشكل ملموس',
+          'EN': 'Hands-on field execution and crafting a tangible physical result',
+          'FR': 'Exécution pratique sur le terrain et réalisation concrète',
         },
-      ];
-    } else {
-      if (qIndex == 1) {
-        return [
-          {
-            'group': 'CRAFT',
-            'label': 'النجارة أو التمديدات الكهربائية أو السباكة والقياسات العملية',
-          },
-          {
-            'group': 'CRAFT',
-            'label': 'الخياطة والتفصيل أو الفنون التشكيلية والحرف اليدوية',
-          },
-          {
-            'group': 'CRAFT',
-            'label': 'الزراعة العملية ومتابعة التربة والري ونمو المحاصيل',
-          },
-          {
-            'group': 'UNI',
-            'label': 'الدراسة الهندسية أو التقنية النظرية والتحليلية',
-          },
-        ];
-      }
-      return [
+      ],
+    },
+    {
+      'q_AR': '3. أي مادة أو مجال تجد فيه سهولة واستمتاعاً أطول؟',
+      'q_EN': '3. Which subject area feels easier and more enjoyable over time?',
+      'q_FR': '3. Quel domaine vous semble le plus accessible et motivant sur la durée ?',
+      'opts': [
         {
           'group': 'UNI',
-          'label': 'تحليل الأرقام والأعمال والمحاسبة والتمويل والتسويق أو القانون',
+          'cap': 'ANALYTICAL',
+          'AR': 'الاقتصاد والأعمال والمحاسبة والتسويق أو قراءة الأنظمة والقانون',
+          'EN': 'Economics, business, accounting, marketing, or legal texts',
+          'FR': 'Économie, gestion, comptabilité, marketing ou textes juridiques',
         },
         {
-          'group': 'UNI',
-          'label': 'البرمجة والأنظمة التقنية أو الهندسة أو العلوم الصحية',
-        },
-        {
-          'group': 'CRAFT',
-          'label': 'العمل الحرفي والتطبيقي المباشر أو الزراعة العملية',
-        },
-      ];
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
-    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
-
-    final filtered = tracks.where((item) {
-      final matchesGroup =
-          selectedGroup == 'ALL' || item['group'] == selectedGroup;
-      if (!matchesGroup) return false;
-      final q = query.trim().toLowerCase();
-      if (q.isEmpty) return true;
-      final text =
-          '${_field(item, 'title')} ${_field(item, 'desc')}'.toLowerCase();
-      return text.contains(q);
-    }).toList();
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      home: Directionality(
-        textDirection: dir,
-        child: Scaffold(
-          appBar: AppBar(
-            title: Text(_t('title')),
-            actions: [
-              for (final code in ['AR', 'EN', 'FR'])
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: ChoiceChip(
-                    label: Text(code),
-                    selected: lang == code,
-                    onSelected: (_) => setState(() => lang = code),
-                  ),
-                ),
-              const SizedBox(width: 6),
-            ],
-          ),
-          body: Column(
-            children: [
-              Container(
-                width: double.infinity,
-                color: const Color(0xFFFFFBEB),
-                padding: const EdgeInsets.all(10),
-                child: Text(
-                  _t('disclaimer'),
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    color: Color(0xFF78350F),
-                  ),
-                ),
-              ),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  children: List.generate(tabs.length, (index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(left: 8, right: 8),
-                      child: ChoiceChip(
-                        label: Text(tabs[index]),
-                        selected: currentTab == index,
-                        onSelected: (_) {
-                          setState(() {
-                            currentTab = index;
-                            activeQuiz = null;
-                          });
-                        },
-                      ),
-                    );
-                  }),
-                ),
-              ),
-              Expanded(
-                child: currentTab == 0
-                    ? _buildTracksTab(filtered)
-                    : currentTab == 1
-                        ? _buildQuizzesTab()
-                        : currentTab == 2
-                            ? _buildLibraryTab()
-                            : _buildCommunityTab(),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTracksTab(List filtered) {
-    return ListView(
-      padding: const EdgeInsets.all(14),
-      children: [
-        TextField(
-          onChanged: (v) => setState(() => query = v),
-          decoration: InputDecoration(
-            hintText: _t('search'),
-            prefixIcon: const Icon(Icons.search),
-            border: const OutlineInputBorder(),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          children: ['ALL', 'UNI', 'CRAFT'].map((g) {
-            return ChoiceChip(
-              label: Text(_groupLabel(g)),
-              selected: selectedGroup == g,
-              onSelected: (_) => setState(() => selectedGroup = g),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 12),
-        ...filtered.map((item) {
-          final keyId = (item['title_AR'] ?? '').toString();
-          final isExpanded = expandedTrackTitle == keyId;
-          return Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => _toggleTrackDetails(keyId),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(_field(item, 'desc')),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      TextButton(
-                        onPressed: () => _toggleTrackDetails(keyId),
-                        child: Text(
-                          isExpanded ? _t('hideDetails') : _t('details'),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (isExpanded) ...[
-                    const Divider(height: 20),
-                    Text(
-                      _t('about'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(_field(item, 'desc')),
-                    const SizedBox(height: 10),
-                    Text(
-                      _t('skills'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(_field(item, 'skills')),
-                    const SizedBox(height: 10),
-                    Text(
-                      _t('steps'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(_field(item, 'steps')),
-                    const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              currentTab = 1;
-                              activeQuiz = null;
-                            });
-                          },
-                          child: Text(_t('toQuiz')),
-                        ),
-                        OutlinedButton(
-                          onPressed: () => _toggleTrackDetails(keyId),
-                          child: Text(_t('hideDetails')),
-                        ),
-                      ],
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Widget _buildQuizzesTab() {
-    if (activeQuiz != null) {
-      final qIdx = activeQuiz!;
-      if (step < 20) {
-        final opts = _optionsForQuiz(qIdx);
-        return ListView(
-          padding: const EdgeInsets.all(14),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _field(quizzes[qIdx], 'title'),
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(value: (step + 1) / 20),
-                    const SizedBox(height: 14),
-                    Text(
-                      _questionPrompt(qIdx, step),
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    ...opts.map((o) {
-                      return Padding(
-                        padding: const EdgeInsets.only(bottom: 8),
-                        child: SizedBox(
-                          width: double.infinity,
-                          child: OutlinedButton(
-                            onPressed: () {
-                              setState(() {
-                                answers.add(o['group'] ?? '');
-                                step++;
-                              });
-                            },
-                            child: Align(
-                              alignment: AlignmentDirectional.centerStart,
-                              child: Text(o['label'] ?? ''),
-                            ),
-                          ),
-                        ),
-                      );
-                    }),
-                    TextButton(
-                      onPressed: () => setState(() => activeQuiz = null),
-                      child: Text(_t('backQuizzes')),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        );
-      } else {
-        int uniCount = 0;
-        int craftCount = 0;
-        for (final a in answers) {
-          if (a == 'UNI') {
-            uniCount++;
-          } else if (a == 'CRAFT') {
-            craftCount++;
-          }
-        }
-        final suggestedGroup = uniCount >= craftCount ? 'UNI' : 'CRAFT';
-        final summaryLine = lang == 'EN'
-            ? 'Highlighted pathway based on your answers: ${_groupLabel(suggestedGroup)} (${_t('grpUni')}: $uniCount | ${_t('grpCraft')}: $craftCount)'
-            : lang == 'FR'
-                ? 'Parcours mis en avant selon vos réponses : ${_groupLabel(suggestedGroup)} (${_t('grpUni')} : $uniCount | ${_t('grpCraft')} : $craftCount)'
-                : 'المسار الأبرز بحسب إجاباتك: ${_groupLabel(suggestedGroup)} (${_t('grpUni')}: $uniCount | ${_t('grpCraft')}: $craftCount)';
-
-        return ListView(
-          padding: const EdgeInsets.all(14),
-          children: [
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      _t('resultTitle'),
-                      style: const TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 10),
-                    Text(
-                      summaryLine,
-                      style: const TextStyle(
-                        fontSize: 15,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    Text(
-                      _t('resultNote'),
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: Color(0xFF78350F),
-                      ),
-                    ),
-                    const SizedBox(height: 14),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              selectedGroup = suggestedGroup;
-                              currentTab = 0;
-                              activeQuiz = null;
-                            });
-                          },
-                          child: Text(_t('showTracks')),
-                        ),
-                        OutlinedButton(
-                          onPressed: () {
-                            setState(() {
-                              step = 0;
-                              answers.clear();
-                            });
-                          },
-                          child: Text(_t('retake')),
-                        ),
-                      ],
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ],
-        );
-      }
-    }
-
-    return ListView.builder(
-      padding: const EdgeInsets.all(14),
-      itemCount: quizzes.length,
-      itemBuilder: (context, index) {
-        final q = quizzes[index];
-        return Card(
-          margin: const EdgeInsets.only(bottom: 10),
-          child: ListTile(
-            contentPadding: const EdgeInsets.all(14),
-            title: Text(
-              _field(q, 'title'),
-              style: const TextStyle(fontWeight: FontWeight.bold),
-            ),
-            subtitle: Padding(
-              padding: const EdgeInsets.only(top: 6),
-              child: Text(_field(q, 'desc')),
-            ),
-            trailing: ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  activeQuiz = index;
-                  step = 0;
-                  answers.clear();
-                });
-              },
-              child: Text(_t('start')),
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  Widget _buildLibraryTab() {
-    final shelves = ['ALL', 'DEV', 'FIN', 'COM'];
-    String shelfLabel(String code) {
-      if (code == 'DEV') return _t('shelfDev');
-      if (code == 'FIN') return _t('shelfFin');
-      if (code == 'COM') return _t('shelfCom');
-      return _t('shelfAll');
-    }
-
-    final visible = books.where((b) {
-      return selectedShelf == 'ALL' || b['shelf'] == selectedShelf;
-    }).toList();
-
-    return ListView(
-      padding: const EdgeInsets.all(14),
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: shelves.map((s) {
-            return ChoiceChip(
-              label: Text(shelfLabel(s)),
-              selected: selectedShelf == s,
-              onSelected: (_) => setState(() => selectedShelf = s),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 12),
-        ...visible.map((b) {
-          return Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(14),
-              title: Text(
-                '${_field(b, 'title')} — ${_field(b, 'author')}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(_field(b, 'desc')),
-              ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Widget _buildCommunityTab() {
-    return ListView(
-      padding: const EdgeInsets.all(14),
-      children: [
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _t('commTitle'),
-                  style: const TextStyle(
-                    fontSize: 17,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  children: ['STUDENT', 'PARENT', 'UNIVERSITY'].map((r) {
-                    return ChoiceChip(
-                      label: Text(_roleLabel(r)),
-                      selected: senderRole == r,
-                      onSelected: (_) => setState(() => senderRole = r),
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _authorController,
-                  decoration: InputDecoration(
-                    labelText: _t('authorHint'),
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _commentController,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                    labelText: _t('commentHint'),
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: _submitComment,
-                  child: Text(_t('send')),
-                ),
-                if (commentMsg != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    commentMsg!,
-                    style: TextStyle(
-                      color: commentOk
-                          ? const Color(0xFF166534)
-                          : const Color(0xFF991B1B),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        ...comments.map((c) {
-          return Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            child: ListTile(
-              title: Text(
-                '${_commentAuthor(c)} (${_roleLabel(c['role'])})',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(_commentText(c)),
-              ),
-            ),
-          );
-        }),
-        const SizedBox(height: 12),
-        Card(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              _t('refs'),
-              style: const TextStyle(height: 1.5),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}

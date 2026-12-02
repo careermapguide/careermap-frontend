@@ -12,9 +12,10 @@ class CareerMapBaseApp extends StatefulWidget {
 }
 
 class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
+  String lang = 'AR';
   int currentTab = 0;
   String query = '';
-  String selectedGroup = 'الكل';
+  String selectedGroup = 'ALL';
 
   // متغيرات الاختبارات الثلاثة (20 سؤالاً لكل اختبار)
   int? activeQuiz;
@@ -22,10 +23,10 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   final List answers = [];
 
   // متغيرات المكتبة
-  String selectedShelf = 'الكل';
+  String selectedShelf = 'ALL';
 
   // متغيرات التعليقات المحمية
-  String senderRole = 'طالب';
+  String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();
   String? commentMsg;
@@ -33,154 +34,466 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
 
   final List comments = [
     {
-      'role': 'طالب',
-      'author': 'مشارك تجريبي',
+      'role': 'STUDENT',
+      'author': 'Demo Student',
       'text':
-          'يساعد الدليل على مقارنة التخصصات الجامعية والمسارات الحرفية والعملية بوضوح.',
+          'Helps compare university majors and practical/craft pathways clearly.',
     },
     {
-      'role': 'ولي أمر',
-      'author': 'ولي أمر',
+      'role': 'PARENT',
+      'author': 'Parent',
       'text':
-          'تنويه أن النتائج استرشادية وليست مضمونة بنسبة 100% خطوة واقعية ومهمة للأسرة.',
+          'Clarifying that results are guidance only and not 100% guaranteed is practical for families.',
     },
     {
-      'role': 'جامعة',
-      'author': 'إرشاد أكاديمي',
+      'role': 'UNIVERSITY',
+      'author': 'Academic Guidance',
       'text':
-          'الربط بين التخصصات والاختبارات الثلاثة والكتب والمرجعيات يخدم الطلبة في بداية القرار.',
+          'Connecting tracks, the three 20-question quizzes, books, and references supports early exploration.',
     },
   ];
 
+  static const Map ui = {
+    'AR': {
+      'title': 'CareerMap | مساري واضح',
+      'disclaimer':
+          'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
+      'tab0': 'التخصصات والمسارات',
+      'tab1': 'الاختبارات (3 × 20)',
+      'tab2': 'المكتبة',
+      'tab3': 'التعليقات والمرجعيات',
+      'search': 'ابحث عن تخصص أو مسار حرفي أو زراعي...',
+      'grpAll': 'الكل',
+      'grpUni': 'جامعي',
+      'grpCraft': 'حرفي وعملي',
+      'details': 'التفاصيل',
+      'about': 'نبذة عن المجال:',
+      'skills': 'أبرز المهارات المطلوبة:',
+      'steps': 'خطوات عملية للبدء والاستكشاف:',
+      'toQuiz': 'انتقل إلى الاختبارات',
+      'close': 'إغلاق',
+      'start': 'بدء',
+      'backQuizzes': 'العودة إلى قائمة الاختبارات',
+      'resultTitle': 'نتيجة الاختبار (استرشادية وليست مضمونة بنسبة 100%)',
+      'resultNote':
+          'تنويه: قد تتأثر النتيجة بنسبة خطأ بسبب سوء فهم الأسئلة أو اختيار إجابات غير دقيقة، وهي أداة مساعدة للاستكشاف وليست ضماناً قطعياً.',
+      'showTracks': 'عرض التخصصات أو المسارات المرتبطة',
+      'retake': 'إعادة الاختبار',
+      'shelfAll': 'الكل',
+      'shelfDev': 'تطوير الشخصية',
+      'shelfFin': 'الوعي المالي',
+      'shelfCom': 'التواصل',
+      'commTitle': 'مشاركات الطلاب وأولياء الأمور والجامعات (محمية ومفلترة)',
+      'roleStudent': 'طالب',
+      'roleParent': 'ولي أمر',
+      'roleUni': 'جامعة',
+      'authorHint': 'الاسم أو اسم الجامعة (اختياري)',
+      'commentHint': 'اكتب تعليقك (يُمنع السب والروابط وأرقام الهواتف)',
+      'send': 'إرسال التعليق',
+      'errShort': 'يرجى كتابة تعليق واضح لا يقل عن 8 أحرف.',
+      'errLink': 'تم منع التعليق لاحتوائه على روابط أو أرقام هواتف.',
+      'errBad': 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.',
+      'posted': 'تم نشر التعليق بعد اجتياز فحص الحماية.',
+      'refs':
+          'المرجعيات: يستند التنظيم الاسترشادي للتخصصات والاختبارات إلى أطر إرشاد مهني عامة منها نموذج هولاند (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA)، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
+    },
+    'EN': {
+      'title': 'CareerMap | Clear Pathway',
+      'disclaimer':
+          'Disclaimer: Results are for student guidance only and are not 100% guaranteed or accurate due to potential misunderstanding of questions or imprecise answers.',
+      'tab0': 'Majors & Pathways',
+      'tab1': 'Quizzes (3 × 20)',
+      'tab2': 'Library',
+      'tab3': 'Community & References',
+      'search': 'Search a major, craft, or agricultural pathway...',
+      'grpAll': 'All',
+      'grpUni': 'University',
+      'grpCraft': 'Craft & Practical',
+      'details': 'Details',
+      'about': 'About the Field:',
+      'skills': 'Key Skills:',
+      'steps': 'Practical Steps to Explore:',
+      'toQuiz': 'Go to Quizzes',
+      'close': 'Close',
+      'start': 'Start',
+      'backQuizzes': 'Back to Quizzes',
+      'resultTitle': 'Quiz Result (Guidance Only — Not 100% Guaranteed)',
+      'resultNote':
+          'Disclaimer: Results may include error due to misunderstanding questions or imprecise choices, and serve as an exploratory aid rather than a guarantee.',
+      'showTracks': 'View Matching Majors & Pathways',
+      'retake': 'Retake Quiz',
+      'shelfAll': 'All',
+      'shelfDev': 'Personal Growth',
+      'shelfFin': 'Financial Literacy',
+      'shelfCom': 'Communication',
+      'commTitle':
+          'Students, Parents & Universities Comments (Moderated & Filtered)',
+      'roleStudent': 'Student',
+      'roleParent': 'Parent',
+      'roleUni': 'University',
+      'authorHint': 'Name or University Name (Optional)',
+      'commentHint':
+          'Write your comment (profanity, links, and phone numbers blocked)',
+      'send': 'Post Comment',
+      'errShort': 'Please write a clear comment of at least 8 characters.',
+      'errLink': 'Comment blocked because it contains links or phone numbers.',
+      'errBad': 'Comment blocked due to inappropriate language.',
+      'posted': 'Comment published after passing safety checks.',
+      'refs':
+          'References: Guidance structure draws on general career frameworks including Holland (RIASEC), O*NET occupational exploration concepts, and NCDA career counseling standards, distinguishing university study from craft and practical pathways.',
+    },
+    'FR': {
+      'title': 'CareerMap | Parcours Clair',
+      'disclaimer':
+          'Avertissement : Les résultats sont purement indicatifs pour aider l’étudiant et ne sont pas garantis ni exacts à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
+      'tab0': 'Filières & Parcours',
+      'tab1': 'Tests (3 × 20)',
+      'tab2': 'Bibliothèque',
+      'tab3': 'Communauté & Références',
+      'search': 'Rechercher une filière, un métier ou un parcours agricole...',
+      'grpAll': 'Tous',
+      'grpUni': 'Universitaire',
+      'grpCraft': 'Métiers & Pratique',
+      'details': 'Détails',
+      'about': 'À propos du domaine :',
+      'skills': 'Compétences clés :',
+      'steps': 'Étapes pratiques pour explorer :',
+      'toQuiz': 'Aller aux tests',
+      'close': 'Fermer',
+      'start': 'Commencer',
+      'backQuizzes': 'Retour aux tests',
+      'resultTitle': 'Résultat du test (Indicatif — Non garanti à 100 %)',
+      'resultNote':
+          'Avertissement : Le résultat peut comporter une marge d’erreur due à l’interprétation des questions ou à des réponses imprécises ; il sert d’aide à l’orientation.',
+      'showTracks': 'Voir les filières ou parcours associés',
+      'retake': 'Refaire le test',
+      'shelfAll': 'Tous',
+      'shelfDev': 'Développement personnel',
+      'shelfFin': 'Éducation financière',
+      'shelfCom': 'Communication',
+      'commTitle':
+          'Commentaires Étudiants, Parents & Universités (Modérés et filtrés)',
+      'roleStudent': 'Étudiant',
+      'roleParent': 'Parent',
+      'roleUni': 'Université',
+      'authorHint': 'Nom ou Université (Optionnel)',
+      'commentHint':
+          'Écrivez votre commentaire (insultes, liens et numéros bloqués)',
+      'send': 'Publier le commentaire',
+      'errShort':
+          'Veuillez écrire un commentaire clair d’au moins 8 caractères.',
+      'errLink':
+          'Commentaire bloqué car il contient des liens ou des numéros de téléphone.',
+      'errBad': 'Commentaire bloqué en raison d’un langage inapproprié.',
+      'posted': 'Commentaire publié après contrôle de sécurité.',
+      'refs':
+          'Références : L’organisation indicative s’appuie sur des cadres généraux d’orientation incluant le modèle de Holland (RIASEC), les concepts d’exploration d’O*NET et les standards de la NCDA, en distinguant études universitaires et voies pratiques/métiers.',
+    },
+  };
+
   static const List tracks = [
     {
-      'group': 'جامعي',
-      'title': 'إدارة الأعمال، المحاسبة، التمويل، والتسويق',
-      'desc':
+      'group': 'UNI',
+      'title_AR': 'إدارة الأعمال، المحاسبة، التمويل، والتسويق',
+      'title_EN': 'Business Administration, Accounting, Finance & Marketing',
+      'title_FR': 'Administration des affaires, Comptabilité, Finance & Marketing',
+      'desc_AR':
           'تنظيم المؤسسات واتخاذ القرار الإداري، القوائم المالية والتدقيق، الاستثمار وإدارة المخاطر، وفهم الأسواق وسلوك المستهلك.',
-      'skills':
+      'desc_EN':
+          'Organizing institutions and managerial decisions, financial statements and auditing, investing and risk management, and understanding markets and consumer behavior.',
+      'desc_FR':
+          'Organisation des institutions et décisions de gestion, états financiers et audit, investissement et gestion des risques, marchés et comportement client.',
+      'skills_AR':
           'التحليل الرقمي، التنظيم والتخطيط، التواصل المهني، والعمل الجماعي.',
-      'steps':
+      'skills_EN':
+          'Numerical analysis, organization and planning, professional communication, and teamwork.',
+      'skills_FR':
+          'Analyse chiffrée, organisation et planification, communication professionnelle et travail d’équipe.',
+      'steps_AR':
           'مراجعة أساسيات المحاسبة والاقتصاد، متابعة تقارير الأعمال، وتجربة إعداد ميزانية بسيطة.',
+      'steps_EN':
+          'Review accounting and economics basics, follow business reports, and practice building a simple budget.',
+      'steps_FR':
+          'Réviser les bases de comptabilité et d’économie, suivre l’actualité économique et créer un budget simple.',
     },
     {
-      'group': 'جامعي',
-      'title': 'القانون والدراسات القانونية',
-      'desc':
+      'group': 'UNI',
+      'title_AR': 'القانون والدراسات القانونية',
+      'title_EN': 'Law & Legal Studies',
+      'title_FR': 'Droit & Études juridiques',
+      'desc_AR':
           'قراءة النصوص والأنظمة والعقود وبناء الحجج القانونية المنضبطة وحل المنازعات.',
-      'skills':
+      'desc_EN':
+          'Reading statutes, regulations, and contracts, constructing structured legal arguments, and resolving disputes.',
+      'desc_FR':
+          'Lecture des textes, règlements et contrats, construction d’argumentations juridiques rigoureuses et résolution des litiges.',
+      'skills_AR':
           'القراءة التحليلية الدقيقة، الصياغة الواضحة، التفكير المنطقي، والإنصات.',
-      'steps':
+      'skills_EN':
+          'Careful analytical reading, clear drafting, logical reasoning, and attentive listening.',
+      'skills_FR':
+          'Lecture analytique rigoureuse, rédaction claire, raisonnement logique et écoute active.',
+      'steps_AR':
           'الاطلاع على مبادئ الأنظمة العامة، التدرب على تلخيص النصوص، وحضور جلسات نقاش أو محاكاة قانونية.',
+      'steps_EN':
+          'Explore general legal principles, practice summarizing texts, and attend legal debates or mock sessions.',
+      'steps_FR':
+          'Découvrir les principes généraux du droit, s’exercer à synthétiser des textes et assister à des débats juridiques.',
     },
     {
-      'group': 'جامعي',
-      'title': 'علوم الحاسب والأنظمة التقنية',
-      'desc':
+      'group': 'UNI',
+      'title_AR': 'علوم الحاسب والأنظمة التقنية',
+      'title_EN': 'Computer Science & Technical Systems',
+      'title_FR': 'Informatique & Systèmes techniques',
+      'desc_AR':
           'البرمجة والخوارزميات وهياكل البيانات وقواعد البيانات والشبكات وأمن المعلومات.',
-      'skills':
+      'desc_EN':
+          'Programming, algorithms, data structures, databases, networks, and information security.',
+      'desc_FR':
+          'Programmation, algorithmes, structures de données, bases de données, réseaux et sécurité informatique.',
+      'skills_AR':
           'حل المشكلات خطوة بخطوة، التفكير المنطقي، الصبر في تتبع الأخطاء، والتعلم المستمر.',
-      'steps':
+      'skills_EN':
+          'Step-by-step problem solving, logical thinking, patience in debugging, and continuous learning.',
+      'skills_FR':
+          'Résolution méthodique de problèmes, logique, patience lors du débogage et apprentissage continu.',
+      'steps_AR':
           'تعلم أساسيات لغة برمجة واحدة، بناء مشروع صغير، وفهم كيفية عمل الشبكات وقواعد البيانات.',
+      'steps_EN':
+          'Learn the basics of one programming language, build a small project, and understand networks and databases.',
+      'steps_FR':
+          'Apprendre les bases d’un langage de programmation, réaliser un petit projet et comprendre réseaux et bases de données.',
     },
     {
-      'group': 'جامعي',
-      'title': 'الهندسة الكهربائية، الهندسة المعمارية، والهندسة الزراعية',
-      'desc':
+      'group': 'UNI',
+      'title_AR': 'الهندسة الكهربائية، الهندسة المعمارية، والهندسة الزراعية',
+      'title_EN': 'Electrical, Architectural & Agricultural Engineering',
+      'title_FR': 'Génie électrique, Architecture & Génie agricole',
+      'desc_AR':
           'تطبيق الرياضيات والفيزياء والتصميم والعلوم البيئية في الطاقة والمباني والري والتربة والمحاصيل.',
-      'skills':
+      'desc_EN':
+          'Applying mathematics, physics, design, and environmental science to energy, buildings, irrigation, soil, and crops.',
+      'desc_FR':
+          'Application des mathématiques, de la physique, du design et des sciences environnementales à l’énergie, au bâti, à l’irrigation, aux sols et aux cultures.',
+      'skills_AR':
           'التفكير الهندسي، الدقة في الحسابات والقياسات، التخيل المكاني، والربط بين النظرية والتطبيق.',
-      'steps':
+      'skills_EN':
+          'Engineering mindset, precision in calculations and measurements, spatial imagination, and linking theory to practice.',
+      'skills_FR':
+          'Esprit d’ingénierie, précision des calculs et mesures, vision spatiale et lien entre théorie et pratique.',
+      'steps_AR':
           'تقوية الأساس في الرياضيات والفيزياء أو الأحياء، والاطلاع على مشاريع الطاقة أو التصميم أو أنظمة الري الحديثة.',
+      'steps_EN':
+          'Strengthen math, physics, or biology fundamentals and explore energy, design, or modern irrigation projects.',
+      'steps_FR':
+          'Renforcer les bases en maths, physique ou biologie et observer des projets d’énergie, d’architecture ou d’irrigation.',
     },
     {
-      'group': 'جامعي',
-      'title': 'الطب، الصيدلة، والعلوم الحيوية',
-      'desc':
+      'group': 'UNI',
+      'title_AR': 'الطب، الصيدلة، والعلوم الحيوية',
+      'title_EN': 'Medicine, Pharmacy & Life Sciences',
+      'title_FR': 'Médecine, Pharmacie & Sciences du vivant',
+      'desc_AR':
           'وظائف الجسم والأمراض والأدوية والتحاليل الحيوية والتفكير السريري والوقاية ورعاية المرضى.',
-      'skills':
+      'desc_EN':
+          'Body functions, diseases, medications, biological analyses, clinical reasoning, prevention, and patient care.',
+      'desc_FR':
+          'Fonctions de l’organisme, maladies, médicaments, analyses biologiques, raisonnement clinique, prévention et soins.',
+      'skills_AR':
           'الانضباط الدراسي العالي، دقة الملاحظة، المسؤولية الأخلاقية، والقدرة على العمل تحت الضغط.',
-      'steps':
+      'skills_EN':
+          'High study discipline, keen observation, ethical responsibility, and working calmly under pressure.',
+      'skills_FR':
+          'Rigueur d’étude, sens de l’observation, responsabilité éthique et calme face à la pression.',
+      'steps_AR':
           'الاهتمام بالأحياء والكيمياء، القراءة في الصحة العامة، والتعرف على بيئة المستشفيات والمختبرات.',
+      'steps_EN':
+          'Focus on biology and chemistry, read public health topics, and learn about clinical and lab environments.',
+      'steps_FR':
+          'Approfondir la biologie et la chimie, lire sur la santé publique et découvrir le milieu hospitalier ou de laboratoire.',
     },
     {
-      'group': 'حرفي وعملي',
-      'title':
+      'group': 'CRAFT',
+      'title_AR':
           'الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية',
-      'desc':
+      'title_EN':
+          'Arts & Crafts, Carpentry, Electrical Wiring, Plumbing, Tailoring & Practical Agriculture',
+      'title_FR':
+          'Arts & Métiers, Menuiserie, Électricité, Plomberie, Couture & Agriculture pratique',
+      'desc_AR':
           'تطبيق عملي في الفنون والحرف والنجارة والتمديدات والسباكة والخياطة وتجهيز التربة والري ورعاية المحاصيل مع الالتزام بالسلامة.',
-      'skills':
+      'desc_EN':
+          'Hands-on practice in arts, crafts, carpentry, wiring, plumbing, tailoring, soil preparation, irrigation, and crop care with safety compliance.',
+      'desc_FR':
+          'Pratique concrète en arts, artisanat, menuiserie, électricité, plomberie, couture, préparation des sols, irrigation et cultures dans le respect des règles de sécurité.',
+      'skills_AR':
           'المهارة اليدوية، الدقة في القياس والتنفيذ، الالتزام بقواعد السلامة، والصبر حتى إتمام العمل.',
-      'steps':
+      'skills_EN':
+          'Manual dexterity, accuracy in measuring and execution, safety compliance, and patience through completion.',
+      'skills_FR':
+          'Habileté manuelle, précision des mesures et de l’exécution, respect des règles de sécurité et persévérance.',
+      'steps_AR':
           'البدء بورشة تدريبية آمنة، التعرف على الأدوات الأساسية، وتنفيذ نماذج عملية صغيرة متدرجة.',
+      'steps_EN':
+          'Start in a safe training workshop, learn basic tools, and build small progressive practical models.',
+      'steps_FR':
+          'Débuter dans un atelier sécurisé, découvrir les outils de base et réaliser des prototypes simples progressifs.',
     },
   ];
 
   static const List quizzes = [
     {
-      'title': '1. اختبار المجال الدراسي (20 سؤالاً)',
-      'desc':
+      'title_AR': '1. اختبار المجال الدراسي (20 سؤالاً)',
+      'title_EN': '1. Academic Field Quiz (20 Questions)',
+      'title_FR': '1. Test du domaine académique (20 questions)',
+      'desc_AR':
           'يساعد على استكشاف الميول الدراسية في التخصصات الجامعية (الأعمال والمحاسبة والتمويل والتسويق، القانون، التقنية، الهندسات، والعلوم الصحية).',
-      'group': 'جامعي',
+      'desc_EN':
+          'Helps explore study interests across university majors (Business, Accounting, Finance, Marketing, Law, Tech, Engineering, and Health Sciences).',
+      'desc_FR':
+          'Aide à explorer les intérêts d’études universitaires (Gestion, Comptabilité, Finance, Marketing, Droit, Tech, Ingénierie et Santé).',
     },
     {
-      'title': '2. اختبار المسارات الحرفية والعملية (20 سؤالاً)',
-      'desc':
+      'title_AR': '2. اختبار المسارات الحرفية والعملية (20 سؤالاً)',
+      'title_EN': '2. Craft & Practical Pathways Quiz (20 Questions)',
+      'title_FR': '2. Test des métiers et parcours pratiques (20 questions)',
+      'desc_AR':
           'يساعد على استكشاف الميول التطبيقية والحرفية (الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية).',
-      'group': 'حرفي وعملي',
+      'desc_EN':
+          'Helps explore hands-on and craft interests (Arts & Crafts, Carpentry, Wiring, Plumbing, Tailoring, and Practical Agriculture).',
+      'desc_FR':
+          'Aide à explorer les intérêts pratiques et manuels (Arts et métiers, Menuiserie, Électricité, Plomberie, Couture et Agriculture pratique).',
     },
     {
-      'title': '3. اختبار أسلوب العمل والبيئة المفضلة (20 سؤالاً)',
-      'desc':
+      'title_AR': '3. اختبار أسلوب العمل والبيئة المفضلة (20 سؤالاً)',
+      'title_EN': '3. Work Style & Environment Quiz (20 Questions)',
+      'title_FR': '3. Test du style et de l’environnement de travail (20 questions)',
+      'desc_AR':
           'يركّز على طريقة حل المشكلات وتفضيل العمل التحليلي أو التنظيمي أو المكتبي أو الميداني العملي.',
-      'group': 'الكل',
+      'desc_EN':
+          'Focuses on how you solve problems and prefer analytical, organizational, desk, or hands-on field work.',
+      'desc_FR':
+          'Porte sur la résolution de problèmes et la préférence pour un travail analytique, organisationnel, de bureau ou de terrain.',
     },
   ];
 
   static const List books = [
     {
-      'shelf': 'تطوير الشخصية',
-      'title': 'العادات السبع للناس الأكثر فعالية',
-      'author': 'ستيفن كوفي',
-      'desc':
+      'shelf': 'DEV',
+      'title_AR': 'العادات السبع للناس الأكثر فعالية',
+      'title_EN': 'The 7 Habits of Highly Effective People',
+      'title_FR': 'Les 7 Habitudes de ceux qui réalisent tout ce qu’ils entreprennent',
+      'author_AR': 'ستيفن كوفي',
+      'author_EN': 'Stephen R. Covey',
+      'author_FR': 'Stephen R. Covey',
+      'desc_AR':
           'يساعد الطالب على المبادرة، تحديد الأولويات، وتحمّل المسؤولية في الدراسة والحياة.',
+      'desc_EN':
+          'Helps students take initiative, prioritize effectively, and build personal responsibility in study and life.',
+      'desc_FR':
+          'Aide l’étudiant à prendre l’initiative, hiérarchiser ses priorités et développer sa responsabilité.',
     },
     {
-      'shelf': 'تطوير الشخصية',
-      'title': 'العادات الذرية',
-      'author': 'جيمس كلير',
-      'desc':
+      'shelf': 'DEV',
+      'title_AR': 'العادات الذرية',
+      'title_EN': 'Atomic Habits',
+      'title_FR': 'Un rien peut tout changer (Atomic Habits)',
+      'author_AR': 'جيمس كلير',
+      'author_EN': 'James Clear',
+      'author_FR': 'James Clear',
+      'desc_AR':
           'يوضّح أثر التحسينات الصغيرة المنتظمة في بناء عادة دراسية أو عملية مستمرة.',
+      'desc_EN':
+          'Shows how small consistent improvements build lasting study or practical habits.',
+      'desc_FR':
+          'Montre comment de petites améliorations régulières créent des habitudes durables d’étude ou de pratique.',
     },
     {
-      'shelf': 'الوعي المالي',
-      'title': 'الأب الغني والأب الفقير',
-      'author': 'روبرت كيوساكي',
-      'desc':
+      'shelf': 'FIN',
+      'title_AR': 'الأب الغني والأب الفقير',
+      'title_EN': 'Rich Dad Poor Dad',
+      'title_FR': 'Père riche, père pauvre',
+      'author_AR': 'روبرت كيوساكي',
+      'author_EN': 'Robert T. Kiyosaki',
+      'author_FR': 'Robert T. Kiyosaki',
+      'desc_AR':
           'يقرّب مفاهيم الثقافة المالية، الفرق بين الأصول والالتزامات، والتفكير العملي في الموارد.',
+      'desc_EN':
+          'Introduces financial literacy concepts, assets vs. liabilities, and practical resource thinking.',
+      'desc_FR':
+          'Initie à la culture financière, la différence entre actifs et passifs et la gestion pratique des ressources.',
     },
     {
-      'shelf': 'الوعي المالي',
-      'title': 'سيكولوجية المال',
-      'author': 'مورغان هاوسل',
-      'desc':
+      'shelf': 'FIN',
+      'title_AR': 'سيكولوجية المال',
+      'title_EN': 'The Psychology of Money',
+      'title_FR': 'La Psychologie de l’argent',
+      'author_AR': 'مورغان هاوسل',
+      'author_EN': 'Morgan Housel',
+      'author_FR': 'Morgan Housel',
+      'desc_AR':
           'يركّز على سلوك الإنسان تجاه المال والصبر والقرارات طويلة المدى.',
+      'desc_EN':
+          'Focuses on human behavior around money, patience, and long-term decisions.',
+      'desc_FR':
+          'Met l’accent sur le comportement humain face à l’argent, la patience et les décisions à long terme.',
     },
     {
-      'shelf': 'التواصل',
-      'title': 'الرجال من المريخ والنساء من الزهرة',
-      'author': 'جون غراي',
-      'desc':
+      'shelf': 'COM',
+      'title_AR': 'الرجال من المريخ والنساء من الزهرة',
+      'title_EN': 'Men Are from Mars, Women Are from Venus',
+      'title_FR': 'Les hommes viennent de Mars, les femmes viennent de Vénus',
+      'author_AR': 'جون غراي',
+      'author_EN': 'John Gray',
+      'author_FR': 'John Gray',
+      'desc_AR':
           'يعرّف باختلاف أساليب التعبير والتواصل وفهم الآخرين في الحياة والعمل.',
+      'desc_EN':
+          'Explores differences in expression and communication to understand others in life and work.',
+      'desc_FR':
+          'Aborde les différences d’expression et de communication pour mieux comprendre les autres.',
     },
     {
-      'shelf': 'التواصل',
-      'title': 'كيف تكسب الأصدقاء وتؤثر في الناس',
-      'author': 'ديل كارنيغي',
-      'desc':
+      'shelf': 'COM',
+      'title_AR': 'كيف تكسب الأصدقاء وتؤثر في الناس',
+      'title_EN': 'How to Win Friends and Influence People',
+      'title_FR': 'Comment se faire des amis et influencer les autres',
+      'author_AR': 'ديل كارنيغي',
+      'author_EN': 'Dale Carnegie',
+      'author_FR': 'Dale Carnegie',
+      'desc_AR':
           'ينمّي مهارات الإنصات والاحترام وبناء علاقات إيجابية ومهنية.',
+      'desc_EN':
+          'Develops listening skills, respect, and positive personal and professional relationships.',
+      'desc_FR':
+          'Développe l’écoute, le respect et la construction de relations positives et professionnelles.',
     },
   ];
+
+  String _t(String key) {
+    final map = ui[lang] ?? ui['AR']!;
+    return map[key] ?? '';
+  }
+
+  String _groupLabel(String code) {
+    if (code == 'UNI') return _t('grpUni');
+    if (code == 'CRAFT') return _t('grpCraft');
+    return _t('grpAll');
+  }
+
+  String _roleLabel(String code) {
+    if (code == 'PARENT') return _t('roleParent');
+    if (code == 'UNIVERSITY') return _t('roleUni');
+    return _t('roleStudent');
+  }
+
+  String _field(Map item, String prefix) {
+    final localized = item['${prefix}_$lang'];
+    if (localized != null && localized.toString().isNotEmpty) {
+      return localized.toString();
+    }
+    return (item['${prefix}_AR'] ?? '').toString();
+  }
 
   @override
   void dispose() {
@@ -190,38 +503,39 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   }
 
   void _showTrackDetails(Map item) {
+    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
     showDialog(
       context: context,
       builder: (ctx) {
         return Directionality(
-          textDirection: TextDirection.rtl,
+          textDirection: dir,
           child: AlertDialog(
-            title: Text('${item['group']} — ${item['title']}'),
+            title: Text('${_groupLabel(item['group'])} — ${_field(item, 'title')}'),
             content: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
-                    'نبذة عن المجال:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Text(
+                    _t('about'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
-                  Text(item['desc'] ?? ''),
+                  Text(_field(item, 'desc')),
                   const SizedBox(height: 12),
-                  const Text(
-                    'أبرز المهارات المطلوبة:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Text(
+                    _t('skills'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
-                  Text(item['skills'] ?? ''),
+                  Text(_field(item, 'skills')),
                   const SizedBox(height: 12),
-                  const Text(
-                    'خطوات عملية للبدء والاستكشاف:',
-                    style: TextStyle(fontWeight: FontWeight.bold),
+                  Text(
+                    _t('steps'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
                   ),
                   const SizedBox(height: 4),
-                  Text(item['steps'] ?? ''),
+                  Text(_field(item, 'steps')),
                 ],
               ),
             ),
@@ -234,11 +548,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     activeQuiz = null;
                   });
                 },
-                child: const Text('انتقل إلى الاختبارات'),
+                child: Text(_t('toQuiz')),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.of(ctx).pop(),
-                child: const Text('إغلاق'),
+                child: Text(_t('close')),
               ),
             ],
           ),
@@ -260,13 +574,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String? _guardComment(String raw) {
     final trimmed = raw.trim();
     if (trimmed.length < 8) {
-      return 'يرجى كتابة تعليق واضح لا يقل عن 8 أحرف.';
+      return _t('errShort');
     }
     if (RegExp(
       r'(http://|https://|www\.|\.com|\.net|\.org|t\.me/|wa\.me/|\+?\d{8,})',
       caseSensitive: false,
     ).hasMatch(trimmed)) {
-      return 'تم منع التعليق لاحتوائه على روابط أو أرقام هواتف.';
+      return _t('errLink');
     }
     const blocked = [
       'غبي',
@@ -278,11 +592,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'stupid',
       'idiot',
       'moron',
+      'idiot',
+      'stupide',
     ];
     final norm = _normalize(trimmed);
     for (final w in blocked) {
       if (norm.contains(_normalize(w))) {
-        return 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.';
+        return _t('errBad');
       }
     }
     return null;
@@ -297,7 +613,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         return;
       }
       final author = _authorController.text.trim().isEmpty
-          ? senderRole
+          ? _roleLabel(senderRole)
           : _authorController.text.trim();
       comments.insert(0, {
         'role': senderRole,
@@ -306,84 +622,183 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       });
       _commentController.clear();
       commentOk = true;
-      commentMsg = 'تم نشر التعليق بعد اجتياز فحص الحماية.';
+      commentMsg = _t('posted');
     });
   }
 
   String _questionPrompt(int qIndex, int qStep) {
     final num = qStep + 1;
-    if (qIndex == 0) {
-      return 'سؤال $num من 20 (المجال الدراسي): ما النشاط الأكاديمي الذي تفضّله أكثر؟';
-    } else if (qIndex == 1) {
-      return 'سؤال $num من 20 (المسارات الحرفية والعملية): أي عمل تطبيقي يشدّك أكثر مع مراعاة السلامة؟';
+    if (lang == 'EN') {
+      if (qIndex == 0) {
+        return 'Question $num of 20 (Academic Field): Which study activity appeals to you most?';
+      } else if (qIndex == 1) {
+        return 'Question $num of 20 (Craft & Practical): Which hands-on task with safety care interests you most?';
+      } else {
+        return 'Question $num of 20 (Work Style & Environment): How do you prefer solving tasks and problems?';
+      }
+    } else if (lang == 'FR') {
+      if (qIndex == 0) {
+        return 'Question $num sur 20 (Domaine académique) : Quelle activité d’étude préférez-vous ?';
+      } else if (qIndex == 1) {
+        return 'Question $num sur 20 (Métiers et pratique) : Quelle tâche pratique avec sécurité vous attire le plus ?';
+      } else {
+        return 'Question $num sur 20 (Style et environnement) : Comment préférez-vous résoudre les tâches et problèmes ?';
+      }
     } else {
-      return 'سؤال $num من 20 (أسلوب العمل والبيئة المفضلة): كيف تفضّل إنجاز المهام وحل المشكلات؟';
+      if (qIndex == 0) {
+        return 'سؤال $num من 20 (المجال الدراسي): ما النشاط الأكاديمي الذي تفضّله أكثر؟';
+      } else if (qIndex == 1) {
+        return 'سؤال $num من 20 (المسارات الحرفية والعملية): أي عمل تطبيقي يشدّك أكثر مع مراعاة السلامة؟';
+      } else {
+        return 'سؤال $num من 20 (أسلوب العمل والبيئة المفضلة): كيف تفضّل إنجاز المهام وحل المشكلات؟';
+      }
     }
   }
 
   List _optionsForQuiz(int qIndex) {
-    if (qIndex == 1) {
+    if (lang == 'EN') {
+      if (qIndex == 1) {
+        return [
+          {
+            'group': 'CRAFT',
+            'label': 'Carpentry, electrical wiring, plumbing, or practical measurements',
+          },
+          {
+            'group': 'CRAFT',
+            'label': 'Tailoring, pattern making, visual arts, or handcrafts',
+          },
+          {
+            'group': 'CRAFT',
+            'label': 'Practical agriculture, soil care, irrigation, and crops',
+          },
+          {
+            'group': 'UNI',
+            'label': 'Engineering or technical analytical study',
+          },
+        ];
+      }
       return [
         {
-          'group': 'حرفي وعملي',
-          'label': 'النجارة أو التمديدات الكهربائية أو السباكة والقياسات العملية',
+          'group': 'UNI',
+          'label': 'Business, accounting, finance, marketing, or law',
         },
         {
-          'group': 'حرفي وعملي',
-          'label': 'الخياطة والتفصيل أو الفنون التشكيلية والحرف اليدوية',
+          'group': 'UNI',
+          'label': 'Programming, tech systems, engineering, or health sciences',
         },
         {
-          'group': 'حرفي وعملي',
-          'label': 'الزراعة العملية ومتابعة التربة والري ونمو المحاصيل',
+          'group': 'CRAFT',
+          'label': 'Hands-on craft work or practical agriculture',
+        },
+      ];
+    } else if (lang == 'FR') {
+      if (qIndex == 1) {
+        return [
+          {
+            'group': 'CRAFT',
+            'label': 'Menuiserie, électricité, plomberie ou mesures pratiques',
+          },
+          {
+            'group': 'CRAFT',
+            'label': 'Couture, arts visuels ou travaux manuels et artisanaux',
+          },
+          {
+            'group': 'CRAFT',
+            'label': 'Agriculture pratique, sols, irrigation et cultures',
+          },
+          {
+            'group': 'UNI',
+            'label': 'Études d’ingénierie ou d’analyse technique',
+          },
+        ];
+      }
+      return [
+        {
+          'group': 'UNI',
+          'label': 'Gestion, comptabilité, finance, marketing ou droit',
         },
         {
-          'group': 'جامعي',
-          'label': 'الدراسة الهندسية أو التقنية النظرية والتحليلية',
+          'group': 'UNI',
+          'label': 'Programmation, systèmes techniques, ingénierie ou santé',
+        },
+        {
+          'group': 'CRAFT',
+          'label': 'Travail manuel artisanal ou agriculture pratique',
+        },
+      ];
+    } else {
+      if (qIndex == 1) {
+        return [
+          {
+            'group': 'CRAFT',
+            'label': 'النجارة أو التمديدات الكهربائية أو السباكة والقياسات العملية',
+          },
+          {
+            'group': 'CRAFT',
+            'label': 'الخياطة والتفصيل أو الفنون التشكيلية والحرف اليدوية',
+          },
+          {
+            'group': 'CRAFT',
+            'label': 'الزراعة العملية ومتابعة التربة والري ونمو المحاصيل',
+          },
+          {
+            'group': 'UNI',
+            'label': 'الدراسة الهندسية أو التقنية النظرية والتحليلية',
+          },
+        ];
+      }
+      return [
+        {
+          'group': 'UNI',
+          'label': 'تحليل الأرقام والأعمال والمحاسبة والتمويل والتسويق أو القانون',
+        },
+        {
+          'group': 'UNI',
+          'label': 'البرمجة والأنظمة التقنية أو الهندسة أو العلوم الصحية',
+        },
+        {
+          'group': 'CRAFT',
+          'label': 'العمل الحرفي والتطبيقي المباشر أو الزراعة العملية',
         },
       ];
     }
-    return [
-      {
-        'group': 'جامعي',
-        'label': 'تحليل الأرقام والأعمال والمحاسبة والتمويل والتسويق أو القانون',
-      },
-      {
-        'group': 'جامعي',
-        'label': 'البرمجة والأنظمة التقنية أو الهندسة أو العلوم الصحية',
-      },
-      {
-        'group': 'حرفي وعملي',
-        'label': 'العمل الحرفي والتطبيقي المباشر أو الزراعة العملية',
-      },
-    ];
   }
 
   @override
   Widget build(BuildContext context) {
-    const tabs = [
-      'التخصصات والمسارات',
-      'الاختبارات (3 × 20)',
-      'المكتبة',
-      'التعليقات والمرجعيات',
-    ];
+    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
+    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
 
     final filtered = tracks.where((item) {
       final matchesGroup =
-          selectedGroup == 'الكل' || item['group'] == selectedGroup;
+          selectedGroup == 'ALL' || item['group'] == selectedGroup;
       if (!matchesGroup) return false;
       final q = query.trim().toLowerCase();
       if (q.isEmpty) return true;
-      final text = '${item['title']} ${item['desc']}'.toLowerCase();
+      final text =
+          '${_field(item, 'title')} ${_field(item, 'desc')}'.toLowerCase();
       return text.contains(q);
     }).toList();
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       home: Directionality(
-        textDirection: TextDirection.rtl,
+        textDirection: dir,
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('CareerMap | مساري واضح'),
+            title: Text(_t('title')),
+            actions: [
+              for (final code in ['AR', 'EN', 'FR'])
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: ChoiceChip(
+                    label: Text(code),
+                    selected: lang == code,
+                    onSelected: (_) => setState(() => lang = code),
+                  ),
+                ),
+              const SizedBox(width: 6),
+            ],
           ),
           body: Column(
             children: [
@@ -391,9 +806,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 width: double.infinity,
                 color: const Color(0xFFFFFBEB),
                 padding: const EdgeInsets.all(10),
-                child: const Text(
-                  'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
-                  style: TextStyle(fontSize: 12.5, color: Color(0xFF78350F)),
+                child: Text(
+                  _t('disclaimer'),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: Color(0xFF78350F),
+                  ),
                 ),
               ),
               SingleChildScrollView(
@@ -402,7 +820,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 child: Row(
                   children: List.generate(tabs.length, (index) {
                     return Padding(
-                      padding: const EdgeInsets.only(left: 8),
+                      padding: const EdgeInsets.only(left: 8, right: 8),
                       child: ChoiceChip(
                         label: Text(tabs[index]),
                         selected: currentTab == index,
@@ -439,18 +857,18 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       children: [
         TextField(
           onChanged: (v) => setState(() => query = v),
-          decoration: const InputDecoration(
-            hintText: 'ابحث عن تخصص أو مسار حرفي أو زراعي...',
-            prefixIcon: Icon(Icons.search),
-            border: OutlineInputBorder(),
+          decoration: InputDecoration(
+            hintText: _t('search'),
+            prefixIcon: const Icon(Icons.search),
+            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 10),
         Wrap(
           spacing: 8,
-          children: ['الكل', 'جامعي', 'حرفي وعملي'].map((g) {
+          children: ['ALL', 'UNI', 'CRAFT'].map((g) {
             return ChoiceChip(
-              label: Text(g),
+              label: Text(_groupLabel(g)),
               selected: selectedGroup == g,
               onSelected: (_) => setState(() => selectedGroup = g),
             );
@@ -463,16 +881,16 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             child: ListTile(
               onTap: () => _showTrackDetails(item),
               title: Text(
-                '${item['group']} — ${item['title']}',
+                '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(item['desc'] ?? ''),
+                child: Text(_field(item, 'desc')),
               ),
               trailing: TextButton(
                 onPressed: () => _showTrackDetails(item),
-                child: const Text('التفاصيل'),
+                child: Text(_t('details')),
               ),
             ),
           );
@@ -496,7 +914,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      quizzes[qIdx]['title'] ?? '',
+                      _field(quizzes[qIdx], 'title'),
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
@@ -535,7 +953,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     }),
                     TextButton(
                       onPressed: () => setState(() => activeQuiz = null),
-                      child: const Text('العودة إلى قائمة الاختبارات'),
+                      child: Text(_t('backQuizzes')),
                     ),
                   ],
                 ),
@@ -547,13 +965,18 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         int uniCount = 0;
         int craftCount = 0;
         for (final a in answers) {
-          if (a == 'جامعي') {
+          if (a == 'UNI') {
             uniCount++;
-          } else if (a == 'حرفي وعملي') {
+          } else if (a == 'CRAFT') {
             craftCount++;
           }
         }
-        final suggestedGroup = uniCount >= craftCount ? 'جامعي' : 'حرفي وعملي';
+        final suggestedGroup = uniCount >= craftCount ? 'UNI' : 'CRAFT';
+        final summaryLine = lang == 'EN'
+            ? 'Highlighted pathway based on your answers: ${_groupLabel(suggestedGroup)} (${_t('grpUni')}: $uniCount | ${_t('grpCraft')}: $craftCount)'
+            : lang == 'FR'
+                ? 'Parcours mis en avant selon vos réponses : ${_groupLabel(suggestedGroup)} (${_t('grpUni')} : $uniCount | ${_t('grpCraft')} : $craftCount)'
+                : 'المسار الأبرز بحسب إجاباتك: ${_groupLabel(suggestedGroup)} (${_t('grpUni')}: $uniCount | ${_t('grpCraft')}: $craftCount)';
 
         return ListView(
           padding: const EdgeInsets.all(14),
@@ -564,25 +987,28 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Text(
-                      'نتيجة الاختبار (استرشادية وليست مضمونة بنسبة 100%)',
-                      style: TextStyle(
+                    Text(
+                      _t('resultTitle'),
+                      style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 10),
                     Text(
-                      'المسار الأبرز بحسب إجاباتك: $suggestedGroup (جامعي: $uniCount | حرفي وعملي: $craftCount)',
+                      summaryLine,
                       style: const TextStyle(
                         fontSize: 15,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(height: 8),
-                    const Text(
-                      'تنويه: قد تتأثر النتيجة بنسبة خطأ بسبب سوء فهم الأسئلة أو اختيار إجابات غير دقيقة، وهي أداة مساعدة للاستكشاف وليست ضماناً قطعياً.',
-                      style: TextStyle(fontSize: 13, color: Color(0xFF78350F)),
+                    Text(
+                      _t('resultNote'),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: Color(0xFF78350F),
+                      ),
                     ),
                     const SizedBox(height: 14),
                     Wrap(
@@ -596,7 +1022,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                               activeQuiz = null;
                             });
                           },
-                          child: const Text('عرض التخصصات أو المسارات المرتبطة'),
+                          child: Text(_t('showTracks')),
                         ),
                         OutlinedButton(
                           onPressed: () {
@@ -605,7 +1031,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                               answers.clear();
                             });
                           },
-                          child: const Text('إعادة الاختبار'),
+                          child: Text(_t('retake')),
                         ),
                       ],
                     ),
@@ -628,12 +1054,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           child: ListTile(
             contentPadding: const EdgeInsets.all(14),
             title: Text(
-              q['title'] ?? '',
+              _field(q, 'title'),
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(q['desc'] ?? ''),
+              child: Text(_field(q, 'desc')),
             ),
             trailing: ElevatedButton(
               onPressed: () {
@@ -643,7 +1069,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                   answers.clear();
                 });
               },
-              child: const Text('بدء'),
+              child: Text(_t('start')),
             ),
           ),
         );
@@ -652,9 +1078,16 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   }
 
   Widget _buildLibraryTab() {
-    final shelves = ['الكل', 'تطوير الشخصية', 'الوعي المالي', 'التواصل'];
+    final shelves = ['ALL', 'DEV', 'FIN', 'COM'];
+    String shelfLabel(String code) {
+      if (code == 'DEV') return _t('shelfDev');
+      if (code == 'FIN') return _t('shelfFin');
+      if (code == 'COM') return _t('shelfCom');
+      return _t('shelfAll');
+    }
+
     final visible = books.where((b) {
-      return selectedShelf == 'الكل' || b['shelf'] == selectedShelf;
+      return selectedShelf == 'ALL' || b['shelf'] == selectedShelf;
     }).toList();
 
     return ListView(
@@ -665,7 +1098,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           runSpacing: 8,
           children: shelves.map((s) {
             return ChoiceChip(
-              label: Text(s),
+              label: Text(shelfLabel(s)),
               selected: selectedShelf == s,
               onSelected: (_) => setState(() => selectedShelf = s),
             );
@@ -678,12 +1111,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             child: ListTile(
               contentPadding: const EdgeInsets.all(14),
               title: Text(
-                '${b['title']} — ${b['author']}',
+                '${_field(b, 'title')} — ${_field(b, 'author')}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(b['desc'] ?? ''),
+                child: Text(_field(b, 'desc')),
               ),
             ),
           );
@@ -702,16 +1135,19 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                const Text(
-                  'مشاركات الطلاب وأولياء الأمور والجامعات (محمية ومفلترة)',
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                Text(
+                  _t('commTitle'),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(height: 10),
                 Wrap(
                   spacing: 8,
-                  children: ['طالب', 'ولي أمر', 'جامعة'].map((r) {
+                  children: ['STUDENT', 'PARENT', 'UNIVERSITY'].map((r) {
                     return ChoiceChip(
-                      label: Text(r),
+                      label: Text(_roleLabel(r)),
                       selected: senderRole == r,
                       onSelected: (_) => setState(() => senderRole = r),
                     );
@@ -720,25 +1156,24 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 const SizedBox(height: 10),
                 TextField(
                   controller: _authorController,
-                  decoration: const InputDecoration(
-                    labelText: 'الاسم أو اسم الجامعة (اختياري)',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: _t('authorHint'),
+                    border: const OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 10),
                 TextField(
                   controller: _commentController,
                   maxLines: 3,
-                  decoration: const InputDecoration(
-                    labelText:
-                        'اكتب تعليقك (يُمنع السب والروابط وأرقام الهواتف)',
-                    border: OutlineInputBorder(),
+                  decoration: InputDecoration(
+                    labelText: _t('commentHint'),
+                    border: const OutlineInputBorder(),
                   ),
                 ),
                 const SizedBox(height: 10),
                 ElevatedButton(
                   onPressed: _submitComment,
-                  child: const Text('إرسال التعليق'),
+                  child: Text(_t('send')),
                 ),
                 if (commentMsg != null) ...[
                   const SizedBox(height: 8),
@@ -762,7 +1197,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
               title: Text(
-                '${c['author']} (${c['role']})',
+                '${c['author']} (${_roleLabel(c['role'])})',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Padding(
@@ -773,12 +1208,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           );
         }),
         const SizedBox(height: 12),
-        const Card(
+        Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              'المرجعيات: يستند التنظيم الاسترشادي للتخصصات والاختبارات إلى أطر إرشاد مهني عامة منها نموذج هولاند (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA)، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
-              style: TextStyle(height: 1.5),
+              _t('refs'),
+              style: const TextStyle(height: 1.5),
             ),
           ),
         ),

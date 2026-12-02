@@ -17,15 +17,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String query = '';
   String selectedGroup = 'ALL';
 
-  // متغيرات الاختبارات الثلاثة (20 سؤالاً لكل اختبار)
   int? activeQuiz;
   int step = 0;
   final List answers = [];
 
-  // متغيرات المكتبة
   String selectedShelf = 'ALL';
 
-  // متغيرات التعليقات المحمية
   String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();
@@ -502,10 +499,10 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     super.dispose();
   }
 
-  void _showTrackDetails(Map item) {
+  void _showTrackDetails(BuildContext dialogCtx, Map item) {
     final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
     showDialog(
-      context: context,
+      context: dialogCtx,
       builder: (ctx) {
         return Directionality(
           textDirection: dir,
@@ -592,7 +589,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'stupid',
       'idiot',
       'moron',
-      'idiot',
       'stupide',
     ];
     final norm = _normalize(trimmed);
@@ -800,58 +796,62 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               const SizedBox(width: 6),
             ],
           ),
-          body: Column(
-            children: [
-              Container(
-                width: double.infinity,
-                color: const Color(0xFFFFFBEB),
-                padding: const EdgeInsets.all(10),
-                child: Text(
-                  _t('disclaimer'),
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    color: Color(0xFF78350F),
-                  ),
-                ),
-              ),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  children: List.generate(tabs.length, (index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(left: 8, right: 8),
-                      child: ChoiceChip(
-                        label: Text(tabs[index]),
-                        selected: currentTab == index,
-                        onSelected: (_) {
-                          setState(() {
-                            currentTab = index;
-                            activeQuiz = null;
-                          });
-                        },
+          body: Builder(
+            builder: (innerCtx) {
+              return Column(
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFFFFFBEB),
+                    padding: const EdgeInsets.all(10),
+                    child: Text(
+                      _t('disclaimer'),
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        color: Color(0xFF78350F),
                       ),
-                    );
-                  }),
-                ),
-              ),
-              Expanded(
-                child: currentTab == 0
-                    ? _buildTracksTab(filtered)
-                    : currentTab == 1
-                        ? _buildQuizzesTab()
-                        : currentTab == 2
-                            ? _buildLibraryTab()
-                            : _buildCommunityTab(),
-              ),
-            ],
+                    ),
+                  ),
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.all(8),
+                    child: Row(
+                      children: List.generate(tabs.length, (index) {
+                        return Padding(
+                          padding: const EdgeInsets.only(left: 8, right: 8),
+                          child: ChoiceChip(
+                            label: Text(tabs[index]),
+                            selected: currentTab == index,
+                            onSelected: (_) {
+                              setState(() {
+                                currentTab = index;
+                                activeQuiz = null;
+                              });
+                            },
+                          ),
+                        );
+                      }),
+                    ),
+                  ),
+                  Expanded(
+                    child: currentTab == 0
+                        ? _buildTracksTab(innerCtx, filtered)
+                        : currentTab == 1
+                            ? _buildQuizzesTab()
+                            : currentTab == 2
+                                ? _buildLibraryTab()
+                                : _buildCommunityTab(),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
 
-  Widget _buildTracksTab(List filtered) {
+  Widget _buildTracksTab(BuildContext tabCtx, List filtered) {
     return ListView(
       padding: const EdgeInsets.all(14),
       children: [
@@ -879,7 +879,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           return Card(
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
-              onTap: () => _showTrackDetails(item),
+              onTap: () => _showTrackDetails(tabCtx, item),
               title: Text(
                 '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
@@ -889,7 +889,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 child: Text(_field(item, 'desc')),
               ),
               trailing: TextButton(
-                onPressed: () => _showTrackDetails(item),
+                onPressed: () => _showTrackDetails(tabCtx, item),
                 child: Text(_t('details')),
               ),
             ),

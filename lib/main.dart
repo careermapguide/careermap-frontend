@@ -375,7 +375,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           }).toList(),
         ),
         const SizedBox(height: 12),
-        ...filtered.map((item) {
+        ...tracks.map((item) {
           return Card(
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(

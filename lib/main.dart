@@ -19,7 +19,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   // متغيرات الاختبارات الثلاثة (20 سؤالاً لكل اختبار)
   int? activeQuiz;
   int step = 0;
-  final answers = <String>[];
+  final List answers = [];
 
   // متغيرات المكتبة
   String selectedShelf = 'الكل';
@@ -31,7 +31,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String? commentMsg;
   bool commentOk = false;
 
-  final comments = [
+  final List comments = [
     {
       'role': 'طالب',
       'author': 'مشارك تجريبي',
@@ -52,36 +52,56 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const tracks = [
+  static const List tracks = [
     {
       'group': 'جامعي',
       'title': 'إدارة الأعمال، المحاسبة، التمويل، والتسويق',
       'desc':
           'تنظيم المؤسسات واتخاذ القرار الإداري، القوائم المالية والتدقيق، الاستثمار وإدارة المخاطر، وفهم الأسواق وسلوك المستهلك.',
+      'skills':
+          'التحليل الرقمي، التنظيم والتخطيط، التواصل المهني، والعمل الجماعي.',
+      'steps':
+          'مراجعة أساسيات المحاسبة والاقتصاد، متابعة تقارير الأعمال، وتجربة إعداد ميزانية بسيطة.',
     },
     {
       'group': 'جامعي',
       'title': 'القانون والدراسات القانونية',
       'desc':
           'قراءة النصوص والأنظمة والعقود وبناء الحجج القانونية المنضبطة وحل المنازعات.',
+      'skills':
+          'القراءة التحليلية الدقيقة، الصياغة الواضحة، التفكير المنطقي، والإنصات.',
+      'steps':
+          'الاطلاع على مبادئ الأنظمة العامة، التدرب على تلخيص النصوص، وحضور جلسات نقاش أو محاكاة قانونية.',
     },
     {
       'group': 'جامعي',
       'title': 'علوم الحاسب والأنظمة التقنية',
       'desc':
           'البرمجة والخوارزميات وهياكل البيانات وقواعد البيانات والشبكات وأمن المعلومات.',
+      'skills':
+          'حل المشكلات خطوة بخطوة، التفكير المنطقي، الصبر في تتبع الأخطاء، والتعلم المستمر.',
+      'steps':
+          'تعلم أساسيات لغة برمجة واحدة، بناء مشروع صغير، وفهم كيفية عمل الشبكات وقواعد البيانات.',
     },
     {
       'group': 'جامعي',
       'title': 'الهندسة الكهربائية، الهندسة المعمارية، والهندسة الزراعية',
       'desc':
           'تطبيق الرياضيات والفيزياء والتصميم والعلوم البيئية في الطاقة والمباني والري والتربة والمحاصيل.',
+      'skills':
+          'التفكير الهندسي، الدقة في الحسابات والقياسات، التخيل المكاني، والربط بين النظرية والتطبيق.',
+      'steps':
+          'تقوية الأساس في الرياضيات والفيزياء أو الأحياء، والاطلاع على مشاريع الطاقة أو التصميم أو أنظمة الري الحديثة.',
     },
     {
       'group': 'جامعي',
       'title': 'الطب، الصيدلة، والعلوم الحيوية',
       'desc':
           'وظائف الجسم والأمراض والأدوية والتحاليل الحيوية والتفكير السريري والوقاية ورعاية المرضى.',
+      'skills':
+          'الانضباط الدراسي العالي، دقة الملاحظة، المسؤولية الأخلاقية، والقدرة على العمل تحت الضغط.',
+      'steps':
+          'الاهتمام بالأحياء والكيمياء، القراءة في الصحة العامة، والتعرف على بيئة المستشفيات والمختبرات.',
     },
     {
       'group': 'حرفي وعملي',
@@ -89,10 +109,14 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية',
       'desc':
           'تطبيق عملي في الفنون والحرف والنجارة والتمديدات والسباكة والخياطة وتجهيز التربة والري ورعاية المحاصيل مع الالتزام بالسلامة.',
+      'skills':
+          'المهارة اليدوية، الدقة في القياس والتنفيذ، الالتزام بقواعد السلامة، والصبر حتى إتمام العمل.',
+      'steps':
+          'البدء بورشة تدريبية آمنة، التعرف على الأدوات الأساسية، وتنفيذ نماذج عملية صغيرة متدرجة.',
     },
   ];
 
-  static const quizzes = [
+  static const List quizzes = [
     {
       'title': '1. اختبار المجال الدراسي (20 سؤالاً)',
       'desc':
@@ -113,7 +137,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const books = [
+  static const List books = [
     {
       'shelf': 'تطوير الشخصية',
       'title': 'العادات السبع للناس الأكثر فعالية',
@@ -163,6 +187,64 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     _authorController.dispose();
     _commentController.dispose();
     super.dispose();
+  }
+
+  void _showTrackDetails(Map item) {
+    showDialog(
+      context: context,
+      builder: (ctx) {
+        return Directionality(
+          textDirection: TextDirection.rtl,
+          child: AlertDialog(
+            title: Text('${item['group']} — ${item['title']}'),
+            content: SingleChildScrollView(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'نبذة عن المجال:',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(item['desc'] ?? ''),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'أبرز المهارات المطلوبة:',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(item['skills'] ?? ''),
+                  const SizedBox(height: 12),
+                  const Text(
+                    'خطوات عملية للبدء والاستكشاف:',
+                    style: TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(item['steps'] ?? ''),
+                ],
+              ),
+            ),
+            actions: [
+              TextButton(
+                onPressed: () {
+                  Navigator.of(ctx).pop();
+                  setState(() {
+                    currentTab = 1;
+                    activeQuiz = null;
+                  });
+                },
+                child: const Text('انتقل إلى الاختبارات'),
+              ),
+              ElevatedButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: const Text('إغلاق'),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   String _normalize(String s) {
@@ -239,7 +321,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     }
   }
 
- List _optionsForQuiz(int qIndex) {
+  List _optionsForQuiz(int qIndex) {
     if (qIndex == 1) {
       return [
         {
@@ -375,17 +457,22 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           }).toList(),
         ),
         const SizedBox(height: 12),
-        ...tracks.map((item) {
+        ...filtered.map((item) {
           return Card(
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
+              onTap: () => _showTrackDetails(item),
               title: Text(
                 '${item['group']} — ${item['title']}',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(item['desc']!),
+                child: Text(item['desc'] ?? ''),
+              ),
+              trailing: TextButton(
+                onPressed: () => _showTrackDetails(item),
+                child: const Text('التفاصيل'),
               ),
             ),
           );
@@ -409,7 +496,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      quizzes[qIdx]['title']!,
+                      quizzes[qIdx]['title'] ?? '',
                       style: const TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.bold,
@@ -434,13 +521,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                           child: OutlinedButton(
                             onPressed: () {
                               setState(() {
-                                answers.add(o['group']!);
+                                answers.add(o['group'] ?? '');
                                 step++;
                               });
                             },
                             child: Align(
                               alignment: AlignmentDirectional.centerStart,
-                              child: Text(o['label']!),
+                              child: Text(o['label'] ?? ''),
                             ),
                           ),
                         ),
@@ -541,12 +628,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           child: ListTile(
             contentPadding: const EdgeInsets.all(14),
             title: Text(
-              q['title']!,
+              q['title'] ?? '',
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             subtitle: Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: Text(q['desc']!),
+              child: Text(q['desc'] ?? ''),
             ),
             trailing: ElevatedButton(
               onPressed: () {
@@ -596,7 +683,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(b['desc']!),
+                child: Text(b['desc'] ?? ''),
               ),
             ),
           );
@@ -680,7 +767,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text(c['text']!),
+                child: Text(c['text'] ?? ''),
               ),
             ),
           );

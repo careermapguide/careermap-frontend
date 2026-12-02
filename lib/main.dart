@@ -239,7 +239,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     }
   }
 
-  List> _optionsForQuiz(int qIndex) {
+ List _optionsForQuiz(int qIndex) {
     if (qIndex == 1) {
       return [
         {
@@ -351,7 +351,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildTracksTab(List> filtered) {
+  Widget _buildTracksTab(List filtered) {
     return ListView(
       padding: const EdgeInsets.all(14),
       children: [

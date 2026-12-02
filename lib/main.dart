@@ -755,8 +755,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'q_EN': '2. Holland (S/E/C): Which role do you prefer with others?',
       'q_FR': '2. Holland (S/E/C) : Quel rôle préférez-vous avec autrui ?',
       'opts': [
-      {'group': 'UNI', 'riasec': 'S', 'AR': 'مساعدة الآخرين والتواصل والإرشاد أو العمل الصحي (الاجتماعي S)', 'EN': 'Helping others, communicating, guiding, or health (Social S)', 'FR': 'Aider, communiquer, orienter ou santé (Social S)'},
-
-
+    
+{'group': 'UNI', 'riasec': 'S', 'AR': 'مساعدة الآخرين والتواصل والإرشاد أو العمل الصحي (الاجتماعي S)', 'EN': 'Helping others, communicating, guiding, or health (Social S)', 'FR': 'Aider, communiquer, orienter ou santé (Social S)'},
+      {'group': 'UNI', 'riasec': 'E', 'AR': 'المبادرة والإدارة والتسويق والأعمال والإقناع وقيادة فريق (المغامر E)', 'EN': 'Initiative, management, marketing, business, and leading (Enterprising E)', 'FR': 'Initier, gérer, marketer, affaires et diriger (Entreprenant E)'},
+      {'group': 'UNI', 'riasec': 'C', 'AR': 'ترتيب السجلات والمحاسبة والبيانات والالتزام بالإجراءات (التقليدي C)', 'EN': 'Organizing records, accounting, data, and procedures (Conventional C)', 'FR': 'Organiser dossiers, comptabilité, données et règles (Conventionnel C)'},
+    ],
+  },
 
 

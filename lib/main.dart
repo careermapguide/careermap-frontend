@@ -16,6 +16,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   int currentTab = 0;
   String query = '';
   String selectedGroup = 'ALL';
+  String? expandedTrackTitle;
 
   int? activeQuiz;
   int step = 0;
@@ -64,11 +65,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'grpUni': 'جامعي',
       'grpCraft': 'حرفي وعملي',
       'details': 'التفاصيل',
+      'hideDetails': 'إخفاء التفاصيل',
       'about': 'نبذة عن المجال:',
       'skills': 'أبرز المهارات المطلوبة:',
       'steps': 'خطوات عملية للبدء والاستكشاف:',
       'toQuiz': 'انتقل إلى الاختبارات',
-      'close': 'إغلاق',
       'start': 'بدء',
       'backQuizzes': 'العودة إلى قائمة الاختبارات',
       'resultTitle': 'نتيجة الاختبار (استرشادية وليست مضمونة بنسبة 100%)',
@@ -107,11 +108,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'grpUni': 'University',
       'grpCraft': 'Craft & Practical',
       'details': 'Details',
+      'hideDetails': 'Hide Details',
       'about': 'About the Field:',
       'skills': 'Key Skills:',
       'steps': 'Practical Steps to Explore:',
       'toQuiz': 'Go to Quizzes',
-      'close': 'Close',
       'start': 'Start',
       'backQuizzes': 'Back to Quizzes',
       'resultTitle': 'Quiz Result (Guidance Only — Not 100% Guaranteed)',
@@ -152,11 +153,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'grpUni': 'Universitaire',
       'grpCraft': 'Métiers & Pratique',
       'details': 'Détails',
+      'hideDetails': 'Masquer les détails',
       'about': 'À propos du domaine :',
       'skills': 'Compétences clés :',
       'steps': 'Étapes pratiques pour explorer :',
       'toQuiz': 'Aller aux tests',
-      'close': 'Fermer',
       'start': 'Commencer',
       'backQuizzes': 'Retour aux tests',
       'resultTitle': 'Résultat du test (Indicatif — Non garanti à 100 %)',
@@ -499,63 +500,10 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     super.dispose();
   }
 
-  void _showTrackDetails(BuildContext dialogCtx, Map item) {
-    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
-    showDialog(
-      context: dialogCtx,
-      builder: (ctx) {
-        return Directionality(
-          textDirection: dir,
-          child: AlertDialog(
-            title: Text('${_groupLabel(item['group'])} — ${_field(item, 'title')}'),
-            content: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _t('about'),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(_field(item, 'desc')),
-                  const SizedBox(height: 12),
-                  Text(
-                    _t('skills'),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(_field(item, 'skills')),
-                  const SizedBox(height: 12),
-                  Text(
-                    _t('steps'),
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(_field(item, 'steps')),
-                ],
-              ),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  Navigator.of(ctx).pop();
-                  setState(() {
-                    currentTab = 1;
-                    activeQuiz = null;
-                  });
-                },
-                child: Text(_t('toQuiz')),
-              ),
-              ElevatedButton(
-                onPressed: () => Navigator.of(ctx).pop(),
-                child: Text(_t('close')),
-              ),
-            ],
-          ),
-        );
-      },
-    );
+  void _toggleTrackDetails(String keyId) {
+    setState(() {
+      expandedTrackTitle = expandedTrackTitle == keyId ? null : keyId;
+    });
   }
 
   String _normalize(String s) {
@@ -796,62 +744,58 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               const SizedBox(width: 6),
             ],
           ),
-          body: Builder(
-            builder: (innerCtx) {
-              return Column(
-                children: [
-                  Container(
-                    width: double.infinity,
-                    color: const Color(0xFFFFFBEB),
-                    padding: const EdgeInsets.all(10),
-                    child: Text(
-                      _t('disclaimer'),
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        color: Color(0xFF78350F),
+          body: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                color: const Color(0xFFFFFBEB),
+                padding: const EdgeInsets.all(10),
+                child: Text(
+                  _t('disclaimer'),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: Color(0xFF78350F),
+                  ),
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  children: List.generate(tabs.length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(left: 8, right: 8),
+                      child: ChoiceChip(
+                        label: Text(tabs[index]),
+                        selected: currentTab == index,
+                        onSelected: (_) {
+                          setState(() {
+                            currentTab = index;
+                            activeQuiz = null;
+                          });
+                        },
                       ),
-                    ),
-                  ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    padding: const EdgeInsets.all(8),
-                    child: Row(
-                      children: List.generate(tabs.length, (index) {
-                        return Padding(
-                          padding: const EdgeInsets.only(left: 8, right: 8),
-                          child: ChoiceChip(
-                            label: Text(tabs[index]),
-                            selected: currentTab == index,
-                            onSelected: (_) {
-                              setState(() {
-                                currentTab = index;
-                                activeQuiz = null;
-                              });
-                            },
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
-                  Expanded(
-                    child: currentTab == 0
-                        ? _buildTracksTab(innerCtx, filtered)
-                        : currentTab == 1
-                            ? _buildQuizzesTab()
-                            : currentTab == 2
-                                ? _buildLibraryTab()
-                                : _buildCommunityTab(),
-                  ),
-                ],
-              );
-            },
+                    );
+                  }),
+                ),
+              ),
+              Expanded(
+                child: currentTab == 0
+                    ? _buildTracksTab(filtered)
+                    : currentTab == 1
+                        ? _buildQuizzesTab()
+                        : currentTab == 2
+                            ? _buildLibraryTab()
+                            : _buildCommunityTab(),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
 
-  Widget _buildTracksTab(BuildContext tabCtx, List filtered) {
+  Widget _buildTracksTab(List filtered) {
     return ListView(
       padding: const EdgeInsets.all(14),
       children: [
@@ -876,21 +820,89 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         ),
         const SizedBox(height: 12),
         ...filtered.map((item) {
+          final keyId = (item['title_AR'] ?? '').toString();
+          final isExpanded = expandedTrackTitle == keyId;
           return Card(
             margin: const EdgeInsets.only(bottom: 10),
-            child: ListTile(
-              onTap: () => _showTrackDetails(tabCtx, item),
-              title: Text(
-                '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(_field(item, 'desc')),
-              ),
-              trailing: TextButton(
-                onPressed: () => _showTrackDetails(tabCtx, item),
-                child: Text(_t('details')),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: InkWell(
+                          onTap: () => _toggleTrackDetails(keyId),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(_field(item, 'desc')),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      TextButton(
+                        onPressed: () => _toggleTrackDetails(keyId),
+                        child: Text(
+                          isExpanded ? _t('hideDetails') : _t('details'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (isExpanded) ...[
+                    const Divider(height: 20),
+                    Text(
+                      _t('about'),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(_field(item, 'desc')),
+                    const SizedBox(height: 10),
+                    Text(
+                      _t('skills'),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(_field(item, 'skills')),
+                    const SizedBox(height: 10),
+                    Text(
+                      _t('steps'),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(_field(item, 'steps')),
+                    const SizedBox(height: 12),
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              currentTab = 1;
+                              activeQuiz = null;
+                            });
+                          },
+                          child: Text(_t('toQuiz')),
+                        ),
+                        OutlinedButton(
+                          onPressed: () => _toggleTrackDetails(keyId),
+                          child: Text(_t('hideDetails')),
+                        ),
+                      ],
+                    ),
+                  ],
+                ],
               ),
             ),
           );

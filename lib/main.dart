@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 
 void main() {
@@ -1660,3 +1661,5 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'group': 'CRAFT',
           'cap': 'CRAFT',
           'AR': 'لأنها تبرز المواهب العملية والمهارات اليدوية وتلبي
+
+

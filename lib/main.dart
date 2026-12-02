@@ -761,5 +761,596 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       {'group': 'UNI', 'riasec': 'C', 'AR': 'ترتيب السجلات والمحاسبة والبيانات والالتزام بالإجراءات (التقليدي C)', 'EN': 'Organizing records, accounting, data, and procedures (Conventional C)', 'FR': 'Organiser dossiers, comptabilité, données et règles (Conventionnel C)'},
     ],
   },
+{
+      'q_AR': '3. ما نوع المشكلات التي تستمتع بحلها أكثر؟',
+      'q_EN': '3. Which kind of problem do you enjoy solving most?',
+      'q_FR': '3. Quel type de problème aimez-vous résoudre le plus ?',
+      'opts': [
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'إصلاح أو تركيب أو ضبط قياس أو معالجة حالة عملية وميدانية', 'EN': 'Repairing, assembling, adjusting measures, or field tasks', 'FR': 'Réparer, assembler, ajuster ou agir sur le terrain'},
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'اكتشاف سبب مشكلة تقنية أو علمية أو هندسية أو تحليلية', 'EN': 'Finding root cause of a technical or scientific issue', 'FR': 'Trouver la cause d’un problème technique ou scientifique'},
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'تنظيم مشروع أو سوق أو خطة عمل لتحقيق هدف واضح', 'EN': 'Structuring a project, market plan, or initiative', 'FR': 'Structurer un projet ou une démarche commerciale'},
+      ],
+    },
+    {
+      'q_AR': '4. أي وصف يعبّر عن ميلك الواقعي (R) أو الاستقصائي (I)؟',
+      'q_EN': '4. Which description fits your Realistic (R) or Investigative (I) side?',
+      'q_FR': '4. Quelle description correspond à Réaliste (R) ou Investigateur (I) ?',
+      'opts': [
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'أحب العمل المباشر باليد والأدوات والآلات والتربة والري والبناء', 'EN': 'Direct work with hands, tools, machines, soil, and irrigation', 'FR': 'Travail direct avec mains, outils, sols et irrigation'},
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'أحب القراءة العميقة والتحليل والبرمجة والتجارب والعلوم والهندسة', 'EN': 'Deep study, analysis, coding, experiments, science, and engineering', 'FR': 'Étude approfondie, analyse, code, tests et sciences'},
+        {'group': 'UNI', 'riasec': 'C', 'AR': 'أحب الجداول والأنظمة والمحاسبة والقواعد الواضحة والمراجعة', 'EN': 'Spreadsheets, systems, accounting, clear rules, and review', 'FR': 'Tableaux, systèmes, comptabilité, règles et vérification'},
+      ],
+    },
+    {
+      'q_AR': '5. كيف تتفاعل مع الجوانب الإبداعية والاجتماعية؟',
+      'q_EN': '5. How do you relate to creative and social activities?',
+      'q_FR': '5. Quel rapport aux activités créatives et sociales ?',
+      'opts': [
+        {'group': 'CRAFT', 'riasec': 'A', 'AR': 'أحب الابتكار الفني والحرفي والتصميم والخياطة وصناعة أشكال جديدة', 'EN': 'Artistic/craft creation, design, tailoring, and new forms', 'FR': 'Création artistique/artisanale, design et couture'},
+        {'group': 'UNI', 'riasec': 'S', 'AR': 'أحب الشرح والتعاون وفهم الناس وخدمة المجتمع أو المجال الصحي', 'EN': 'Explaining, collaborating, understanding people, and health', 'FR': 'Expliquer, coopérer, comprendre et santé/service'},
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'أحب العرض والتفاوض وإدارة المبادرات والأعمال والتسويق', 'EN': 'Pitching, negotiating, managing initiatives, and marketing', 'FR': 'Présenter, négocier, gérer initiatives et marketing'},
+      ],
+    },
+    {
+      'q_AR': '6. في المدرسة أو الجامعة، ما أكثر نشاط يشدّك؟',
+      'q_EN': '6. At school or university, which activity engages you most?',
+      'q_FR': '6. À l’école ou à l’université, quelle activité vous mobilise ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'حل مسائل معقدة أو مشاريع علمية وتقنية وهندسية', 'EN': 'Solving complex problems or science, tech, and engineering', 'FR': 'Problèmes complexes ou projets scientifiques et techniques'},
+        {'group': 'UNI', 'riasec': 'C', 'AR': 'تنظيم الملفات والميزانيات والمواد القانونية أو الإدارية بدقة', 'EN': 'Organizing files, budgets, and legal or business coursework', 'FR': 'Organiser dossiers, budgets et cours de gestion ou droit'},
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'التطبيق العملي في الورش والمختبرات والزراعة والأعمال الميدانية', 'EN': 'Hands-on practice in workshops, labs, farming, and field', 'FR': 'Pratique concrète en ateliers, laboratoires et agriculture'},
+      ],
+    },
+    {
+      'q_AR': '7. أي مهنة أو نشاط يبدو الأقرب لميلك في نموذج هولاند؟',
+      'q_EN': '7. Which activity feels closest in Holland’s model?',
+      'q_FR': '7. Quelle activité semble la plus proche selon Holland ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'إدارة الأعمال والتسويق وقيادة المشاريع والتفاوض', 'EN': 'Business management, marketing, leading projects, and negotiation', 'FR': 'Gestion d’entreprise, marketing, projets et négociation'},
+        {'group': 'CRAFT', 'riasec': 'A', 'AR': 'الفنون والحرف والتصميم والخياطة والابتكار اليدوي', 'EN': 'Arts, crafts, design, tailoring, and hands-on creativity', 'FR': 'Arts, artisanat, design, couture et créativité'},
+        {'group': 'UNI', 'riasec': 'S', 'AR': 'التواصل والإرشاد والعمل الصحي والخدمي التعاوني', 'EN': 'Communication, guidance, and health or collaborative service', 'FR': 'Communication, accompagnement et santé ou service'},
+      ],
+    },
+    {
+      'q_AR': '8. ما مدى حبك للعمل المنظّم القائم على قواعد واضحة؟',
+      'q_EN': '8. How much do you like structured work with clear rules?',
+      'q_FR': '8. Aimez-vous le travail structuré sur des règles claires ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'C', 'AR': 'أرتاح جداً للوضوح والنظام والمحاسبة والأنظمة والقوانين المحددة', 'EN': 'Very comfortable with clarity, order, accounting, and legal rules', 'FR': 'Très à l’aise avec clarté, ordre, comptabilité et règles'},
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'أفضّل القواعد العملية المتعلقة بالسلامة والقياس والتنفيذ السليم', 'EN': 'Prefer practical rules tied to safety and measurement', 'FR': 'Préférer règles pratiques de sécurité et mesure'},
+        {'group': 'CRAFT', 'riasec': 'A', 'AR': 'أفضّل مساحة حرية أكبر للإبداع والتجديد وتشكيل الأفكار', 'EN': 'Prefer more room for creativity, renewal, and shaping ideas', 'FR': 'Préférer plus d’espace pour créer et innover'},
+      ],
+    },
+    {
+      'q_AR': '9. عند العمل في فريق، كيف تضيف قيمة؟',
+      'q_EN': '9. When working in a team, how do you add value?',
+      'q_FR': '9. En équipe, comment apportez-vous de la valeur ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'S', 'AR': 'أقرّب وجهات النظر وأدعم الزملاء وأوضح الرسالة للآخرين', 'EN': 'Bridge viewpoints, support teammates, and clarify messages', 'FR': 'Rapprocher points de vue, soutenir et clarifier'},
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'أتحقق من الحقائق والبيانات والمنطق التقني أو العلمي', 'EN': 'Verify facts, data, and technical or scientific logic', 'FR': 'Vérifier faits, données et logique technique'},
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'أتولى التنفيذ العملي واليدوي أو الميداني بدقة وأمان', 'EN': 'Handle hands-on, manual, or field execution safely', 'FR': 'Assurer exécution pratique ou terrain en sécurité'},
+      ],
+    },
+    {
+      'q_AR': '10. أي مجال يثير فضولك أكثر حول المستقبل؟',
+      'q_EN': '10. Which future topic sparks your curiosity most?',
+      'q_FR': '10. Quel sujet d’avenir pique le plus votre curiosité ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'التقنية والبرمجة والهندسة والعلوم والطب والصيدلة', 'EN': 'Tech, coding, engineering, sciences, medicine, and pharmacy', 'FR': 'Tech, code, ingénierie, sciences, médecine et pharmacie'},
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'ريادة الأعمال والتمويل والأسواق والإدارة والقانون', 'EN': 'Entrepreneurship, finance, markets, management, and law', 'FR': 'Entrepreneuriat, finance, marchés, gestion et droit'},
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'الزراعة العملية والبيئة والحرف والصناعات التطبيقية', 'EN': 'Practical agriculture, environment, crafts, and applied trades', 'FR': 'Agriculture pratique, environnement, métiers et pratique'},
+      ],
+    },
+    {
+      'q_AR': '11. كيف تفضّل التعامل مع الأشياء الملموسة؟',
+      'q_EN': '11. How do you prefer dealing with tangible objects?',
+      'q_FR': '11. Comment préférez-vous traiter des objets concrets ?',
+      'opts': [
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'أحب فحصها وتركيبها وتعديلها والعمل بها مباشرة', 'EN': 'Inspecting, assembling, adjusting, and working with them directly', 'FR': 'Examiner, assembler, ajuster et utiliser directement'},
+        {'group': 'CRAFT', 'riasec': 'A', 'AR': 'أحب تنسيق ألوانها وشكلها وخياطتها أو إخراجها بصورة جمالية أو حرفية', 'EN': 'Styling, tailoring, or shaping them artistically or craft-wise', 'FR': 'Harmoniser formes, couleurs, couture ou artisanat'},
+        {'group': 'UNI', 'riasec': 'C', 'AR': 'أحب جردها وتصنيفها وتوثيق بياناتها وتنظيم مخزونها', 'EN': 'Cataloging, classifying, documenting data, and organizing stock', 'FR': 'Inventorier, classer, documenter et organiser le stock'},
+      ],
+    },
+    {
+      'q_AR': '12. ما مدى ارتياحك للحديث والعرض أمام الآخرين؟',
+      'q_EN': '12. How comfortable are you speaking and presenting?',
+      'q_FR': '12. Êtes-vous à l’aise pour parler et présenter ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'أستمتع بعرض الأفكار وإقناع الآخرين وقيادة النقاش', 'EN': 'Enjoy pitching ideas, persuading others, and leading discussions', 'FR': 'Aimer présenter idées, convaincre et animer'},
+        {'group': 'UNI', 'riasec': 'S', 'AR': 'أفضّل الحوار الداعم والشرح الودي ومساعدة من يسأل', 'EN': 'Prefer supportive dialogue, friendly explanation, and helping', 'FR': 'Préférer échange bienveillant, explication et entraide'},
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'أفضّل أن يكون حديثي مبنياً على تحليل وأدلة واضحة ومحددة', 'EN': 'Prefer remarks focused on clear analysis and evidence', 'FR': 'Préférer s’appuyer sur analyse et preuves précises'},
+      ],
+    },
+    {
+      'q_AR': '13. أي نمط من النجاح تراه أقرب لطموحك؟',
+      'q_EN': '13. Which style of success feels closest to your ambition?',
+      'q_FR': '13. Quel type de réussite correspond à votre ambition ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'بناء مشروع أو إدارة فريق أو تحقيق أثر إداري أو اقتصادي أو قانوني', 'EN': 'Building a venture, leading a team, or business/legal impact', 'FR': 'Créer projet, diriger équipe ou impact gestion/droit'},
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'إتقان مجال علمي أو تقني أو هندسي أو صحي متقدم', 'EN': 'Mastering an advanced science, tech, engineering, or health field', 'FR': 'Maîtriser domaine scientifique, technique, ingénierie ou santé'},
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'إتقان حرفة أو مهنة تطبيقية أو زراعية والاعتماد على مهارتي العملية', 'EN': 'Mastering a craft, practical trade, or farming by skill', 'FR': 'Maîtriser métier, pratique ou agriculture par savoir-faire'},
+      ],
+    },
+    {
+      'q_AR': '14. كيف تتعامل مع التفاصيل الإجرائية والنظامية؟',
+      'q_EN': '14. How do you handle procedural and regulatory details?',
+      'q_FR': '14. Comment gérez-vous les détails procéduraux ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'C', 'AR': 'ألتزم بها بدقة لأنها تحفظ النظام وتمنع الأخطاء والمخالفات', 'EN': 'Follow carefully because they preserve order and prevent errors', 'FR': 'Suivre rigoureusement pour préserver l’ordre et éviter erreurs'},
+        {'group': 'UNI', 'riasec': 'S', 'AR': 'أحرص أن تكون واضحة ومفهومة ومفيدة للناس في تعاملاتهم', 'EN': 'Ensure they are clear, understandable, and helpful to people', 'FR': 'Veiller à ce qu’elles soient claires et utiles pour chacun'},
+        {'group': 'CRAFT', 'riasec': 'A', 'AR': 'أفضّل المرونة والابتكار مع الالتزام بالحد الأدنى الضروري للسلامة', 'EN': 'Prefer flexibility and creativity while keeping safety limits', 'FR': 'Préférer souplesse et créativité en gardant la sécurité'},
+      ],
+    },
+    {
+      'q_AR': '15. ما الخلاصة الأقرب لميولك في اختبار هولاند؟',
+      'q_EN': '15. Which summary fits your Holland profile best?',
+      'q_FR': '15. Quelle synthèse reflète le mieux votre profil Holland ?',
+      'opts': [
+        {'group': 'UNI', 'riasec': 'I', 'AR': 'يميل نحو الاستكشاف والتحليل والعلوم والتقنية والهندسة والصحة', 'EN': 'Leans toward inquiry, analysis, science, tech, engineering, and health', 'FR': 'Plutôt orienté recherche, analyse, sciences, tech et santé'},
+        {'group': 'UNI', 'riasec': 'E', 'AR': 'يميل نحو الإدارة والأعمال والتسويق والقانون والتنظيم والتواصل', 'EN': 'Leans toward business, management, marketing, law, order, and people', 'FR': 'Plutôt orienté gestion, commerce, marketing, droit et relationnel'},
+        {'group': 'CRAFT', 'riasec': 'R', 'AR': 'يميل نحو التطبيق العملي والحرف والنجارة والكهرباء والسباكة والخياطة والزراعة', 'EN': 'Leans toward hands-on practice, crafts, carpentry, wiring, plumbing, and farming', 'FR': 'Plutôt orienté pratique, métiers, menuiserie, électricité et agriculture'},
+      ],
+    },
+  ];
 
+  static const List quiz3Questions = [
+    {
+      'q_AR': '1. بعد يوم دراسي أو عملي حافل، كيف تستعيد طاقتك؟',
+      'q_EN': '1. After a busy study or work day, how do you recharge?',
+      'q_FR': '1. Après une journée chargée, comment rechargez-vous ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'E / T', 'AR': 'أحب التفاعل ومراجعة إنجازاتي والتخطيط للخطوة التالية', 'EN': 'Interacting, reviewing accomplishments, and planning next steps', 'FR': 'Échanger, revoir mes progrès et planifier la suite'},
+        {'group': 'UNI', 'val': 'AUTONOMY', 'mbti': 'I / N', 'AR': 'أفضّل هدوءاً خاصاً لتأمل أفكاري واستكشاف اهتماماتي بحرية', 'EN': 'Quiet time alone to reflect on ideas and explore freely', 'FR': 'Un temps calme pour réfléchir à mes idées en liberté'},
+        {'group': 'CRAFT', 'val': 'STABILITY', 'mbti': 'S / J', 'AR': 'أرتاح لروتين هادئ ومرتب أو عمل عملي بسيط يجدد نشاطي', 'EN': 'Calm, orderly routine or simple practical activity refreshes me', 'FR': 'Routine calme et ordonnée ou geste pratique simple'},
+      ],
+    },
+    {
+      'q_AR': '2. عند تكوين رأي أو قرار، ما الذي يغلب عليك غالباً؟',
+      'q_EN': '2. When forming a decision, what usually guides you more?',
+      'q_FR': '2. Lors d’une décision, qu’est-ce qui vous guide le plus ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T / J', 'AR': 'المنطق والمعايير والنتائج العملية والوضوح في الوصول للهدف', 'EN': 'Logic, criteria, practical results, and clarity toward the goal', 'FR': 'La logique, les critères, les résultats concrets et la clarté'},
+        {'group': 'UNI', 'val': 'AUTONOMY', 'mbti': 'N / P', 'AR': 'الرؤية المستقبلية والاحتمالات الجديدة والمرونة في اكتشاف الحلول', 'EN': 'Future vision, new possibilities, and flexibility exploring solutions', 'FR': 'Vision d’avenir, nouvelles pistes et souplesse d’exploration'},
+        {'group': 'CRAFT', 'val': 'STABILITY', 'mbti': 'S / F', 'AR': 'الواقع المباشر والالتزام بالمسؤولية ومراعاة أثر القرار على الناس والعمل', 'EN': 'Direct reality, responsibility, and care for people and work', 'FR': 'Le concret, responsabilité et impact humain et pratique'},
+      ],
+    },
+    {
+      'q_AR': '3. أي قيمة مهنية تعتبرها الأهم بالنسبة لك في العمل المستقبلي؟',
+      'q_EN': '3. Which work value matters most for your future career?',
+      'q_FR': '3. Quelle valeur professionnelle jugez-vous prioritaire ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'E / T', 'AR': 'قيمة الإنجاز والتقدم والنمو والتميز وتحقيق نتائج واضحة', 'EN': 'Value of achievement, advancement, growth, and measurable results', 'FR': 'Valeur d’accomplissement, progression et résultats tangibles'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'N / P', 'AR': 'قيمة الاستقلالية والإبداع والعمل الحر أو الحرفي والتطبيقي المرن', 'EN': 'Value of autonomy, creativity, and flexible craft or practical work', 'FR': 'Valeur d’autonomie, créativité et pratique souple ou artisanale'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'S / J', 'AR': 'قيمة الاستقرار والأمان الوظيفي والنظام والخدمة الموثوقة', 'EN': 'Value of stability, security, clear structure, and reliable service', 'FR': 'Valeur de stabilité, sécurité, cadre clair et service fiable'},
+      ],
+    },
+    {
+      'q_AR': '4. كيف تتعامل مع الجداول والمواعيد النهائية؟',
+      'q_EN': '4. How do you handle schedules and deadlines?',
+      'q_FR': '4. Comment gérez-vous plannings et échéances ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'J', 'AR': 'أفضّل تحديد خطة ومواعيد مبكرة وإنهاء المهام بانتظام قبل الموعد', 'EN': 'Prefer early plans and deadlines and finishing ahead of time', 'FR': 'Préférer plan et échéances claires et avancer régulièrement'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'P', 'AR': 'أفضّل مرونة أكبر وتكيّفاً مع سير العمل والتجربة دون قيود صارمة زائدة', 'EN': 'Prefer more flexibility adapting with the work and testing', 'FR': 'Préférer souplesse et adaptation selon l’avancement'},
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T / J', 'AR': 'أركّز على إنجاز الأهم أولاً بكفاءة عالية وجودة واضحة', 'EN': 'Focus on completing top priorities first with high efficiency', 'FR': 'Prioriser l’essentiel avec efficacité et qualité'},
+      ],
+    },
+    {
+      'q_AR': '5. عند تعلم مهارة جديدة، ماذا تفضل أن تركز عليه؟',
+      'q_EN': '5. When learning a new skill, what do you focus on?',
+      'q_FR': '5. En apprenant une compétence, sur quoi vous concentrez-vous ?',
+      'opts': [
+        {'group': 'CRAFT', 'val': 'STABILITY', 'mbti': 'S', 'AR': 'الحقائق والخطوات المباشرة والتطبيق العملي خطوة بعد خطوة', 'EN': 'Concrete facts, direct steps, and step-by-step practice', 'FR': 'Faits concrets, étapes directes et mise en pratique'},
+        {'group': 'UNI', 'val': 'AUTONOMY', 'mbti': 'N', 'AR': 'المفاهيم والروابط العامة والأفكار الجديدة وكيف تتطور مستقبلاً', 'EN': 'Concepts, big-picture connections, new ideas, and future potential', 'FR': 'Concepts, liens globaux, idées nouvelles et potentiel'},
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T', 'AR': 'كيف أتقنها بسرعة وكفاءة وأستخدمها في حل مشكلات واقعية', 'EN': 'How to master it efficiently and solve real problems', 'FR': 'Comment la maîtriser pour résoudre des problèmes concrets'},
+      ],
+    },
+    {
+      'q_AR': '6. في المواقف التي تحتاج حسماً، كيف تتصرف؟',
+      'q_EN': '6. In situations requiring a firm call, how do you act?',
+      'q_FR': '6. Face à une situation exigeant une décision nette, comment agissez-vous ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T', 'AR': 'أزن المعطيات بموضوعية وأتخذ القرار الأنسب للنتيجة والنظام', 'EN': 'Weigh facts objectively and make the best decision for outcome', 'FR': 'Peser objectivement les faits et choisir la meilleure issue'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'F', 'AR': 'أوازن بين المنطق ومراعاة الناس والاحترام والانسجام في الفريق', 'EN': 'Balance logic with care for people, respect, and harmony', 'FR': 'Équilibrer logique, attention aux personnes et cohésion'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'P', 'AR': 'أجرّب الحل العملي الأنسب وأبقي الباب مفتوحاً للتطوير إذا لزم', 'EN': 'Test the practical option and stay open to refining it', 'FR': 'Tester l’option pratique et rester ouvert à l’ajustement'},
+      ],
+    },
+    {
+      'q_AR': '7. ما الذي يجعلك تشعر أن وقتك في الدراسة أو العمل له معنى؟',
+      'q_EN': '7. What makes your study or work time feel meaningful?',
+      'q_FR': '7. Qu’est-ce qui donne du sens à votre temps d’étude ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'ACHIEVEMENT', 'AR': 'التقدم الواضح وإتقان مهارة أو تخصص يفتح لي آفاقاً جيدة', 'EN': 'Clear progress and mastering a field that opens real doors', 'FR': 'Progression nette et maîtrise d’un domaine porteur'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'AUTONOMY', 'AR': 'الابتكار والعمل بروح مستقلة أو في حرفة وصنعة أحبها', 'EN': 'Creating and working with independence or in a craft I like', 'FR': 'Créer et travailler avec autonomie ou dans un métier aimé'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'STABILITY', 'AR': 'المساهمة المفيدة والموثوقة في بيئة مستقرة ومنظمة تخدم الناس', 'EN': 'Making reliable, useful contributions in a stable setting', 'FR': 'Contribuer de façon fiable dans un cadre stable'},
+      ],
+    },
+    {
+      'q_AR': '8. كيف تفضّل أن يراك الآخرون في عملك أو دراستك؟',
+      'q_EN': '8. How do you prefer others to see you in study or work?',
+      'q_FR': '8. Comment souhaitez-vous que l’on vous perçoive ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'E / T', 'AR': 'شخصاً منجزاً ومبادراً وقادراً على التحليل وإدارة المسؤوليات', 'EN': 'Accomplished, proactive, and capable of analysis and responsibility', 'FR': 'Réalisateur, proactif et capable d’analyse et responsabilité'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'I / N', 'AR': 'شخصاً مبتكراً ومستقلاً وصاحب فكرة أو مهارة خاصة متميزة', 'EN': 'Innovative, independent, and someone with a distinct idea or skill', 'FR': 'Créatif, autonome et porteur d’une idée ou savoir-faire propre'},
+        {'group': 'CRAFT', 'val': 'STABILITY', 'mbti': 'S / J', 'AR': 'شخصاً يعتمد عليه في الإتقان والالتزام والعمل العملي المنضبط', 'EN': 'Dependable in thoroughness, commitment, and disciplined execution', 'FR': 'Fiable dans la rigueur, l’engagement et l’exécution concrète'},
+      ],
+    },
+    {
+      'q_AR': '9. عندما تواجه ضغطاً أو كثافة في المهام، كيف تتصرف؟',
+      'q_EN': '9. When facing pressure or heavy workload, how do you cope?',
+      'q_FR': '9. Face à la pression ou une charge importante, que faites-vous ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T / J', 'AR': 'أرتّب الأولويات وأركّز على إنهاء المطلوب خطوة بعد خطوة', 'EN': 'Prioritize tasks and focus on finishing step by step', 'FR': 'Hiérarchiser les priorités et avancer méthodiquement'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'S / F', 'AR': 'أحافظ على هدوئي وأتمسك بالخطوات المعتادة والواضحة وأطلب العون', 'EN': 'Stay calm, stick to clear steps, and ask for help if needed', 'FR': 'Garder mon calme, suivre des repères clairs et demander aide'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'N / P', 'AR': 'أبحث عن طريقة أسرع وأبسط لأداء المهمة دون تعقيد زائد', 'EN': 'Look for a faster, simpler way without extra friction', 'FR': 'Chercher une façon plus simple et fluide'},
+      ],
+    },
+    {
+      'q_AR': '10. ما مدى أهمية التوازن بين الدخل والراحة النفسية والرضا المهني؟',
+      'q_EN': '10. How important is balance among income, peace, and satisfaction?',
+      'q_FR': '10. Quelle place pour l’équilibre revenu, sérénité et satisfaction ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'ACHIEVEMENT', 'AR': 'مهم جداً وأربطه بالتطور المهني والفرص والنجاح المستمر', 'EN': 'Very important, tied to career growth and steady progress', 'FR': 'Très important, lié à l’évolution professionnelle'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'AUTONOMY', 'AR': 'مهم جداً وأفضّل مساراً يمنحني حرية أكبر وانسجاماً مع ميولي', 'EN': 'Very important, favoring greater freedom and personal fit', 'FR': 'Très important, en privilégiant liberté et accord personnel'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'STABILITY', 'AR': 'مهم جداً وأقدّر الاستقرار والوضوح والبيئة العملية المريحة والآمنة', 'EN': 'Very important, valuing stability, clarity, and a safe setting', 'FR': 'Très important, avec goût pour stabilité et clarté'},
+      ],
+    },
+    {
+      'q_AR': '11. في اختيار التخصص أو المسار، ما الذي يقلقك أكثر؟',
+      'q_EN': '11. When choosing a major or pathway, what worries you most?',
+      'q_FR': '11. Lors du choix d’une filière ou voie, qu’est-ce qui inquiète ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'ACHIEVEMENT', 'AR': 'أن أختار مساراً لا يناسب قدراتي أو يحدّ من فرص تطوري', 'EN': 'Choosing a path that does not fit abilities or limits growth', 'FR': 'Choisir une voie peu adaptée ou limitant l’évolution'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'AUTONOMY', 'AR': 'أن أُجبر على مسار جامد لا يوافق شخصيتي أو موهبتي الفعلية', 'EN': 'Being pushed into a rigid path not matching personality or talent', 'FR': 'Être enfermé dans un cadre rigide éloigné de mon profil'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'STABILITY', 'AR': 'عدم وضوح الخطوات أو التسرع دون دراسة واقعية للخيارات', 'EN': 'Unclear steps or rushing without realistic exploration', 'FR': 'Manque de repères ou précipitation sans réflexion'},
+      ],
+    },
+    {
+      'q_AR': '12. كيف تفضّل تلقي التعليمات أو التوجيه؟',
+      'q_EN': '12. How do you prefer receiving instructions or guidance?',
+      'q_FR': '12. Comment préférez-vous recevoir consignes ou conseils ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T / J', 'AR': 'أهداف واضحة ومعايير نجاح محددة لأتمكن من قياس تقدمي', 'EN': 'Clear goals and success criteria to measure progress', 'FR': 'Objectifs clairs et critères pour mesurer les progrès'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'N / P', 'AR': 'إطار عام يترك لي مساحة للفهم والتجربة والابتكار بطريقتي', 'EN': 'General frame leaving room to understand, test, and innovate', 'FR': 'Cadre général laissant place à l’essai et l’initiative'},
+        {'group': 'CRAFT', 'val': 'STABILITY', 'mbti': 'S / F', 'AR': 'شرح واضح ومباشر ومثال عملي يجنّبني اللبس والخطأ', 'EN': 'Clear, direct explanation and practical example to avoid confusion', 'FR': 'Explication claire et exemple concret pour éviter l’erreur'},
+      ],
+    },
+    {
+      'q_AR': '13. أي جملة تعبّر عن أسلوبك في التفكير؟',
+      'q_EN': '13. Which statement best describes your thinking style?',
+      'q_FR': '13. Quelle phrase décrit le mieux votre façon de penser ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'T', 'AR': 'أبحث عن السبب والمنطق والمقارنة الموضوعية قبل الحكم', 'EN': 'Look for cause, logic, and objective comparison before judging', 'FR': 'Chercher logique, causes et comparer objectivement'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'N', 'AR': 'أربط الأفكار ببعضها وأتخيل كيف يمكن تطويرها أو تطبيقها بشكل جديد', 'EN': 'Connect ideas and imagine developing or applying them freshly', 'FR': 'Relier les idées et imaginer de nouvelles applications'},
+        {'group': 'CRAFT', 'val': 'STABILITY', 'mbti': 'S', 'AR': 'أعتمد على الملاحظة الواقعية والخبرة المباشرة والخطوات الملموسة', 'EN': 'Rely on realistic observation, direct experience, and concrete steps', 'FR': 'S’appuyer sur observation concrète, expérience et faits'},
+      ],
+    },
+    {
+      'q_AR': '14. ما دور القيم المهنية في اختيار المسار الجامعي أو الحرفي؟',
+      'q_EN': '14. What role do work values play in choosing a path?',
+      'q_FR': '14. Quel rôle jouent les valeurs dans le choix d’une voie ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'ACHIEVEMENT', 'AR': 'تساعدني على اختيار مسار يتوافق مع طموحي وقدرتي على الاستمرار', 'EN': 'Helps pick a path matching ambition and sustained effort', 'FR': 'Aide à choisir une voie en phase avec ambition et persévérance'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'AUTONOMY', 'AR': 'تساعدني على الجمع بين ما أحب وما أتقن في الدراسة أو الحرفة والعمل', 'EN': 'Helps align what I enjoy and do well in study, craft, or work', 'FR': 'Aide à relier ce que j’aime et sais faire en études ou pratique'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'STABILITY', 'AR': 'تساعدني على بناء قرار متوازن يحترم الواقع والظروف', 'EN': 'Helps build a balanced choice grounded in reality', 'FR': 'Aide à bâtir un choix équilibré et réaliste'},
+      ],
+    },
+    {
+      'q_AR': '15. ما الخطوة الأنسب بعد قراءة ملخص شخصيتك وقيمك؟',
+      'q_EN': '15. What is the best next step after reading your summary?',
+      'q_FR': '15. Quelle est la meilleure étape après le bilan ?',
+      'opts': [
+        {'group': 'UNI', 'val': 'ACHIEVEMENT', 'mbti': 'ACHIEVEMENT', 'AR': 'استعراض التخصصات الجامعية المرتبطة وقراءة المهارات والخطوات', 'EN': 'Review matching university majors and skills/steps', 'FR': 'Consulter filières universitaires associées et étapes'},
+        {'group': 'CRAFT', 'val': 'AUTONOMY', 'mbti': 'AUTONOMY', 'AR': 'استعراض المسارات الحرفية والعملية والزراعية وتجربة خطوة آمنة', 'EN': 'Review craft, practical, and farming paths and try a safe step', 'FR': 'Consulter parcours pratiques ou agricoles et tester en sécurité'},
+        {'group': 'UNI', 'val': 'STABILITY', 'mbti': 'STABILITY', 'AR': 'مناقشة النتيجة الاسترشادية مع الأسرة أو المرشد والاطلاع على الكتب', 'EN': 'Discuss guidance result with family or advisor and explore library', 'FR': 'Échanger sur ce résultat avec famille ou conseiller et lire'},
+      ],
+    },
+  ];
+
+  List _questionsForQuiz(int qIndex) {
+    if (qIndex == 1) return quiz1Questions;
+    if (qIndex == 2) return quiz2Questions;
+    if (qIndex == 3) return quiz3Questions;
+    return quiz0Questions;
+  }
+
+  String _t(String key) {
+    final map = ui[lang] ?? ui['AR']!;
+    return map[key] ?? '';
+  }
+
+  String _groupLabel(String code) {
+    if (code == 'UNI') return _t('grpUni');
+    if (code == 'CRAFT') return _t('grpCraft');
+    return _t('grpAll');
+  }
+
+  String _roleLabel(String code) {
+    if (code == 'PARENT') return _t('roleParent');
+    if (code == 'UNIVERSITY') return _t('roleUni');
+    return _t('roleStudent');
+  }
+
+  String _capabilityLabel(String cap) {
+    if (cap == 'TECHNICAL') return _t('capTechnical');
+    if (cap == 'CRAFT') return _t('capCraft');
+    return _t('capAnalytical');
+  }
+
+  String _riasecLabel(String code) {
+    if (code == 'I') return _t('riasecI');
+    if (code == 'A') return _t('riasecA');
+    if (code == 'S') return _t('riasecS');
+    if (code == 'E') return _t('riasecE');
+    if (code == 'C') return _t('riasecC');
+    return _t('riasecR');
+  }
+
+  String _valueLabel(String code) {
+    if (code == 'AUTONOMY') return _t('valAutonomy');
+    if (code == 'STABILITY') return _t('valStability');
+    return _t('valAchievement');
+  }
+
+  String _optionHint(Map m, String kind) {
+    if (kind == 'RIASEC') {
+      return _riasecLabel((m['riasec'] ?? 'R').toString());
+    }
+    if (kind == 'VALUES') {
+      final v = _valueLabel((m['val'] ?? 'ACHIEVEMENT').toString());
+      final mbti = (m['mbti'] ?? '').toString();
+      return mbti.isEmpty ? v : '$v • MBTI: $mbti';
+    }
+    return _capabilityLabel((m['cap'] ?? 'ANALYTICAL').toString());
+  }
+
+  String _field(Map item, String prefix) {
+    final localized = item['${prefix}_$lang'];
+    if (localized != null && localized.toString().isNotEmpty) {
+      return localized.toString();
+    }
+    return (item['${prefix}_AR'] ?? '').toString();
+  }
+
+  String _commentAuthor(Map c) {
+    final direct = (c['author'] ?? '').toString();
+    if (direct.isNotEmpty) return direct;
+    return _field(c, 'author');
+  }
+
+  String _commentText(Map c) {
+    final direct = (c['text'] ?? '').toString();
+    if (direct.isNotEmpty) return direct;
+    return _field(c, 'text');
+  }
+
+  @override
+  void dispose() {
+    _authorController.dispose();
+    _commentController.dispose();
+    super.dispose();
+  }
+
+  void _toggleTrackDetails(String keyId) {
+    setState(() {
+      expandedTrackTitle = expandedTrackTitle == keyId ? null : keyId;
+    });
+  }
+
+  String _normalize(String s) {
+    return s
+        .toLowerCase()
+        .replaceAll(RegExp(r'[\u064B-\u065F\u0670\u0640]'), '')
+        .replaceAll(RegExp(r'[أإآ]'), 'ا')
+        .replaceAll('ة', 'ه')
+        .replaceAll('ى', 'ي')
+        .trim();
+  }
+
+  String? _guardComment(String raw) {
+    final trimmed = raw.trim();
+    if (trimmed.length < 8) {
+      return _t('errShort');
+    }
+    if (RegExp(
+      r'(http://|https://|www\.|\.com|\.net|\.org|t\.me/|wa\.me/|\+?\d{8,})',
+      caseSensitive: false,
+    ).hasMatch(trimmed)) {
+      return _t('errLink');
+    }
+    const blocked = [
+      'غبي',
+      'تافه',
+      'حقير',
+      'كلب',
+      'حمار',
+      'وسخ',
+      'stupid',
+      'idiot',
+      'moron',
+      'stupide',
+    ];
+    final norm = _normalize(trimmed);
+    for (final w in blocked) {
+      if (norm.contains(_normalize(w))) {
+        return _t('errBad');
+      }
+    }
+    return null;
+  }
+
+  void _submitComment() {
+    final err = _guardComment(_commentController.text);
+    setState(() {
+      if (err != null) {
+        commentOk = false;
+        commentMsg = err;
+        return;
+      }
+      final author = _authorController.text.trim().isEmpty
+          ? _roleLabel(senderRole)
+          : _authorController.text.trim();
+      comments.insert(0, {
+        'role': senderRole,
+        'author': author,
+        'text': _commentController.text.trim(),
+      });
+      _commentController.clear();
+      commentOk = true;
+      commentMsg = _t('posted');
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
+    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
+
+    final filtered = tracks.where((item) {
+      final matchesGroup =
+          selectedGroup == 'ALL' || item['group'] == selectedGroup;
+      if (!matchesGroup) return false;
+      final q = query.trim().toLowerCase();
+      if (q.isEmpty) return true;
+      final text =
+          '${_field(item, 'title')} ${_field(item, 'desc')}'.toLowerCase();
+      return text.contains(q);
+    }).toList();
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: Directionality(
+        textDirection: dir,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(_t('title')),
+            actions: [
+              for (final code in ['AR', 'EN', 'FR'])
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  child: ChoiceChip(
+                    label: Text(code),
+                    selected: lang == code,
+                    onSelected: (_) => setState(() => lang = code),
+                  ),
+                ),
+              const SizedBox(width: 6),
+            ],
+          ),
+          body: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                color: const Color(0xFFFFFBEB),
+                padding: const EdgeInsets.all(10),
+                child: Text(
+                  _t('disclaimer'),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: Color(0xFF78350F),
+                  ),
+                ),
+              ),
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.all(8),
+                child: Row(
+                  children: List.generate(tabs.length, (index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(left: 8, right: 8),
+                      child: ChoiceChip(
+                        label: Text(tabs[index]),
+                        selected: currentTab == index,
+                        onSelected: (_) {
+                          setState(() {
+                            currentTab = index;
+                            activeQuiz = null;
+                          });
+                        },
+                      ),
+                    );
+                  }),
+                ),
+              ),
+              Expanded(
+                child: currentTab == 0
+                    ? _buildTracksTab(filtered)
+                    : currentTab == 1
+                        ? _buildQuizzesTab()
+                        : currentTab == 2
+                            ? _buildLibraryTab()
+                            : _buildCommunityTab(),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTracksTab(List filtered) {
+    return ListView(
+      padding: const EdgeInsets.all(14),
+      children: [
+        TextField(
+          onChanged: (v) => setState(() => query = v),
+          decoration: InputDecoration(
+            hintText: _t('search'),
+            prefixIcon: const Icon(Icons.search),
+            border: const OutlineInputBorder(),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          children: ['ALL', 'UNI', 'CRAFT'].map((g) {
+            return ChoiceChip(
+              label: Text(_groupLabel(g)),
+              selected: selectedGroup == g,
+              onSelected: (_) => setState(() => selectedGroup = g),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 12),
+        ...filtered.map((item) {
+          final keyId = (item['title_AR'] ?? '').toString();
+          final isExpanded = expandedTrackTitle == keyId;
+          return Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: InkWell(
+                          onTap: () => _toggleTrackDetails(keyId),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 15,
+                                ),
+                              ),
+                              const SizedBox(height: 6),
+                              Text(_field(item, 'desc')),
+                            ],
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      TextButton(
+                        onPressed: () => _toggleTrackDetails(keyId),
+                        child: Text(
+                          isExpanded ? _t('hideDetails') : _t('details'),
+                        ),
+                      ),
+                    ],
+                  ),
+                  if (isExpanded) ...[
 

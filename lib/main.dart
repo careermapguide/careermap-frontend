@@ -1660,4 +1660,3 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'group': 'CRAFT',
           'cap': 'CRAFT',
           'AR': 'لأنها تبرز المواهب العملية والمهارات اليدوية وتلبي
-   

@@ -33,21 +33,39 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   final List comments = [
     {
       'role': 'STUDENT',
-      'author': 'Demo Student',
-      'text':
+      'author_AR': 'مشارك تجريبي',
+      'author_EN': 'Demo Student',
+      'author_FR': 'Étudiant témoin',
+      'text_AR':
+          'يساعد الدليل على مقارنة التخصصات الجامعية والمسارات الحرفية والعملية بوضوح.',
+      'text_EN':
           'Helps compare university majors and practical/craft pathways clearly.',
+      'text_FR':
+          'Aide à comparer clairement les filières universitaires et les parcours pratiques.',
     },
     {
       'role': 'PARENT',
-      'author': 'Parent',
-      'text':
+      'author_AR': 'ولي أمر',
+      'author_EN': 'Parent',
+      'author_FR': 'Parent',
+      'text_AR':
+          'تنويه أن النتائج استرشادية وليست مضمونة بنسبة 100% خطوة واقعية ومهمة للأسرة.',
+      'text_EN':
           'Clarifying that results are guidance only and not 100% guaranteed is practical for families.',
+      'text_FR':
+          'Préciser que les résultats sont indicatifs et non garantis à 100 % est utile pour les familles.',
     },
     {
       'role': 'UNIVERSITY',
-      'author': 'Academic Guidance',
-      'text':
-          'Connecting tracks, the three 20-question quizzes, books, and references supports early exploration.',
+      'author_AR': 'إرشاد أكاديمي',
+      'author_EN': 'Academic Guidance',
+      'author_FR': 'Orientation académique',
+      'text_AR':
+          'الربط بين التخصصات والاختبارات الثلاثة والكتب والمصادر يخدم الطلبة في بداية القرار.',
+      'text_EN':
+          'Connecting tracks, the three 20-question quizzes, books, and sources supports early exploration.',
+      'text_FR':
+          'Relier les parcours, les trois tests de 20 questions, les livres et les sources aide à l’orientation.',
     },
   ];
 
@@ -59,7 +77,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'tab0': 'التخصصات والمسارات',
       'tab1': 'الاختبارات (3 × 20)',
       'tab2': 'المكتبة',
-      'tab3': 'التعليقات والمرجعيات',
+      'tab3': 'التعليقات والمصادر',
       'search': 'ابحث عن تخصص أو مسار حرفي أو زراعي...',
       'grpAll': 'الكل',
       'grpUni': 'جامعي',
@@ -93,7 +111,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errBad': 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.',
       'posted': 'تم نشر التعليق بعد اجتياز فحص الحماية.',
       'refs':
-          'المرجعيات: يستند التنظيم الاسترشادي للتخصصات والاختبارات إلى أطر إرشاد مهني عامة منها نموذج هولاند (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA)، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
+          'المصادر: يستند التنظيم الاسترشادي للتخصصات والاختبارات إلى أطر إرشاد مهني عامة منها نموذج هولاند (RIASEC)، ومفاهيم استكشاف المهن (O*NET)، ومعايير الإرشاد المهني (NCDA)، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
     },
     'EN': {
       'title': 'CareerMap | Clear Pathway',
@@ -102,7 +120,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'tab0': 'Majors & Pathways',
       'tab1': 'Quizzes (3 × 20)',
       'tab2': 'Library',
-      'tab3': 'Community & References',
+      'tab3': 'Community & Sources',
       'search': 'Search a major, craft, or agricultural pathway...',
       'grpAll': 'All',
       'grpUni': 'University',
@@ -138,7 +156,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errBad': 'Comment blocked due to inappropriate language.',
       'posted': 'Comment published after passing safety checks.',
       'refs':
-          'References: Guidance structure draws on general career frameworks including Holland (RIASEC), O*NET occupational exploration concepts, and NCDA career counseling standards, distinguishing university study from craft and practical pathways.',
+          'Sources: Guidance structure draws on general career frameworks including Holland (RIASEC), O*NET occupational exploration concepts, and NCDA career counseling standards, distinguishing university study from craft and practical pathways.',
     },
     'FR': {
       'title': 'CareerMap | Parcours Clair',
@@ -147,7 +165,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'tab0': 'Filières & Parcours',
       'tab1': 'Tests (3 × 20)',
       'tab2': 'Bibliothèque',
-      'tab3': 'Communauté & Références',
+      'tab3': 'Communauté & Sources',
       'search': 'Rechercher une filière, un métier ou un parcours agricole...',
       'grpAll': 'Tous',
       'grpUni': 'Universitaire',
@@ -185,7 +203,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errBad': 'Commentaire bloqué en raison d’un langage inapproprié.',
       'posted': 'Commentaire publié après contrôle de sécurité.',
       'refs':
-          'Références : L’organisation indicative s’appuie sur des cadres généraux d’orientation incluant le modèle de Holland (RIASEC), les concepts d’exploration d’O*NET et les standards de la NCDA, en distinguant études universitaires et voies pratiques/métiers.',
+          'Sources : L’organisation indicative s’appuie sur des cadres généraux d’orientation incluant le modèle de Holland (RIASEC), les concepts d’exploration d’O*NET et les standards de la NCDA, en distinguant études universitaires et voies pratiques/métiers.',
     },
   };
 
@@ -491,6 +509,18 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       return localized.toString();
     }
     return (item['${prefix}_AR'] ?? '').toString();
+  }
+
+  String _commentAuthor(Map c) {
+    final direct = (c['author'] ?? '').toString();
+    if (direct.isNotEmpty) return direct;
+    return _field(c, 'author');
+  }
+
+  String _commentText(Map c) {
+    final direct = (c['text'] ?? '').toString();
+    if (direct.isNotEmpty) return direct;
+    return _field(c, 'text');
   }
 
   @override
@@ -1209,12 +1239,12 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             margin: const EdgeInsets.only(bottom: 10),
             child: ListTile(
               title: Text(
-                '${c['author']} (${_roleLabel(c['role'])})',
+                '${_commentAuthor(c)} (${_roleLabel(c['role'])})',
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
               subtitle: Padding(
                 padding: const EdgeInsets.only(top: 4),
-                child: Text(c['text'] ?? ''),
+                child: Text(_commentText(c)),
               ),
             ),
           );

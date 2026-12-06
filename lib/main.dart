@@ -207,7 +207,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   };
 
-  static const List> usefulLinks = [
+  static const List usefulLinks = [
     {
       'num': '1',
       'title_AR': 'السمات الشخصية الخمس الكبرى: نموذج العوامل الخمسة للشخصية (Simply Psychology)',
@@ -342,7 +342,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List> externalQuizzes = [
+ static const List externalQuizzes = [
     {
       'title_AR': 'اختبار هولاند للميول المهنية والأكاديمية (Holland Code Career Quiz — Truity)',
       'title_EN': 'Holland Code Career Quiz (Truity)',

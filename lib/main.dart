@@ -1,6 +1,5 @@
-// ignore: avoid_web_libraries_in_flutter
-import 'dart:html' as html;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 void main() {
   runApp(const CareerMapBaseApp());
@@ -73,8 +72,9 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'المراجع المذكورة: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (DOI: 10.1111/j.1745-6924.2008.00089.x)؛ Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5؛ IJESSR (p. 25): McCrae & John (1992)، Bidjerano & Dai (2007)، Eysenck (1994)، Chamorro-Premuzic & Furnham (2009)، Noftle & Robins (2007)، Poropat (2009).',
       'disclaimer': 'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
       'sidebarTitle': 'مواقع ومراجع مفيدة للطالب',
-      'sidebarSub': 'روابط معرفية واختبارات خارجية فورية (تفتح في نافذة جديدة):',
-      'openSite': 'فتح الموقع',
+      'sidebarSub': 'روابط معرفية واختبارات خارجية فورية (انسخي الرابط أو افتحيه في تبويب جديد):',
+      'copyLink': 'نسخ الرابط',
+      'copiedMsg': 'تم نسخ الرابط إلى الحافظة؛ الصقيه في شريط العنوان لفتح الموقع.',
       'tab0': 'التخصصات والمسارات',
       'tab1': 'اختبر نفسك',
       'tab2': 'المكتبة',
@@ -89,8 +89,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'skills': 'أبرز المهارات المطلوبة:',
       'steps': 'خطوات عملية للبدء والاستكشاف:',
       'toQuiz': 'انتقل إلى اختبر نفسك',
-      'openTest': 'فتح الاختبار',
-      'extNote': 'ملاحظة: يفتح الاختبار في نافذة جديدة على موقع Truity الخارجي وتظهر النتيجة فوراً هناك (غالباً باللغة الإنجليزية؛ ويمكن استخدام ترجمة المتصفح).',
+      'extNote': 'ملاحظة: يفتح الاختبار على موقع Truity الخارجي وتظهر النتيجة فوراً هناك (غالباً باللغة الإنجليزية؛ ويمكن استخدام ترجمة المتصفح). انسخي الرابط لفتحه في تبويب جديد.',
       'shelfAll': 'الكل',
       'shelfDev': 'تطوير الشخصية',
       'shelfFin': 'الوعي المالي',
@@ -122,8 +121,9 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'Cited works: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x); Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5; IJESSR (p. 25): McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
       'disclaimer': 'Disclaimer: Results are for guidance only and not 100% guaranteed due to possible misunderstanding of questions or imprecise answers.',
       'sidebarTitle': 'Useful Sites & Resources for Students',
-      'sidebarSub': 'Reference guides & instant external tests (open in a new tab):',
-      'openSite': 'Open Site',
+      'sidebarSub': 'Reference guides & instant external tests (copy link to open in a new tab):',
+      'copyLink': 'Copy Link',
+      'copiedMsg': 'Link copied to clipboard; paste it in your browser address bar.',
       'tab0': 'Majors & Pathways',
       'tab1': 'Test Yourself',
       'tab2': 'Library',
@@ -138,8 +138,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'skills': 'Key Skills:',
       'steps': 'Practical Steps to Explore:',
       'toQuiz': 'Go to Test Yourself',
-      'openTest': 'Open Test',
-      'extNote': 'Note: Opens in a new tab on the external Truity website with instant results (mostly in English; browser translation can be used).',
+      'extNote': 'Note: Opens on Truity with instant results (mostly in English; browser translation can be used). Copy the link to open in a new tab.',
       'shelfAll': 'All',
       'shelfDev': 'Personal Growth',
       'shelfFin': 'Financial Literacy',
@@ -171,8 +170,9 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'Références citées : Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x) ; Chata, Kangumu & Abah (2023), Creative Education, Vol. 14 No. 5 ; IJESSR (p. 25) : McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
       'disclaimer': 'Avertissement : Les résultats sont indicatifs et non garantis à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
       'sidebarTitle': 'Sites & Ressources Utiles pour l’Étudiant',
-      'sidebarSub': 'Guides de référence et tests externes immédiats (nouvel onglet) :',
-      'openSite': 'Ouvrir le site',
+      'sidebarSub': 'Guides de référence et tests externes immédiats (copiez le lien pour ouvrir) :',
+      'copyLink': 'Copier le lien',
+      'copiedMsg': 'Lien copié dans le presse-papiers ; collez-le dans la barre d’adresse.',
       'tab0': 'Filières & Parcours',
       'tab1': 'Testez-vous',
       'tab2': 'Bibliothèque',
@@ -187,8 +187,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'skills': 'Compétences clés :',
       'steps': 'Étapes pratiques pour explorer :',
       'toQuiz': 'Aller à Testez-vous',
-      'openTest': 'Ouvrir le test',
-      'extNote': 'Remarque : S’ouvre dans un nouvel onglet sur Truity avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider).',
+      'extNote': 'Remarque : S’ouvre sur Truity avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider). Copiez le lien pour ouvrir.',
       'shelfAll': 'Tous',
       'shelfDev': 'Développement personnel',
       'shelfFin': 'Éducation financière',
@@ -476,8 +475,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     return _field(c, 'text');
   }
 
-  void _openExternalUrl(String rawUrl) {
-    html.window.open(rawUrl, '_blank');
+  Future<void> _copyLink(BuildContext context, String rawUrl) async {
+    await Clipboard.setData(ClipboardData(text: rawUrl));
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_t('copiedMsg'))),
+      );
+    }
   }
 
   @override
@@ -685,20 +689,22 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 ),
               ),
               const SizedBox(height: 6),
-              Text(
+              SelectableText(
                 url,
                 style: const TextStyle(
-                  fontSize: 11,
+                  fontSize: 11.5,
                   color: Color(0xFF0369A1),
                 ),
               ),
               const SizedBox(height: 8),
               SizedBox(
                 width: double.infinity,
-                child: OutlinedButton.icon(
-                  onPressed: () => _openExternalUrl(url),
-                  icon: const Icon(Icons.open_in_new, size: 16),
-                  label: Text(_t('openSite')),
+                child: Builder(
+                  builder: (btnContext) => OutlinedButton.icon(
+                    onPressed: () => _copyLink(btnContext, url),
+                    icon: const Icon(Icons.copy, size: 16),
+                    label: Text(_t('copyLink')),
+                  ),
                 ),
               ),
             ],
@@ -1033,16 +1039,19 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                   children: [
                     Text(_field(q, 'desc')),
                     const SizedBox(height: 6),
-                    Text(
+                    SelectableText(
                       targetUrl,
-                      style: const TextStyle(fontSize: 12),
+                      style: const TextStyle(fontSize: 12, color: Color(0xFF0369A1)),
                     ),
                   ],
                 ),
               ),
-              trailing: ElevatedButton(
-                onPressed: () => _openExternalUrl(targetUrl),
-                child: Text(_t('openTest')),
+              trailing: Builder(
+                builder: (btnContext) => ElevatedButton.icon(
+                  onPressed: () => _copyLink(btnContext, targetUrl),
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: Text(_t('copyLink')),
+                ),
               ),
             ),
           );

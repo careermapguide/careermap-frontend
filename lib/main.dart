@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -16,44 +15,26 @@ class CareerMapBaseApp extends StatefulWidget {
 class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String lang = 'AR';
   int currentTab = 0;
+
+  // تبويب التخصصات والورش
   String query = '';
   String selectedGroup = 'ALL';
   String? expandedTrackTitle;
 
+  // المكتبة
   String selectedShelf = 'ALL';
 
+  // التسوق التعليمي (ابتدائي - متوسط/ثانوي - جامعي)
+  String selectedStage = 'ALL';
+  String selectedSupplyCat = 'ALL';
+  final Map<String, int> cartQty = {};
+
+  // التعليقات
   String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();
   String? commentMsg;
   bool commentOk = false;
-
-  static const String _logoSvg = '''
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F4C81"/>
-      <stop offset="100%" stop-color="#0284C7"/>
-    </linearGradient>
-    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FDE047"/>
-      <stop offset="100%" stop-color="#F59E0B"/>
-    </linearGradient>
-  </defs>
-  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#bgGrad)"/>
-  <circle cx="60" cy="60" r="37" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
-  <circle cx="60" cy="60" r="29" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
-  <polygon points="60,23 69,52 60,46 51,52" fill="url(#goldGrad)"/>
-  <polygon points="60,97 51,68 60,74 69,68" fill="#E2E8F0"/>
-  <text x="60" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">CM</text>
-</svg>
-''';
-
-  final Uint8List _logoBytes = Uint8List.fromList(
-    utf8.encode(
-      'data:image/svg+xml;utf8,${Uri.encodeComponent(_logoSvg)}',
-    ),
-  );
 
   final List comments = [
     {
@@ -90,8 +71,10 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'brandTitle': 'CareerMap',
       'brandTag': 'مساري واضح',
       'heroHook': 'اكتشف ذاتك واختر مسارك بثقة — خطوتك الأولى نحو تخصصك ومستقبلك',
-      'heroSub': 'منصة إرشادية تجمع بين فهم الشخصية، عادات الدراسة، التخصصات الجامعية والمهنية، والاختبارات الموثوقة في مكان واحد.',
-      'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+      'heroSub':
+          'منصة إرشادية تجمع بين فهم الشخصية، عادات الدراسة، التخصصات الجامعية والورش الصيفية، والاختبارات، والمستلزمات التعليمية.',
+      'heroImage':
+          'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'بناء شخصية الطالب',
       'introBody':
           'يجمع بناء شخصية الطالب بين السمات الداخلية — كالثقة بالنفس والعادات العاطفية — وبين التجارب الاجتماعية اليومية، والدعم الصفي، وبناء المهارات بوعي. وبينما يمنح الطبع الفطري للطلاب نقطة انطلاق أساسية، يُظهر علم النفس أن العادات وطريقة التفكير والبيئة المحيطة تشكّل بقوة كيفية نموهم وتطورهم بمرور الوقت.',
@@ -99,26 +82,44 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'المصدر: International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. Joy S. GODWYNS-AGBUDE (2026): "THE BIG FIVE PERSONALITY TRAITS AND STUDY HABITS: A COMPARATIVE ANALYSIS OF SOME SELECTED STUDENTS", Article No. 1204, Sub Id 1855.',
       'habitsTitle': 'عادات الطلاب والطالبات في الدراسة اليومية والسمات الشخصية الخمس الكبرى',
       'habitsBody':
-          'تُظهر الدراسات حول عادات الدراسة الذاتية اليومية لدى الطلاب والطالبات أن تحديد أهداف واضحة للدرجات يعزز الالتزام والتحصيل (حيث حدّد 48% من الذكور و46% من الإناث في دراسة شملت 750 طالباً وطالبة أهدافاً لدرجاتهم، وذكر 33% من الذكور و29% من الإناث أنهم يدرسون يومياً وفق جداول قراءة شخصية ويستشيرون معلميهم عند عدم فهم المفاهيم)، مع الحاجة إلى تعزيز الاستفادة من المكتبة وتخصيص وقت بعد المدرسة ومجموعات الدراسة الجماعية. كما يربط نموذج السمات الشخصية الخمس الكبرى (الانفتاح على الخبرة، الضمير/اليقظة، الانبساط، الوفاق، والعصابية) بين الفروق الشخصية وعادات الدراسة والتنظيم الذاتي والتحفيز؛ فالمنضبطون عالياً في الضمير يميلون إلى جداول دراسية منتظمة، بينما قد يواجه أصحاب العصابية المرتفعة قلقاً يؤثر على التركيز، ويميل أصحاب الانفتاح العالي إلى الاستكشاف والتأمل، ويفضّل المنبسطون التعلّم التعاوني والمناقشات الجماعية، ويزدهر أصحاب الوفاق العالي في البيئات التعاونية المنظمة.',
+          'تُظهر الدراسات حول عادات الدراسة الذاتية اليومية لدى الطلاب والطالبات أن تحديد أهداف واضحة للدرجات يعزز الالتزام والتحصيل (حيث حدّد 48% من الذكور و46% من الإناث في دراسة شملت 750 طالباً وطالبة أهدافاً لدرجاتهم، وذكر 33% من الذكور و29% من الإناث أنهم يدرسون يومياً وفق جداول قراءة شخصية ويستشيرون معلميهم عند عدم فهم المفاهيم)، مع الحاجة إلى تعزيز الاستفادة من المكتبة وتخصيص وقت بعد المدرسة ومجموعات الدراسة الجماعية. كما يربط نموذج السمات الشخصية الخمس الكبرى (الانفتاح على الخبرة، الضمير/اليقظة، الانبساط، الوفاق، والعصابية) بين الفروق الشخصية وعادات الدراسة والتنظيم الذاتي والتحفيز.',
       'habitsSource':
-          'المراجع المذكورة: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (DOI: 10.1111/j.1745-6924.2008.00089.x)؛ Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5؛ IJESSR (p. 25): McCrae & John (1992)، Bidjerano & Dai (2007)، Eysenck (1994)، Chamorro-Premuzic & Furnham (2009)، Noftle & Robins (2007)، Poropat (2009).',
-      'disclaimer': 'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
+          'المراجع المذكورة: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453؛ Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5؛ IJESSR (p. 25).',
+      'disclaimer':
+          'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
       'testsBoxTitle': 'مركز الاختبارات والمقاييس الموحد (جميع الاختبارات في مكان واحد)',
-      'testsBoxSub': 'اختر الاختبار أو المرجع المناسب وانسخ الرابط لفتحه فوراً في نافذة جديدة (تظهر النتائج الفورية على المنصة الخارجية وغالباً باللغة الإنجليزية مع إمكانية استخدام ترجمة المتصفح):',
+      'testsBoxSub':
+          'اختر الاختبار أو المرجع المناسب وانسخ الرابط لفتحه فوراً في نافذة جديدة (تظهر النتائج الفورية على المنصة الخارجية وغالباً باللغة الإنجليزية مع إمكانية استخدام ترجمة المتصفح):',
       'copyLink': 'نسخ الرابط',
       'copiedMsg': 'تم نسخ الرابط إلى الحافظة؛ الصقيه في شريط العنوان لفتح الموقع.',
-      'tab0': 'التخصصات والمسارات',
-      'tab1': 'المكتبة',
-      'tab2': 'التعليقات والمصادر',
-      'search': 'ابحث عن تخصص أو مسار حرفي أو زراعي...',
+      'tab0': 'التخصصات والورش الصيفية',
+      'tab1': 'قرطاسية وحقائب مدرسية',
+      'tab2': 'المكتبة',
+      'tab3': 'التعليقات والمصادر',
+      'search': 'ابحث عن تخصص أو ورشة صيفية أو مهارة...',
       'grpAll': 'الكل',
-      'grpUni': 'جامعي',
-      'grpCraft': 'حرفي وعملي',
+      'grpUni': 'تخصصات جامعية',
+      'grpWorkshop': 'ورش صيفية ومهارية',
       'details': 'التفاصيل',
       'hideDetails': 'إخفاء التفاصيل',
-      'about': 'نبذة عن المجال:',
-      'skills': 'أبرز المهارات المطلوبة:',
-      'steps': 'خطوات عملية للبدء والاستكشاف:',
+      'about': 'نبذة عن المجال / الورشة:',
+      'skills': 'أبرز المهارات المكتسبة:',
+      'steps': 'كيف تساعد هذه الخطوة في اختيار التخصص المناسب؟',
+      'shopTitle': 'متجر القرطاسية والدفاتر والحقائب المدرسية',
+      'shopSub':
+          'مستلزمات دراسية مختارة لتلبية احتياجات الطالب من المرحلة الابتدائية حتى المرحلة الجامعية.',
+      'stageAll': 'كل المراحل',
+      'stageElem': 'الابتدائية',
+      'stageSec': 'المتوسطة والثانوية',
+      'stageUni': 'الجامعية',
+      'catAll': 'كل المنتجات',
+      'catNotebook': 'دفاتر',
+      'catStationery': 'قرطاسية',
+      'catBag': 'حقائب',
+      'addToCart': 'إضافة إلى السلة',
+      'cartSummary': 'العناصر المختارة في السلة',
+      'totalLabel': 'الإجمالي التقديري',
+      'clearCart': 'تفريغ السلة',
       'shelfAll': 'الكل',
       'shelfDev': 'تطوير الشخصية',
       'shelfFin': 'الوعي المالي',
@@ -134,41 +135,62 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errLink': 'تم منع التعليق لاحتوائه على روابط أو أرقام هواتف.',
       'errBad': 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.',
       'posted': 'تم نشر التعليق بعد اجتياز فحص الحماية.',
-      'refs': 'المصادر: يستند التنظيم الاسترشادي إلى نموذج هولاند (RIASEC)، والسمات الشخصية الخمس الكبرى (Big Five / OCEAN)، ومفاهيم O*NET، ومعايير NCDA، وأبعاد الشخصية (مثل MBTI) والقيم المهنية، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
+      'refs':
+          'المصادر: يستند التنظيم الاسترشادي إلى نموذج هولاند (RIASEC)، والسمات الشخصية الخمس الكبرى (Big Five / OCEAN)، ومفاهيم O*NET، ومعايير NCDA، وأبعاد الشخصية (مثل MBTI) والقيم المهنية.',
     },
     'EN': {
       'brandTitle': 'CareerMap',
       'brandTag': 'Clear Pathway',
       'heroHook': 'Discover Yourself & Choose Your Path with Confidence — Your First Step Toward Your Future',
-      'heroSub': 'A guidance hub bringing together personality insights, daily study habits, academic and practical tracks, and trusted assessments in one place.',
-      'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+      'heroSub':
+          'A guidance hub bringing together personality insights, study habits, current university majors, summer workshops, assessments, and school supplies.',
+      'heroImage':
+          'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'Building a Student\'s Personality',
       'introBody':
           'Building a student\'s personality combines inner traits—like self-belief and emotional habits—with everyday social experiences, classroom support, and conscious skill-building. While temperament gives students a starting baseline, psychology shows that habits, mindset, and environment strongly shape how they grow over time.',
       'introSource':
-          'Source: International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. To cite this article: Joy S. GODWYNS-AGBUDE (2026). THE BIG FIVE PERSONALITY TRAITS AND STUDY HABITS: A COMPARATIVE ANALYSIS OF SOME SELECTED STUDENTS, IJESSR 9 (2): 24–42, Article No. 1204, Sub Id 1855.',
+          'Source: International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. Joy S. GODWYNS-AGBUDE (2026).',
       'habitsTitle': 'Daily Study Habits of Male & Female Students and the Big Five',
       'habitsBody':
-          'Research on daily self-study habits among students shows that setting clear grade targets strengthens commitment and achievement (48% of male and 46% of female learners in a 750-learner survey set mark/grade targets, and 33% of male and 29% of female learners studied daily using personal reading timetables and consulted teachers when concepts were unclear), while highlighting the value of library use, dedicated after-school study time, and peer study groups. The Big Five model (Openness to Experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism) links personality differences to study habits, motivation, and self-regulation: conscientious learners tend toward structured, consistent habits; high neuroticism may bring anxiety that affects concentration; high openness supports curiosity and reflective exploration; extraverted learners often favor group discussion; and higher agreeableness thrives in cooperative, structured settings.',
+          'Research on daily self-study habits among students shows that setting clear grade targets strengthens commitment and achievement (48% of male and 46% of female learners in a 750-learner survey set mark/grade targets, and 33% of male and 29% of female learners studied daily using personal reading timetables and consulted teachers when concepts were unclear). The Big Five model links personality differences to study habits, motivation, and self-regulation.',
       'habitsSource':
-          'Cited works: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x); Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5; IJESSR (p. 25): McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
-      'disclaimer': 'Disclaimer: Results are for guidance only and not 100% guaranteed due to possible misunderstanding of questions or imprecise answers.',
+          'Cited works: Credé & Kuncel (2008); Chata, Kangumu, & Abah (2023); IJESSR (p. 25).',
+      'disclaimer':
+          'Disclaimer: Results are for guidance only and not 100% guaranteed due to possible misunderstanding of questions or imprecise answers.',
       'testsBoxTitle': 'Unified Assessments & Personality Hub (All Tests in One Place)',
-      'testsBoxSub': 'Copy any link below to open it in a new tab with instant external results (mostly in English; browser translation is available):',
+      'testsBoxSub':
+          'Copy any link below to open it in a new tab with instant external results (mostly in English; browser translation is available):',
       'copyLink': 'Copy Link',
       'copiedMsg': 'Link copied to clipboard; paste it in your browser address bar.',
-      'tab0': 'Majors & Pathways',
-      'tab1': 'Library',
-      'tab2': 'Community & Sources',
-      'search': 'Search a major, craft, or agricultural pathway...',
+      'tab0': 'Majors & Summer Workshops',
+      'tab1': 'Stationery & Bags Shop',
+      'tab2': 'Library',
+      'tab3': 'Community & Sources',
+      'search': 'Search a major, summer workshop, or skill...',
       'grpAll': 'All',
-      'grpUni': 'University',
-      'grpCraft': 'Craft & Practical',
+      'grpUni': 'University Majors',
+      'grpWorkshop': 'Summer Workshops',
       'details': 'Details',
       'hideDetails': 'Hide Details',
-      'about': 'About the Field:',
-      'skills': 'Key Skills:',
-      'steps': 'Practical Steps to Explore:',
+      'about': 'About the Field / Workshop:',
+      'skills': 'Key Skills Gained:',
+      'steps': 'How This Helps Choose the Right Major:',
+      'shopTitle': 'Stationery, Notebooks & School Bags Shop',
+      'shopSub':
+          'Curated learning essentials supporting students from elementary school through university.',
+      'stageAll': 'All Stages',
+      'stageElem': 'Elementary',
+      'stageSec': 'Middle & High School',
+      'stageUni': 'University',
+      'catAll': 'All Items',
+      'catNotebook': 'Notebooks',
+      'catStationery': 'Stationery',
+      'catBag': 'Bags',
+      'addToCart': 'Add to Cart',
+      'cartSummary': 'Items in Cart',
+      'totalLabel': 'Estimated Total',
+      'clearCart': 'Clear Cart',
       'shelfAll': 'All',
       'shelfDev': 'Personal Growth',
       'shelfFin': 'Financial Literacy',
@@ -184,41 +206,62 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errLink': 'Comment blocked because it contains links or phone numbers.',
       'errBad': 'Comment blocked due to inappropriate language.',
       'posted': 'Comment published after passing safety checks.',
-      'refs': 'Sources: Guidance draws on Holland (RIASEC), Big Five Personality Traits (OCEAN), O*NET concepts, NCDA standards, personality dimensions (such as MBTI), and work values.',
+      'refs':
+          'Sources: Guidance draws on Holland (RIASEC), Big Five Personality Traits (OCEAN), O*NET concepts, NCDA standards, personality dimensions (such as MBTI), and work values.',
     },
     'FR': {
       'brandTitle': 'CareerMap',
       'brandTag': 'Parcours Clair',
       'heroHook': 'Découvrez-vous et choisissez votre voie avec confiance — Votre premier pas vers l’avenir',
-      'heroSub': 'Un espace d’orientation réunissant personnalité, habitudes d’étude, filières académiques et métiers pratiques, et tests fiables au même endroit.',
-      'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+      'heroSub':
+          'Un espace d’orientation réunissant personnalité, habitudes d’étude, filières actuelles, ateliers d’été, tests et fournitures scolaires.',
+      'heroImage':
+          'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'Construire la personnalité de l’étudiant',
       'introBody':
-          'La construction de la personnalité d’un étudiant associe des traits intérieurs — comme la confiance en soi et les habitudes émotionnelles — aux expériences sociales quotidiennes, au soutien en classe et au développement conscient des compétences. Si le tempérament offre une base de départ, la psychologie montre que les habitudes, l’état d’esprit et l’environnement façonnent fortement son évolution au fil du temps.',
+          'La construction de la personnalité d’un étudiant associe des traits intérieurs — comme la confiance en soi et les habitudes émotionnelles — aux expériences sociales quotidiennes, au soutien en classe et au développement conscient des compétences.',
       'introSource':
-          'Source : International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. Joy S. GODWYNS-AGBUDE (2026) : "THE BIG FIVE PERSONALITY TRAITS AND STUDY HABITS: A COMPARATIVE ANALYSIS OF SOME SELECTED STUDENTS", IJESSR 9 (2) : 24–42, Article No. 1204, Sub Id 1855.',
+          'Source : International Journal of Education and Social Science Research (IJESSR), Vol. 9, Issue 2, 2026.',
       'habitsTitle': 'Habitudes d’étude quotidiennes des élèves et modèle des Big Five',
       'habitsBody':
-          'Les études sur les habitudes d’étude autonome montrent que fixer des objectifs de notes renforce l’engagement et la réussite (48 % des garçons et 46 % des filles sur 750 élèves ont fixé des objectifs de notes, et 33 % des garçons et 29 % des filles étudiaient chaque jour selon un planning personnel et consultaient leurs enseignants), tout en soulignant l’intérêt de la bibliothèque, d’un temps d’étude dédié après les cours et du travail en groupe. Le modèle des Big Five (Ouverture, Conscienciosité, Extraversion, Agréabilité, Névrosisme) relie les différences de personnalité aux habitudes d’étude, à la motivation et à l’autorégulation : la conscienciosité favorise des habitudes structurées, un névrosisme élevé peut accroître l’anxiété et nuire à la concentration, l’ouverture encourage l’exploration et la réflexion, l’extraversion s’accorde aux échanges en groupe et l’agréabilité aux cadres coopératifs structurés.',
+          'Les études sur les habitudes d’étude autonome montrent que fixer des objectifs de notes renforce l’engagement et la réussite, tandis que le modèle des Big Five relie les différences de personnalité aux habitudes d’étude et à l’autorégulation.',
       'habitsSource':
-          'Références citées : Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x) ; Chata, Kangumu & Abah (2023), Creative Education, Vol. 14 No. 5 ; IJESSR (p. 25) : McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
-      'disclaimer': 'Avertissement : Les résultats sont indicatifs et non garantis à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
+          'Références citées : Credé & Kuncel (2008) ; Chata, Kangumu & Abah (2023) ; IJESSR (p. 25).',
+      'disclaimer':
+          'Avertissement : Les résultats sont indicatifs et non garantis à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
       'testsBoxTitle': 'Espace unifié des tests et modèles de personnalité',
-      'testsBoxSub': 'Copiez un lien ci-dessous pour l’ouvrir dans un nouvel onglet avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider) :',
+      'testsBoxSub':
+          'Copiez un lien ci-dessous pour l’ouvrir dans un nouvel onglet avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider) :',
       'copyLink': 'Copier le lien',
       'copiedMsg': 'Lien copié dans le presse-papiers ; collez-le dans la barre d’adresse.',
-      'tab0': 'Filières & Parcours',
-      'tab1': 'Bibliothèque',
-      'tab2': 'Communauté & Sources',
-      'search': 'Rechercher une filière, un métier ou un parcours agricole...',
+      'tab0': 'Filières & Ateliers d’Été',
+      'tab1': 'Boutique Fournitures & Sacs',
+      'tab2': 'Bibliothèque',
+      'tab3': 'Communauté & Sources',
+      'search': 'Rechercher une filière, un atelier d’été ou une compétence...',
       'grpAll': 'Tous',
-      'grpUni': 'Universitaire',
-      'grpCraft': 'Métiers & Pratique',
+      'grpUni': 'Filières Universitaires',
+      'grpWorkshop': 'Ateliers d’Été',
       'details': 'Détails',
       'hideDetails': 'Masquer les détails',
-      'about': 'À propos du domaine :',
-      'skills': 'Compétences clés :',
-      'steps': 'Étapes pratiques pour explorer :',
+      'about': 'À propos du domaine / de l’atelier :',
+      'skills': 'Compétences clés acquises :',
+      'steps': 'Comment cela aide à choisir la bonne filière :',
+      'shopTitle': 'Boutique Fournitures, Cahiers & Sacs Scolaires',
+      'shopSub':
+          'Essentiels éducatifs sélectionnés pour accompagner les élèves du primaire jusqu’à l’université.',
+      'stageAll': 'Tous niveaux',
+      'stageElem': 'Primaire',
+      'stageSec': 'Collège & Lycée',
+      'stageUni': 'Université',
+      'catAll': 'Tous les articles',
+      'catNotebook': 'Cahiers',
+      'catStationery': 'Papeterie',
+      'catBag': 'Sacs',
+      'addToCart': 'Ajouter au panier',
+      'cartSummary': 'Articles dans le panier',
+      'totalLabel': 'Total estimé',
+      'clearCart': 'Vider le panier',
       'shelfAll': 'Tous',
       'shelfDev': 'Développement personnel',
       'shelfFin': 'Éducation financière',
@@ -234,7 +277,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errLink': 'Commentaire bloqué car il contient des liens ou des numéros.',
       'errBad': 'Commentaire bloqué en raison d’un langage inapproprié.',
       'posted': 'Commentaire publié après contrôle de sécurité.',
-      'refs': 'Sources : Cadres généraux incluant Holland (RIASEC), Big Five (OCEAN), O*NET, NCDA, dimensions de personnalité (type MBTI) et valeurs professionnelles.',
+      'refs':
+          'Sources : Cadres généraux incluant Holland (RIASEC), Big Five (OCEAN), O*NET, NCDA, dimensions de personnalité (type MBTI) et valeurs professionnelles.',
     },
   };
 
@@ -245,7 +289,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'title_EN': 'Big Five Personality Traits: The 5-Factor Model of Personality (Simply Psychology)',
       'title_FR': 'Les cinq grands traits de personnalité : modèle OCEAN (Simply Psychology)',
       'desc_AR':
-          'سمات الشخصية الخمس الكبرى، والمعروفة أيضًا باسم OCEAN أو CANOE، هي نموذج نفسي يصف خمسة أبعاد واسعة للشخصية: الانفتاح، والضمير، والانبساط، والوفاق، والعصابية (02/10/2026).',
+          'سمات الشخصية الخمس الكبرى، والمعروفة أيضًا باسم OCEAN أو CANOE، هي نموذج نفسي يصف خمسة أبعاد واسعة للشخصية: الانفتاح، والضمير، والانبساط، والوفاق، والعصابية.',
       'desc_EN':
           'The Big Five personality traits, also known as OCEAN or CANOE, is a psychological model describing five broad dimensions: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.',
       'desc_FR':
@@ -280,109 +324,329 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
+  // تخصصات جامعية معاصرة + ورش صيفية لطلبة المدارس
   static const List tracks = [
     {
       'group': 'UNI',
-      'image': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'الذكاء الاصطناعي، علوم البيانات، والأمن السيبراني',
+      'title_EN': 'Artificial Intelligence, Data Science & Cybersecurity',
+      'title_FR': 'Intelligence artificielle, Science des données & Cybersécurité',
+      'desc_AR':
+          'تطوير النماذج الذكية، تحليل البيانات الضخمة، وحماية الأنظمة والشبكات في المؤسسات الحديثة.',
+      'desc_EN':
+          'Developing intelligent models, analyzing data, and securing modern systems and networks.',
+      'desc_FR':
+          'Développement de modèles intelligents, analyse de données et cybersécurité.',
+      'skills_AR': 'البرمجة، التفكير التحليلي، الرياضيات التطبيقية، وحل المشكلات.',
+      'skills_EN': 'Programming, analytical thinking, applied math, and problem solving.',
+      'skills_FR': 'Programmation, pensée analytique, maths appliquées et résolution de problèmes.',
+      'steps_AR':
+          'تجرية مشاريع برمجية صغيرة أو تحليل بيانات بسيطة لاختبار مدى استمتاعك بالجانب التقني.',
+      'steps_EN':
+          'Try small coding or data projects to test how much you enjoy technical problem-solving.',
+      'steps_FR':
+          'Tester de petits projets de code ou de données pour évaluer votre intérêt technique.',
+    },
+    {
+      'group': 'UNI',
+      'image':
+          'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'إدارة الأعمال، المحاسبة، التمويل، والتسويق',
       'title_EN': 'Business Administration, Accounting, Finance & Marketing',
       'title_FR': 'Administration des affaires, Comptabilité, Finance & Marketing',
-      'desc_AR': 'تنظيم المؤسسات واتخاذ القرار الإداري، القوائم المالية والتدقيق، الاستثمار، وفهم الأسواق وسلوك المستهلك.',
-      'desc_EN': 'Organizing institutions and managerial decisions, financial statements and auditing, investing, and markets.',
-      'desc_FR': 'Organisation des institutions, états financiers et audit, investissement et marchés.',
-      'skills_AR': 'التحليل الرقمي، التنظيم والتخطيط، التواصل المهني، والعمل الجماعي.',
-      'skills_EN': 'Numerical analysis, organization and planning, communication, and teamwork.',
-      'skills_FR': 'Analyse chiffrée, organisation, communication et travail d’équipe.',
-      'steps_AR': 'مراجعة أساسيات المحاسبة والاقتصاد وتجربة إعداد ميزانية بسيطة.',
-      'steps_EN': 'Review accounting and economics basics and build a simple budget.',
-      'steps_FR': 'Réviser les bases de comptabilité et d’économie et créer un budget simple.',
+      'desc_AR':
+          'إدارة المشاريع، القوائم المالية، التحليل المالي، وفهم الأسواق وسلوك المستهلك.',
+      'desc_EN':
+          'Project management, financial statements, financial analysis, and market behavior.',
+      'desc_FR':
+          'Gestion de projets, états financiers, analyse financière et comportement du marché.',
+      'skills_AR': 'قراءة الأرقام، التخطيط، التواصل، والعمل الجماعي.',
+      'skills_EN': 'Working with numbers, planning, communication, and teamwork.',
+      'skills_FR': 'Analyse chiffrée, planification, communication et travail d’équipe.',
+      'steps_AR':
+          'إعداد ميزانية شخصية شهرية أو دراسة حالة لمشروع صغير لفهم طبيعة العمل الإداري والمالي.',
+      'steps_EN':
+          'Build a monthly personal budget or analyze a small business case study.',
+      'steps_FR':
+          'Créer un budget personnel mensuel ou analyser un cas de petite entreprise.',
     },
     {
       'group': 'UNI',
-      'image': 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'القانون والدراسات القانونية',
       'title_EN': 'Law & Legal Studies',
       'title_FR': 'Droit & Études juridiques',
-      'desc_AR': 'قراءة النصوص والأنظمة والعقود وبناء الحجج القانونية المنضبطة وحل المنازعات.',
-      'desc_EN': 'Reading statutes, regulations, and contracts, constructing legal arguments, and resolving disputes.',
-      'desc_FR': 'Lecture des textes, règlements et contrats, argumentation juridique et résolution des litiges.',
-      'skills_AR': 'القراءة التحليلية الدقيقة، الصياغة الواضحة، التفكير المنطقي، والإنصات.',
-      'skills_EN': 'Careful reading, clear drafting, logical reasoning, and attentive listening.',
-      'skills_FR': 'Lecture analytique, rédaction claire, logique et écoute active.',
-      'steps_AR': 'الاطلاع على مبادئ الأنظمة العامة وتلخيص النصوص القانونية.',
-      'steps_EN': 'Explore general legal principles and practice summarizing texts.',
-      'steps_FR': 'Découvrir les principes généraux du droit et synthétiser des textes.',
+      'desc_AR':
+          'فهم الأنظمة والتشريعات والعقود وبناء الحجج المنطقية للدفاع عن الحقوق.',
+      'desc_EN':
+          'Understanding laws, regulations, and contracts, and building structured legal arguments.',
+      'desc_FR':
+          'Compréhension des lois, règlements et contrats et argumentation juridique.',
+      'skills_AR': 'القراءة الدقيقة، الصياغة الواضحة، التحليل المنطقي، والإنصات.',
+      'skills_EN': 'Careful reading, clear writing, logical analysis, and listening.',
+      'skills_FR': 'Lecture attentive, rédaction claire, logique et écoute.',
+      'steps_AR':
+          'قراءة نصوص تنظيمية مبسطة والمشاركة في أنشطة المناظرة والحوار المنظم.',
+      'steps_EN':
+          'Read simplified regulatory texts and join debate or structured discussion clubs.',
+      'steps_FR':
+          'Lire des textes réglementaires simples et participer à des clubs de débat.',
     },
     {
       'group': 'UNI',
-      'image': 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'علوم الحاسب والأنظمة التقنية',
-      'title_EN': 'Computer Science & Technical Systems',
-      'title_FR': 'Informatique & Systèmes techniques',
-      'desc_AR': 'البرمجة والخوارزميات وقواعد البيانات والشبكات وأمن المعلومات.',
-      'desc_EN': 'Programming, algorithms, databases, networks, and information security.',
-      'desc_FR': 'Programmation, algorithmes, bases de données, réseaux et sécurité.',
-      'skills_AR': 'حل المشكلات خطوة بخطوة، التفكير المنطقي، تتبع الأخطاء، والتعلم المستمر.',
-      'skills_EN': 'Step-by-step problem solving, logical thinking, debugging, and continuous learning.',
-      'skills_FR': 'Résolution méthodique, logique, débogage et apprentissage continu.',
-      'steps_AR': 'تعلم أساسيات لغة برمجة وبناء مشروع صغير.',
-      'steps_EN': 'Learn basics of a programming language and build a small project.',
-      'steps_FR': 'Apprendre les bases d’un langage et réaliser un petit projet.',
-    },
-    {
-      'group': 'UNI',
-      'image': 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الهندسة الكهربائية، الهندسة المعمارية، والهندسة الزراعية',
       'title_EN': 'Electrical, Architectural & Agricultural Engineering',
       'title_FR': 'Génie électrique, Architecture & Génie agricole',
-      'desc_AR': 'تطبيق الرياضيات والفيزياء والتصميم والعلوم البيئية في الطاقة والمباني والري والتربة والمحاصيل.',
-      'desc_EN': 'Applying math, physics, design, and environmental science to energy, buildings, irrigation, and crops.',
-      'desc_FR': 'Application des maths, physique, design et écologie à l’énergie, bâti, irrigation et cultures.',
-      'skills_AR': 'التفكير الهندسي، الدقة في الحسابات والقياسات، والتخيل المكاني.',
-      'skills_EN': 'Engineering mindset, precision in calculations and measurements, and spatial vision.',
-      'skills_FR': 'Esprit d’ingénierie, précision des calculs et vision spatiale.',
-      'steps_AR': 'تقوية الأساس في الرياضيات والفيزياء أو الأحياء والاطلاع على أنظمة الري والعمارة.',
-      'steps_EN': 'Strengthen math, physics, or biology and explore irrigation or design.',
-      'steps_FR': 'Renforcer maths, physique ou biologie et observer irrigation ou architecture.',
+      'desc_AR':
+          'تطبيق العلوم والتصميم في الطاقة والمباني والري والتربة والأنظمة المستدامة.',
+      'desc_EN':
+          'Applying science and design to energy, buildings, irrigation, soil, and sustainability.',
+      'desc_FR':
+          'Application des sciences et du design à l’énergie, l’architecture et l’agriculture.',
+      'skills_AR': 'الرياضيات والفيزياء، التصميم والتخيل المكاني، والدقة.',
+      'skills_EN': 'Math and physics, spatial design, and precision.',
+      'skills_FR': 'Maths et physique, conception spatiale et précision.',
+      'steps_AR':
+          'تجربة تصميم مجسم أو دائرة بسيطة أو متابعة نبتة وظروف ريها لمعرفة ميلك العملي.',
+      'steps_EN':
+          'Build a simple model or circuit, or track plant growth and irrigation conditions.',
+      'steps_FR':
+          'Réaliser une maquette simple ou observer la croissance d’une plante.',
     },
     {
       'group': 'UNI',
-      'image': 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'الطب، الصيدلة، والعلوم الحيوية',
-      'title_EN': 'Medicine, Pharmacy & Life Sciences',
-      'title_FR': 'Médecine, Pharmacie & Sciences du vivant',
-      'desc_AR': 'وظائف الجسم والأمراض والأدوية والتحاليل الحيوية والتفكير السريري والوقاية.',
-      'desc_EN': 'Body functions, diseases, medications, biological analyses, clinical reasoning, and prevention.',
-      'desc_FR': 'Fonctions de l’organisme, maladies, médicaments, analyses, raisonnement et prévention.',
-      'skills_AR': 'الانضباط الدراسي العالي، دقة الملاحظة، المسؤولية الأخلاقية، والهدوء تحت الضغط.',
-      'skills_EN': 'High study discipline, keen observation, ethics, and calm under pressure.',
-      'skills_FR': 'Rigueur d’étude, sens de l’observation, éthique et calme.',
-      'steps_AR': 'الاهتمام بالأحياء والكيمياء والقراءة في الصحة العامة.',
-      'steps_EN': 'Focus on biology and chemistry and read public health topics.',
-      'steps_FR': 'Approfondir biologie et chimie et lire sur la santé publique.',
+      'image':
+          'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'الطب، الصيدلة، والعلوم الصحية والحيوية',
+      'title_EN': 'Medicine, Pharmacy, Health & Life Sciences',
+      'title_FR': 'Médecine, Pharmacie, Santé & Sciences du vivant',
+      'desc_AR':
+          'دراسة جسم الإنسان والأمراض والأدوية والتحاليل الحيوية والرعاية الصحية والوقاية.',
+      'desc_EN':
+          'Studying human biology, diseases, medications, lab sciences, and healthcare.',
+      'desc_FR':
+          'Étude de la biologie humaine, des maladies, des médicaments et de la santé.',
+      'skills_AR': 'المثابرة الدراسية، دقة الملاحظة، المسؤولية، والهدوء.',
+      'skills_EN': 'Study stamina, careful observation, responsibility, and calm.',
+      'skills_FR': 'Rigueur d’étude, sens de l’observation, responsabilité et calme.',
+      'steps_AR':
+          'القراءة في العلوم الحيوية والصحة العامة وتقييم قدرتك على الالتزام بمناهج مكثفة.',
+      'steps_EN':
+          'Read life science and public health articles and gauge comfort with intensive study.',
+      'steps_FR':
+          'Lire sur les sciences du vivant et évaluer votre aisance face à un rythme soutenu.',
     },
     {
-      'group': 'CRAFT',
-      'image': 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية',
-      'title_EN': 'Arts & Crafts, Carpentry, Wiring, Plumbing, Tailoring & Practical Agriculture',
-      'title_FR': 'Arts & Métiers, Menuiserie, Électricité, Plomberie, Couture & Agriculture pratique',
-      'desc_AR': 'تطبيق عملي في الفنون والحرف والنجارة والتمديدات والسباكة والخياطة والزراعة العملية مع السلامة.',
-      'desc_EN': 'Hands-on practice in arts, crafts, carpentry, wiring, plumbing, tailoring, and agriculture with safety.',
-      'desc_FR': 'Pratique concrète en arts, artisanat, menuiserie, électricité, plomberie, couture et agriculture.',
-      'skills_AR': 'المهارة اليدوية، الدقة في القياس والتنفيذ، الالتزام بالسلامة، والصبر.',
-      'skills_EN': 'Manual dexterity, measurement accuracy, safety compliance, and patience.',
-      'skills_FR': 'Habileté manuelle, précision des mesures, sécurité et persévérance.',
-      'steps_AR': 'البدء بورشة تدريبية آمنة وتنفيذ نماذج عملية صغيرة متدرجة.',
-      'steps_EN': 'Start in a safe workshop and build small progressive practical models.',
-      'steps_FR': 'Débuter dans un atelier sécurisé et réaliser des modèles progressifs.',
+      'group': 'WORKSHOP',
+      'image':
+          'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'ورشة صيفية: أساسيات البرمجة والروبوتات والابتكار التقني',
+      'title_EN': 'Summer Workshop: Intro to Coding, Robotics & Tech Innovation',
+      'title_FR': 'Atelier d’Été : Initiation au Code, Robotique & Innovation',
+      'desc_AR':
+          'ورشة تطبيقية لطلبة المدارس لبناء نماذج أولية بسيطة وتجربة منطق البرمجة والمستشعرات.',
+      'desc_EN':
+          'Hands-on school workshop to build simple prototypes and test coding and sensor logic.',
+      'desc_FR':
+          'Atelier pratique pour élèves afin de créer des prototypes et tester la logique.',
+      'skills_AR': 'التفكير المنطقي، التجريب، والعمل ضمن فريق مشروع.',
+      'skills_EN': 'Logical thinking, prototyping, and team collaboration.',
+      'skills_FR': 'Pensée logique, prototypage et travail en équipe.',
+      'steps_AR':
+          'تساعد الطالب على معرفة ما إذا كان يفضل البناء التقني والبرمجة قبل التخصص الجامعي.',
+      'steps_EN':
+          'Helps students see if they enjoy technical building and coding before choosing a major.',
+      'steps_FR':
+          'Aide à savoir si la logique et le code conviennent avant le choix universitaire.',
+    },
+    {
+      'group': 'WORKSHOP',
+      'image':
+          'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'ورشة صيفية: الحرف اليدوية، النجارة، الكهرباء الآمنة، والتصميم',
+      'title_EN': 'Summer Workshop: Crafts, Carpentry, Safe Wiring & Design',
+      'title_FR': 'Atelier d’Été : Artisanat, Menuiserie, Électricité sûre & Design',
+      'desc_AR':
+          'تجربة عملية موجّهة لطلبة المدارس لتعلّم القياس الدقيق، التصميم العملي، وقواعد السلامة.',
+      'desc_EN':
+          'Guided school workshop teaching accurate measurement, practical design, and safety.',
+      'desc_FR':
+          'Atelier guidé pour apprendre la mesure précise, le design pratique et la sécurité.',
+      'skills_AR': 'المهارة اليدوية، الدقة، الصبر، والالتزام بالسلامة.',
+      'skills_EN': 'Manual skill, precision, patience, and safety discipline.',
+      'skills_FR': 'Habileté manuelle, précision, patience et sécurité.',
+      'steps_AR':
+          'تمنح خبرة واقعية مباشرة تساعد في المفاضلة بين المسارات الهندسية والعملية والحرفية.',
+      'steps_EN':
+          'Provides real hands-on experience to compare engineering, practical, and craft paths.',
+      'steps_FR':
+          'Offre une expérience concrète pour comparer filières pratiques, techniques et métiers.',
+    },
+    {
+      'group': 'WORKSHOP',
+      'image':
+          'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'ورشة صيفية: ريادة الأعمال الصغيرة، الإلقاء، والزراعة العملية',
+      'title_EN': 'Summer Workshop: Mini Entrepreneurship, Public Speaking & Practical Agriculture',
+      'title_FR': 'Atelier d’Été : Mini-Entrepreneuriat, Prise de parole & Agriculture',
+      'desc_AR':
+          'ورش صيفية تفاعلية لتنمية مهارات عرض الأفكار، إدارة مشروع صغير، أو العناية بالنباتات والتربة.',
+      'desc_EN':
+          'Interactive summer workshops on pitching ideas, mini-projects, or plant and soil care.',
+      'desc_FR':
+          'Ateliers d’été sur la présentation d’idées, les mini-projets ou l’agriculture.',
+      'skills_AR': 'التواصل والإقناع، المبادرة، والملاحظة الميدانية.',
+      'skills_EN': 'Communication, initiative, and field observation.',
+      'skills_FR': 'Communication, initiative et observation pratique.',
+      'steps_AR':
+          'تساعد الطالب على اكتشاف بيئة العمل المفضلة لديه: مكتبية، تواصلية، أم ميدانية.',
+      'steps_EN':
+          'Helps students discover whether they prefer office, communication, or field settings.',
+      'steps_FR':
+          'Aide à identifier le cadre préféré : bureau, échanges ou terrain.',
+    },
+  ];
+
+  // منتجات القرطاسية والدفاتر والحقائب (ابتدائي - متوسط/ثانوي - جامعي)
+  static const List schoolSupplies = [
+    {
+      'id': 'bag_elem',
+      'stage': 'ELEM',
+      'cat': 'BAG',
+      'price': 18.0,
+      'image':
+          'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'حقيبة مدرسية مريحة للمرحلة الابتدائية',
+      'title_EN': 'Ergonomic School Bag for Elementary Students',
+      'title_FR': 'Sac d’école ergonomique pour le primaire',
+      'desc_AR': 'خفيفة الوزن مع أحزمة مبطنة وتقسيم عملي للكتب والدفاتر اليومية.',
+      'desc_EN': 'Lightweight with padded straps and practical compartments for daily books.',
+      'desc_FR': 'Léger avec bretelles rembourrées et compartiments pratiques.',
+    },
+    {
+      'id': 'nb_elem',
+      'stage': 'ELEM',
+      'cat': 'NOTEBOOK',
+      'price': 6.5,
+      'image':
+          'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'مجموعة دفاتر مسطّرة للابتدائية (4 دفاتر)',
+      'title_EN': 'Elementary Ruled Notebooks Pack (4 Pack)',
+      'title_FR': 'Lot de cahiers lignés pour le primaire (lot de 4)',
+      'desc_AR': 'ورق مريح للكتابة وتحسين الخط مع غلاف متين يتحمّل الاستخدام اليومي.',
+      'desc_EN': 'Smooth writing paper and sturdy covers built for daily school use.',
+      'desc_FR': 'Papier agréable à l’écriture et couverture résistante.',
+    },
+    {
+      'id': 'stat_elem',
+      'stage': 'ELEM',
+      'cat': 'STATIONERY',
+      'price': 5.0,
+      'image':
+          'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'طقم قرطاسية وأقلام تلوين وأدوات هندسية بسيطة',
+      'title_EN': 'Kids Stationery, Coloring & Basic Geometry Kit',
+      'title_FR': 'Kit papeterie, coloriage et géométrie de base',
+      'desc_AR': 'أقلام رصاص، ممحاة، مبراة، وألوان مناسبة للأنشطة الصفية والمنزلية.',
+      'desc_EN': 'Pencils, eraser, sharpener, and colors suited for class and home work.',
+      'desc_FR': 'Crayons, gomme, taille-crayon et couleurs pour l’école et la maison.',
+    },
+    {
+      'id': 'bag_sec',
+      'stage': 'SEC',
+      'cat': 'BAG',
+      'price': 24.0,
+      'image':
+          'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'حقيبة ظهر عملية للمرحلة المتوسطة والثانوية',
+      'title_EN': 'Practical Backpack for Middle & High School',
+      'title_FR': 'Sac à dos pratique pour collège et lycée',
+      'desc_AR': 'مساحة منظمة للكتب الدراسية والملفات والآلة الحاسبة والمقلمة.',
+      'desc_EN': 'Organized space for textbooks, folders, calculator, and pencil case.',
+      'desc_FR': 'Espace organisé pour manuels, classeurs, calculatrice et trousse.',
+    },
+    {
+      'id': 'nb_sec',
+      'stage': 'SEC',
+      'cat': 'NOTEBOOK',
+      'price': 9.0,
+      'image':
+          'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'دفاتر ملاحظات سلكية للمواد العلمية والأدبية',
+      'title_EN': 'Spiral Study Notebooks for Science & Humanities',
+      'title_FR': 'Cahiers spirales pour matières scientifiques et littéraires',
+      'desc_AR': 'تساعد على تنظيم الملخصات والمراجعات اليومية قبل الاختبارات.',
+      'desc_EN': 'Helps organize daily summaries and exam revision notes.',
+      'desc_FR': 'Idéal pour structurer les fiches et révisions quotidiennes.',
+    },
+    {
+      'id': 'stat_sec',
+      'stage': 'SEC',
+      'cat': 'STATIONERY',
+      'price': 7.5,
+      'image':
+          'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'أقلام تحديد وملاحظات لاصقة ومنظم مهام دراسية',
+      'title_EN': 'Highlighters, Sticky Notes & Study Planner Set',
+      'title_FR': 'Surligneurs, notes adhésives et organiseur d’étude',
+      'desc_AR': 'أدوات عملية لإبراز الأفكار الرئيسية وتقسيم جدول المذاكرة.',
+      'desc_EN': 'Practical tools for highlighting key ideas and planning study blocks.',
+      'desc_FR': 'Outils pratiques pour surligner l’essentiel et planifier les révisions.',
+    },
+    {
+      'id': 'bag_uni',
+      'stage': 'UNI',
+      'cat': 'BAG',
+      'price': 32.0,
+      'image':
+          'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'حقيبة جامعية مع قسم مخصص للابتوب والملفات',
+      'title_EN': 'University Backpack with Laptop & Folder Compartment',
+      'title_FR': 'Sac universitaire avec compartiment ordinateur et dossiers',
+      'desc_AR': 'مناسبة للتنقل بين المحاضرات والمكتبة الجامعية وحمل الأجهزة والدفاتر.',
+      'desc_EN': 'Suited for lectures, university library trips, laptop, and notes.',
+      'desc_FR': 'Adapté aux cours, à la bibliothèque, à l’ordinateur et aux notes.',
+    },
+    {
+      'id': 'nb_uni',
+      'stage': 'UNI',
+      'cat': 'NOTEBOOK',
+      'price': 11.0,
+      'image':
+          'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'دفاتر محاضرات ومخطط فصلي للطلاب الجامعيين',
+      'title_EN': 'Lecture Notebooks & Semester Planner for University',
+      'title_FR': 'Cahiers de cours et agenda semestriel universitaire',
+      'desc_AR': 'مصممة لتدوين المحاضرات ومتابعة المشاريع والمواعيد الجامعية.',
+      'desc_EN': 'Designed for lecture notes, course projects, and academic deadlines.',
+      'desc_FR': 'Conçu pour les notes de cours, projets et échéances académiques.',
+    },
+    {
+      'id': 'stat_uni',
+      'stage': 'UNI',
+      'cat': 'STATIONERY',
+      'price': 8.5,
+      'image':
+          'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'طقم قرطاسية جامعية وفواصل ملفات وملاحظات دراسية',
+      'title_EN': 'University Stationery, Tab Dividers & Study Notes Kit',
+      'title_FR': 'Kit papeterie universitaire, intercalaires et fiches',
+      'desc_AR': 'يساعد على ترتيب المراجع والفصول الدراسية والبحوث الجامعية.',
+      'desc_EN': 'Helps organize references, course modules, and research notes.',
+      'desc_FR': 'Aide à classer références, modules et notes de recherche.',
     },
   ];
 
   static const List books = [
     {
       'shelf': 'DEV',
-      'image': 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'العادات السبع للناس الأكثر فعالية',
       'title_EN': 'The 7 Habits of Highly Effective People',
       'title_FR': 'Les 7 Habitudes de ceux qui réalisent tout ce qu’ils entreprennent',
@@ -395,7 +659,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'DEV',
-      'image': 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'العادات الذرية',
       'title_EN': 'Atomic Habits',
       'title_FR': 'Atomic Habits',
@@ -408,7 +673,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'FIN',
-      'image': 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الأب الغني والأب الفقير',
       'title_EN': 'Rich Dad Poor Dad',
       'title_FR': 'Père riche, père pauvre',
@@ -421,7 +687,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'FIN',
-      'image': 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'سيكولوجية المال',
       'title_EN': 'The Psychology of Money',
       'title_FR': 'La Psychologie de l’argent',
@@ -434,7 +701,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'COM',
-      'image': 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الرجال من المريخ والنساء من الزهرة',
       'title_EN': 'Men Are from Mars, Women Are from Venus',
       'title_FR': 'Les hommes viennent de Mars, les femmes viennent de Vénus',
@@ -447,7 +715,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'COM',
-      'image': 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
+      'image':
+          'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'كيف تكسب الأصدقاء وتؤثر في الناس',
       'title_EN': 'How to Win Friends and Influence People',
       'title_FR': 'Comment se faire des amis et influencer les autres',
@@ -467,8 +736,22 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
 
   String _groupLabel(String code) {
     if (code == 'UNI') return _t('grpUni');
-    if (code == 'CRAFT') return _t('grpCraft');
+    if (code == 'WORKSHOP') return _t('grpWorkshop');
     return _t('grpAll');
+  }
+
+  String _stageLabel(String code) {
+    if (code == 'ELEM') return _t('stageElem');
+    if (code == 'SEC') return _t('stageSec');
+    if (code == 'UNI') return _t('stageUni');
+    return _t('stageAll');
+  }
+
+  String _supplyCatLabel(String code) {
+    if (code == 'NOTEBOOK') return _t('catNotebook');
+    if (code == 'STATIONERY') return _t('catStationery');
+    if (code == 'BAG') return _t('catBag');
+    return _t('catAll');
   }
 
   String _roleLabel(String code) {
@@ -583,44 +866,25 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
-  Widget _buildBrandLogo({double size = 40}) {
+  // مكان مخصص لشعارك الذي ستصممينه:
+  // عند جاهزية الشعار، ارفعيه مثلاً إلى assets/logo.png وأضيفيه في pubspec.yaml
+  // ثم استبدلي الحاوية أدناه بـ Image.asset('assets/logo.png', ...)
+  Widget _buildBrandLogo({double size = 42}) {
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
+        color: const Color(0xFF0F4C81),
         borderRadius: BorderRadius.circular(12),
-        boxShadow: const [
-          BoxShadow(
-            color: Color(0x1A0F4C81),
-            blurRadius: 6,
-            offset: Offset(0, 2),
-          ),
-        ],
+        border: Border.all(color: const Color(0xFFCBD5E1)),
       ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(12),
-        child: Image.memory(
-          _logoBytes,
-          width: size,
-          height: size,
-          fit: BoxFit.cover,
-          errorBuilder: (_, __, ___) => Container(
-            width: size,
-            height: size,
-            decoration: BoxDecoration(
-              color: const Color(0xFF0F4C81),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            alignment: Alignment.center,
-            child: Text(
-              'CM',
-              style: TextStyle(
-                color: const Color(0xFFFDE047),
-                fontWeight: FontWeight.bold,
-                fontSize: size * 0.36,
-              ),
-            ),
-          ),
+      alignment: Alignment.center,
+      child: Text(
+        'CM',
+        style: TextStyle(
+          color: Colors.white,
+          fontWeight: FontWeight.bold,
+          fontSize: size * 0.36,
         ),
       ),
     );
@@ -720,7 +984,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 padding: const EdgeInsets.all(18),
                 child: Column(
                   children: [
-                    _buildBrandLogo(size: 64),
+                    _buildBrandLogo(size: 60),
                     const SizedBox(height: 10),
                     Text(
                       _t('heroHook'),
@@ -866,7 +1130,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             _buildPhotoFrame(
-              url: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
+              url:
+                  'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
               height: 120,
               fallbackIcon: Icons.psychology,
             ),
@@ -971,7 +1236,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [_t('tab0'), _t('tab1'), _t('tab2')];
+    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
     final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
 
     final filtered = tracks.where((item) {
@@ -981,7 +1246,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       final q = query.trim().toLowerCase();
       if (q.isEmpty) return true;
       final text =
-          '${_field(item, 'title')} ${_field(item, 'desc')}'.toLowerCase();
+          '${_field(item, 'title')} ${_field(item, 'desc')} ${_field(item, 'skills')}'
+              .toLowerCase();
       return text.contains(q);
     }).toList();
 
@@ -1019,374 +1285,4 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                             children: List.generate(tabs.length, (index) {
                               return Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 6),
-                                child: ChoiceChip(
-                                  label: Text(tabs[index]),
-                                  selected: currentTab == index,
-                                  onSelected: (_) {
-                                    setState(() {
-                                      currentTab = index;
-                                    });
-                                  },
-                                ),
-                              );
-                            }),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          final activeTabWidget = currentTab == 0
-                              ? _buildTracksSection(filtered)
-                              : currentTab == 1
-                                  ? _buildLibrarySection()
-                                  : _buildCommunitySection();
-
-                          if (constraints.maxWidth >= 920) {
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Expanded(flex: 7, child: activeTabWidget),
-                                const SizedBox(width: 16),
-                                Expanded(flex: 3, child: _buildUnifiedTestsPanel()),
-                              ],
-                            );
-                          }
-
-                          return Column(
-                            children: [
-                              activeTabWidget,
-                              const SizedBox(height: 16),
-                              _buildUnifiedTestsPanel(),
-                            ],
-                          );
-                        },
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTracksSection(List filtered) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        TextField(
-          onChanged: (v) => setState(() => query = v),
-          decoration: InputDecoration(
-            filled: true,
-            fillColor: Colors.white,
-            hintText: _t('search'),
-            prefixIcon: const Icon(Icons.search),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(10),
-            ),
-          ),
-        ),
-        const SizedBox(height: 10),
-        Wrap(
-          spacing: 8,
-          children: ['ALL', 'UNI', 'CRAFT'].map((g) {
-            return ChoiceChip(
-              label: Text(_groupLabel(g)),
-              selected: selectedGroup == g,
-              onSelected: (_) => setState(() => selectedGroup = g),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 12),
-        ...filtered.map((item) {
-          final keyId = (item['title_AR'] ?? '').toString();
-          final isExpanded = expandedTrackTitle == keyId;
-          final imgUrl = (item['image'] ?? '').toString();
-          return Card(
-            elevation: 0,
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
-            ),
-            margin: const EdgeInsets.only(bottom: 12),
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (imgUrl.isNotEmpty) ...[
-                    _buildPhotoFrame(
-                      url: imgUrl,
-                      height: 145,
-                      fallbackIcon: item['group'] == 'CRAFT'
-                          ? Icons.handyman
-                          : Icons.school,
-                    ),
-                    const SizedBox(height: 10),
-                  ],
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => _toggleTrackDetails(keyId),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 15,
-                                  color: Color(0xFF0F172A),
-                                ),
-                              ),
-                              const SizedBox(height: 6),
-                              Text(
-                                _field(item, 'desc'),
-                                style: const TextStyle(height: 1.5),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      TextButton(
-                        onPressed: () => _toggleTrackDetails(keyId),
-                        child: Text(
-                          isExpanded ? _t('hideDetails') : _t('details'),
-                        ),
-                      ),
-                    ],
-                  ),
-                  if (isExpanded) ...[
-                    const Divider(height: 20),
-                    Text(
-                      _t('about'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(_field(item, 'desc')),
-                    const SizedBox(height: 10),
-                    Text(
-                      _t('skills'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(_field(item, 'skills')),
-                    const SizedBox(height: 10),
-                    Text(
-                      _t('steps'),
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(height: 4),
-                    Text(_field(item, 'steps')),
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: () => _toggleTrackDetails(keyId),
-                      child: Text(_t('hideDetails')),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Widget _buildLibrarySection() {
-    final shelves = ['ALL', 'DEV', 'FIN', 'COM'];
-    String shelfLabel(String code) {
-      if (code == 'DEV') return _t('shelfDev');
-      if (code == 'FIN') return _t('shelfFin');
-      if (code == 'COM') return _t('shelfCom');
-      return _t('shelfAll');
-    }
-
-    final visible = books.where((b) {
-      return selectedShelf == 'ALL' || b['shelf'] == selectedShelf;
-    }).toList();
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: shelves.map((s) {
-            return ChoiceChip(
-              label: Text(shelfLabel(s)),
-              selected: selectedShelf == s,
-              onSelected: (_) => setState(() => selectedShelf = s),
-            );
-          }).toList(),
-        ),
-        const SizedBox(height: 12),
-        ...visible.map((b) {
-          final imgUrl = (b['image'] ?? '').toString();
-          return Card(
-            elevation: 0,
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
-            ),
-            margin: const EdgeInsets.only(bottom: 12),
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  if (imgUrl.isNotEmpty) ...[
-                    _buildPhotoFrame(
-                      url: imgUrl,
-                      height: 130,
-                      fallbackIcon: Icons.menu_book,
-                    ),
-                    const SizedBox(height: 10),
-                  ],
-                  Text(
-                    '${_field(b, 'title')} — ${_field(b, 'author')}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    _field(b, 'desc'),
-                    style: const TextStyle(height: 1.5),
-                  ),
-                ],
-              ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Widget _buildCommunitySection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Card(
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: Color(0xFFE2E8F0)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _t('commTitle'),
-                  style: const TextStyle(
-                    fontSize: 16.5,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Wrap(
-                  spacing: 8,
-                  children: ['STUDENT', 'PARENT', 'UNIVERSITY'].map((r) {
-                    return ChoiceChip(
-                      label: Text(_roleLabel(r)),
-                      selected: senderRole == r,
-                      onSelected: (_) => setState(() => senderRole = r),
-                    );
-                  }).toList(),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _authorController,
-                  decoration: InputDecoration(
-                    labelText: _t('authorHint'),
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                TextField(
-                  controller: _commentController,
-                  maxLines: 3,
-                  decoration: InputDecoration(
-                    labelText: _t('commentHint'),
-                    border: const OutlineInputBorder(),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                ElevatedButton(
-                  onPressed: _submitComment,
-                  child: Text(_t('send')),
-                ),
-                if (commentMsg != null) ...[
-                  const SizedBox(height: 8),
-                  Text(
-                    commentMsg!,
-                    style: TextStyle(
-                      color: commentOk
-                          ? const Color(0xFF166534)
-                          : const Color(0xFF991B1B),
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                ],
-              ],
-            ),
-          ),
-        ),
-        const SizedBox(height: 12),
-        ...comments.map((c) {
-          return Card(
-            elevation: 0,
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
-            ),
-            margin: const EdgeInsets.only(bottom: 10),
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '${_commentAuthor(c)} (${_roleLabel(c['role'])})',
-                    style: const TextStyle(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(height: 4),
-                  Text(_commentText(c)),
-                ],
-              ),
-            ),
-          );
-        }),
-        const SizedBox(height: 12),
-        Card(
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: Color(0xFFE2E8F0)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Text(
-              _t('refs'),
-              style: const TextStyle(height: 1.55),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-}
+                                child:

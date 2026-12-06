@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -26,6 +27,33 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   final _commentController = TextEditingController();
   String? commentMsg;
   bool commentOk = false;
+
+  static const String _logoSvg = '''
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F4C81"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="108" height="108" rx="28" fill="url(#bgGrad)"/>
+  <circle cx="60" cy="60" r="37" fill="none" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="3"/>
+  <circle cx="60" cy="60" r="29" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="2.5"/>
+  <polygon points="60,23 69,52 60,46 51,52" fill="url(#goldGrad)"/>
+  <polygon points="60,97 51,68 60,74 69,68" fill="#E2E8F0"/>
+  <text x="60" y="66" text-anchor="middle" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="bold">CM</text>
+</svg>
+''';
+
+  final Uint8List _logoBytes = Uint8List.fromList(
+    utf8.encode(
+      'data:image/svg+xml;utf8,${Uri.encodeComponent(_logoSvg)}',
+    ),
+  );
 
   final List comments = [
     {
@@ -555,20 +583,45 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
-  Widget _buildBrandLogo({double size = 38}) {
+  Widget _buildBrandLogo({double size = 40}) {
     return Container(
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: const LinearGradient(
-          colors: [Color(0xFF0F4C81), Color(0xFF0284C7)],
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
-        borderRadius: BorderRadius.circular(11),
+        borderRadius: BorderRadius.circular(12),
+        boxShadow: const [
+          BoxShadow(
+            color: Color(0x1A0F4C81),
+            blurRadius: 6,
+            offset: Offset(0, 2),
+          ),
+        ],
       ),
-      child: CustomPaint(
-        painter: _CareerMapLogoPainter(),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.memory(
+          _logoBytes,
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          errorBuilder: (_, __, ___) => Container(
+            width: size,
+            height: size,
+            decoration: BoxDecoration(
+              color: const Color(0xFF0F4C81),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            alignment: Alignment.center,
+            child: Text(
+              'CM',
+              style: TextStyle(
+                color: const Color(0xFFFDE047),
+                fontWeight: FontWeight.bold,
+                fontSize: size * 0.36,
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
@@ -581,7 +634,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
       child: Row(
         children: [
-          _buildBrandLogo(size: 38),
+          _buildBrandLogo(size: 40),
           const SizedBox(width: 10),
           Expanded(
             child: Column(
@@ -667,7 +720,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 padding: const EdgeInsets.all(18),
                 child: Column(
                   children: [
-                    _buildBrandLogo(size: 52),
+                    _buildBrandLogo(size: 64),
                     const SizedBox(height: 10),
                     Text(
                       _t('heroHook'),
@@ -1336,39 +1389,4 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       ],
     );
   }
-}
-
-class _CareerMapLogoPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-
-    final ringPaint = Paint()
-      ..color = Colors.white.withValues(alpha: 0.9)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.06;
-
-    canvas.drawCircle(
-      Offset(w * 0.5, h * 0.5),
-      w * 0.31,
-      ringPaint,
-    );
-
-    final path = Path()
-      ..moveTo(w * 0.34, h * 0.64)
-      ..lineTo(w * 0.50, h * 0.32)
-      ..lineTo(w * 0.66, h * 0.64)
-      ..lineTo(w * 0.50, h * 0.53)
-      ..close();
-
-    final needlePaint = Paint()
-      ..color = const Color(0xFFFDE047)
-      ..style = PaintingStyle.fill;
-
-    canvas.drawPath(path, needlePaint);
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

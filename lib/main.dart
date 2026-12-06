@@ -16,16 +16,19 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String lang = 'AR';
   int currentTab = 0;
 
+  // التخصصات والورش (جاهزة للإضافة من تسجيلكِ المباشر)
   String query = '';
   String selectedGroup = 'ALL';
   String? expandedTrackTitle;
 
+  // المكتبة
   String selectedShelf = 'ALL';
 
+  // المستلزمات الدراسية عبر مواقع الشركات (نظام العمولة)
   String selectedStage = 'ALL';
   String selectedSupplyCat = 'ALL';
-  final Map<String, int> cartQty = {};
 
+  // التعليقات
   String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();
@@ -68,7 +71,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'brandTag': 'مساري واضح',
       'heroHook': 'اكتشف ذاتك واختر مسارك بثقة — خطوتك الأولى نحو تخصصك ومستقبلك',
       'heroSub':
-          'منصة إرشادية تجمع بين فهم الشخصية، عادات الدراسة، التخصصات الجامعية والورش الصيفية، والاختبارات، والمستلزمات التعليمية.',
+          'منصة إرشادية تجمع بين فهم الشخصية، عادات الدراسة، التخصصات الجامعية والورش الصيفية، والاختبارات، ودليل المستلزمات الدراسية.',
       'heroImage':
           'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'بناء شخصية الطالب',
@@ -89,7 +92,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'copyLink': 'نسخ الرابط',
       'copiedMsg': 'تم نسخ الرابط إلى الحافظة؛ الصقيه في شريط العنوان لفتح الموقع.',
       'tab0': 'التخصصات والورش الصيفية',
-      'tab1': 'قرطاسية وحقائب مدرسية',
+      'tab1': 'مستلزمات الدراسة (شركات وعمولة)',
       'tab2': 'المكتبة',
       'tab3': 'التعليقات والمصادر',
       'search': 'ابحث عن تخصص أو ورشة صيفية أو مهارة...',
@@ -101,21 +104,19 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'نبذة عن المجال / الورشة:',
       'skills': 'أبرز المهارات المكتسبة:',
       'steps': 'كيف تساعد هذه الخطوة في اختيار التخصص المناسب؟',
-      'shopTitle': 'متجر القرطاسية والدفاتر والحقائب المدرسية',
+      'shopTitle': 'دليل القرطاسية والدفاتر والحقائب عبر مواقع الشركات',
       'shopSub':
-          'مستلزمات دراسية مختارة لتلبية احتياجات الطالب من المرحلة الابتدائية حتى المرحلة الجامعية.',
+          'يتم توجيه الطالب إلى مواقع الشركات والجهات المزوّدة للقرطاسية والدفاتر والحقائب من الابتدائية حتى الجامعة، ويحقق الموقع عمولة على عمليات الشراء التي تتم عبر الروابط المعتمدة.',
+      'partnerLabel': 'الجهة / الشركة المزوّدة',
+      'copyPartnerLink': 'نسخ رابط الشركة',
       'stageAll': 'كل المراحل',
       'stageElem': 'الابتدائية',
       'stageSec': 'المتوسطة والثانوية',
       'stageUni': 'الجامعية',
-      'catAll': 'كل المنتجات',
+      'catAll': 'كل الفئات',
       'catNotebook': 'دفاتر',
       'catStationery': 'قرطاسية',
       'catBag': 'حقائب',
-      'addToCart': 'إضافة إلى السلة',
-      'cartSummary': 'العناصر المختارة في السلة',
-      'totalLabel': 'الإجمالي التقديري',
-      'clearCart': 'تفريغ السلة',
       'shelfAll': 'الكل',
       'shelfDev': 'تطوير الشخصية',
       'shelfFin': 'الوعي المالي',
@@ -139,7 +140,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'brandTag': 'Clear Pathway',
       'heroHook': 'Discover Yourself & Choose Your Path with Confidence — Your First Step Toward Your Future',
       'heroSub':
-          'A guidance hub bringing together personality insights, study habits, current university majors, summer workshops, assessments, and school supplies.',
+          'A guidance hub bringing together personality insights, study habits, university majors and summer workshops, assessments, and partner school supply links.',
       'heroImage':
           'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'Building a Student\'s Personality',
@@ -160,7 +161,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'copyLink': 'Copy Link',
       'copiedMsg': 'Link copied to clipboard; paste it in your browser address bar.',
       'tab0': 'Majors & Summer Workshops',
-      'tab1': 'Stationery & Bags Shop',
+      'tab1': 'School Supplies (Partner Links)',
       'tab2': 'Library',
       'tab3': 'Community & Sources',
       'search': 'Search a major, summer workshop, or skill...',
@@ -172,21 +173,19 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'About the Field / Workshop:',
       'skills': 'Key Skills Gained:',
       'steps': 'How This Helps Choose the Right Major:',
-      'shopTitle': 'Stationery, Notebooks & School Bags Shop',
+      'shopTitle': 'Stationery, Notebooks & Bags via Partner Companies',
       'shopSub':
-          'Curated learning essentials supporting students from elementary school through university.',
+          'Students are directed to partner company websites for stationery, notebooks, and bags from elementary school to university, with a commission earned on qualifying purchases.',
+      'partnerLabel': 'Partner / Company',
+      'copyPartnerLink': 'Copy Partner Link',
       'stageAll': 'All Stages',
       'stageElem': 'Elementary',
       'stageSec': 'Middle & High School',
       'stageUni': 'University',
-      'catAll': 'All Items',
+      'catAll': 'All Categories',
       'catNotebook': 'Notebooks',
       'catStationery': 'Stationery',
       'catBag': 'Bags',
-      'addToCart': 'Add to Cart',
-      'cartSummary': 'Items in Cart',
-      'totalLabel': 'Estimated Total',
-      'clearCart': 'Clear Cart',
       'shelfAll': 'All',
       'shelfDev': 'Personal Growth',
       'shelfFin': 'Financial Literacy',
@@ -210,7 +209,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'brandTag': 'Parcours Clair',
       'heroHook': 'Découvrez-vous et choisissez votre voie avec confiance — Votre premier pas vers l’avenir',
       'heroSub':
-          'Un espace d’orientation réunissant personnalité, habitudes d’étude, filières actuelles, ateliers d’été, tests et fournitures scolaires.',
+          'Un espace d’orientation réunissant personnalité, habitudes d’étude, filières et ateliers d’été, tests et liens partenaires pour les fournitures.',
       'heroImage':
           'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'Construire la personnalité de l’étudiant',
@@ -231,7 +230,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'copyLink': 'Copier le lien',
       'copiedMsg': 'Lien copié dans le presse-papiers ; collez-le dans la barre d’adresse.',
       'tab0': 'Filières & Ateliers d’Été',
-      'tab1': 'Boutique Fournitures & Sacs',
+      'tab1': 'Fournitures (Liens Partenaires)',
       'tab2': 'Bibliothèque',
       'tab3': 'Communauté & Sources',
       'search': 'Rechercher une filière, un atelier d’été ou une compétence...',
@@ -243,21 +242,19 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'À propos du domaine / de l’atelier :',
       'skills': 'Compétences clés acquises :',
       'steps': 'Comment cela aide à choisir la bonne filière :',
-      'shopTitle': 'Boutique Fournitures, Cahiers & Sacs Scolaires',
+      'shopTitle': 'Papeterie, Cahiers & Sacs via Entreprises Partenaires',
       'shopSub':
-          'Essentiels éducatifs sélectionnés pour accompagner les élèves du primaire jusqu’à l’université.',
+          'Les élèves sont orientés vers les sites des entreprises partenaires pour les fournitures du primaire à l’université, avec une commission sur les achats éligibles.',
+      'partnerLabel': 'Entreprise / Partenaire',
+      'copyPartnerLink': 'Copier le lien partenaire',
       'stageAll': 'Tous niveaux',
       'stageElem': 'Primaire',
       'stageSec': 'Collège & Lycée',
       'stageUni': 'Université',
-      'catAll': 'Tous les articles',
+      'catAll': 'Toutes catégories',
       'catNotebook': 'Cahiers',
       'catStationery': 'Papeterie',
       'catBag': 'Sacs',
-      'addToCart': 'Ajouter au panier',
-      'cartSummary': 'Articles dans le panier',
-      'totalLabel': 'Total estimé',
-      'clearCart': 'Vider le panier',
       'shelfAll': 'Tous',
       'shelfDev': 'Développement personnel',
       'shelfFin': 'Éducation financière',
@@ -320,319 +317,193 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
+  // قائمة التخصصات الجامعية والورش الصيفية:
+  // أرسلي أي تخصص جديد أو ورشة صيفية تسجلينها لإضافتها هنا.
   static const List tracks = [
     {
       'group': 'UNI',
       'image':
-          'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'الذكاء الاصطناعي، علوم البيانات، والأمن السيبراني',
-      'title_EN': 'Artificial Intelligence, Data Science & Cybersecurity',
-      'title_FR': 'Intelligence artificielle, Science des données & Cybersécurité',
+          'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=900&q=80',
+      'title_AR': 'التخصصات الجامعية (قيد التحديث من مواقع الجامعات)',
+      'title_EN': 'University Majors (Updating from University Sites)',
+      'title_FR': 'Filières Universitaires (En cours de mise à jour)',
       'desc_AR':
-          'تطوير النماذج الذكية، تحليل البيانات الضخمة، وحماية الأنظمة والشبكات في المؤسسات الحديثة.',
+          'سيتم إدراج التخصصات الجامعية التي تسجلينها وتُرسلينها مباشرةً هنا لتكون محدثة ومطابقة لبرامج الجامعات.',
       'desc_EN':
-          'Developing intelligent models, analyzing data, and securing modern systems and networks.',
+          'University majors you record and send will be added directly here to match current university offerings.',
       'desc_FR':
-          'Développement de modèles intelligents, analyse de données et cybersécurité.',
-      'skills_AR': 'البرمجة، التفكير التحليلي، الرياضيات التطبيقية، وحل المشكلات.',
-      'skills_EN': 'Programming, analytical thinking, applied math, and problem solving.',
-      'skills_FR': 'Programmation, pensée analytique, maths appliquées et résolution de problèmes.',
+          'Les filières universitaires que vous enregistrerez seront ajoutées ici selon l’offre actuelle.',
+      'skills_AR': 'تُحدَّد حسب كل تخصص جامعي مُضاف.',
+      'skills_EN': 'Specified per added university major.',
+      'skills_FR': 'Précisées pour chaque filière ajoutée.',
       'steps_AR':
-          'تجربة مشاريع برمجية صغيرة أو تحليل بيانات بسيطة لاختبار مدى استمتاعك بالجانب التقني.',
+          'مقارنة المواد الدراسية ومتطلبات التخصص مع ميولك ونقاط قوتك.',
       'steps_EN':
-          'Try small coding or data projects to test how much you enjoy technical problem-solving.',
+          'Compare coursework and major requirements with your interests and strengths.',
       'steps_FR':
-          'Tester de petits projets de code ou de données pour évaluer votre intérêt technique.',
-    },
-    {
-      'group': 'UNI',
-      'image':
-          'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'إدارة الأعمال، المحاسبة، التمويل، والتسويق',
-      'title_EN': 'Business Administration, Accounting, Finance & Marketing',
-      'title_FR': 'Administration des affaires, Comptabilité, Finance & Marketing',
-      'desc_AR':
-          'إدارة المشاريع، القوائم المالية، التحليل المالي، وفهم الأسواق وسلوك المستهلك.',
-      'desc_EN':
-          'Project management, financial statements, financial analysis, and market behavior.',
-      'desc_FR':
-          'Gestion de projets, états financiers, analyse financière et comportement du marché.',
-      'skills_AR': 'قراءة الأرقام، التخطيط، التواصل، والعمل الجماعي.',
-      'skills_EN': 'Working with numbers, planning, communication, and teamwork.',
-      'skills_FR': 'Analyse chiffrée, planification, communication et travail d’équipe.',
-      'steps_AR':
-          'إعداد ميزانية شخصية شهرية أو دراسة حالة لمشروع صغير لفهم طبيعة العمل الإداري والمالي.',
-      'steps_EN':
-          'Build a monthly personal budget or analyze a small business case study.',
-      'steps_FR':
-          'Créer un budget personnel mensuel ou analyser un cas de petite entreprise.',
-    },
-    {
-      'group': 'UNI',
-      'image':
-          'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'القانون والدراسات القانونية',
-      'title_EN': 'Law & Legal Studies',
-      'title_FR': 'Droit & Études juridiques',
-      'desc_AR':
-          'فهم الأنظمة والتشريعات والعقود وبناء الحجج المنطقية للدفاع عن الحقوق.',
-      'desc_EN':
-          'Understanding laws, regulations, and contracts, and building structured legal arguments.',
-      'desc_FR':
-          'Compréhension des lois, règlements et contrats et argumentation juridique.',
-      'skills_AR': 'القراءة الدقيقة، الصياغة الواضحة، التحليل المنطقي، والإنصات.',
-      'skills_EN': 'Careful reading, clear writing, logical analysis, and listening.',
-      'skills_FR': 'Lecture attentive, rédaction claire, logique et écoute.',
-      'steps_AR':
-          'قراءة نصوص تنظيمية مبسطة والمشاركة في أنشطة المناظرة والحوار المنظم.',
-      'steps_EN':
-          'Read simplified regulatory texts and join debate or structured discussion clubs.',
-      'steps_FR':
-          'Lire des textes réglementaires simples et participer à des clubs de débat.',
-    },
-    {
-      'group': 'UNI',
-      'image':
-          'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'الهندسة الكهربائية، الهندسة المعمارية، والهندسة الزراعية',
-      'title_EN': 'Electrical, Architectural & Agricultural Engineering',
-      'title_FR': 'Génie électrique, Architecture & Génie agricole',
-      'desc_AR':
-          'تطبيق العلوم والتصميم في الطاقة والمباني والري والتربة والأنظمة المستدامة.',
-      'desc_EN':
-          'Applying science and design to energy, buildings, irrigation, soil, and sustainability.',
-      'desc_FR':
-          'Application des sciences et du design à l’énergie, l’architecture et l’agriculture.',
-      'skills_AR': 'الرياضيات والفيزياء، التصميم والتخيل المكاني، والدقة.',
-      'skills_EN': 'Math and physics, spatial design, and precision.',
-      'skills_FR': 'Maths et physique, conception spatiale et précision.',
-      'steps_AR':
-          'تجربة تصميم مجسم أو دائرة بسيطة أو متابعة نبتة وظروف ريها لمعرفة ميلك العملي.',
-      'steps_EN':
-          'Build a simple model or circuit, or track plant growth and irrigation conditions.',
-      'steps_FR':
-          'Réaliser une maquette simple ou observer la croissance d’une plante.',
-    },
-    {
-      'group': 'UNI',
-      'image':
-          'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'الطب، الصيدلة، والعلوم الصحية والحيوية',
-      'title_EN': 'Medicine, Pharmacy, Health & Life Sciences',
-      'title_FR': 'Médecine, Pharmacie, Santé & Sciences du vivant',
-      'desc_AR':
-          'دراسة جسم الإنسان والأمراض والأدوية والتحاليل الحيوية والرعاية الصحية والوقاية.',
-      'desc_EN':
-          'Studying human biology, diseases, medications, lab sciences, and healthcare.',
-      'desc_FR':
-          'Étude de la biologie humaine, des maladies, des médicaments et de la santé.',
-      'skills_AR': 'المثابرة الدراسية، دقة الملاحظة، المسؤولية، والهدوء.',
-      'skills_EN': 'Study stamina, careful observation, responsibility, and calm.',
-      'skills_FR': 'Rigueur d’étude, sens de l’observation, responsabilité et calme.',
-      'steps_AR':
-          'القراءة في العلوم الحيوية والصحة العامة وتقييم قدرتك على الالتزام بمناهج مكثفة.',
-      'steps_EN':
-          'Read life science and public health articles and gauge comfort with intensive study.',
-      'steps_FR':
-          'Lire sur les sciences du vivant et évaluer votre aisance face à un rythme soutenu.',
+          'Comparer les matières et exigences avec vos centres d’intérêt et points forts.',
     },
     {
       'group': 'WORKSHOP',
       'image':
           'https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'ورشة صيفية: أساسيات البرمجة والروبوتات والابتكار التقني',
-      'title_EN': 'Summer Workshop: Intro to Coding, Robotics & Tech Innovation',
-      'title_FR': 'Atelier d’Été : Initiation au Code, Robotique & Innovation',
+      'title_AR': 'الورش الصيفية لطلبة المدارس (قيد الإضافة)',
+      'title_EN': 'Summer Workshops for School Students (To Be Added)',
+      'title_FR': 'Ateliers d’Été pour Élèves (À ajouter)',
       'desc_AR':
-          'ورشة تطبيقية لطلبة المدارس لبناء نماذج أولية بسيطة وتجربة منطق البرمجة والمستشعرات.',
+          'سيتم إدراج أسماء الورش الصيفية ومهاراتها هنا لتمنح طلبة المدارس تجربة عملية قبل اختيار التخصص.',
       'desc_EN':
-          'Hands-on school workshop to build simple prototypes and test coding and sensor logic.',
+          'Summer workshop titles and skills will be listed here to give school students hands-on exploration.',
       'desc_FR':
-          'Atelier pratique pour élèves afin de créer des prototypes et tester la logique.',
-      'skills_AR': 'التفكير المنطقي، التجريب، والعمل ضمن فريق مشروع.',
-      'skills_EN': 'Logical thinking, prototyping, and team collaboration.',
-      'skills_FR': 'Pensée logique, prototypage et travail en équipe.',
+          'Les titres et compétences des ateliers d’été seront ajoutés ici pour une découverte pratique.',
+      'skills_AR': 'خبرة عملية ومهارية مباشرة في المهن والأنشطة.',
+      'skills_EN': 'Direct practical and occupational experience.',
+      'skills_FR': 'Expérience pratique et professionnelle directe.',
       'steps_AR':
-          'تساعد الطالب على معرفة ما إذا كان يفضل البناء التقني والبرمجة قبل التخصص الجامعي.',
+          'تجربة الورشة عملياً لمعرفة مدى توافق طبيعة العمل مع اهتمامات الطالب.',
       'steps_EN':
-          'Helps students see if they enjoy technical building and coding before choosing a major.',
+          'Try the workshop in practice to see how well the work fits the student’s interests.',
       'steps_FR':
-          'Aide à savoir si la logique et le code conviennent avant le choix universitaire.',
-    },
-    {
-      'group': 'WORKSHOP',
-      'image':
-          'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'ورشة صيفية: الحرف اليدوية، النجارة، الكهرباء الآمنة، والتصميم',
-      'title_EN': 'Summer Workshop: Crafts, Carpentry, Safe Wiring & Design',
-      'title_FR': 'Atelier d’Été : Artisanat, Menuiserie, Électricité sûre & Design',
-      'desc_AR':
-          'تجربة عملية موجّهة لطلبة المدارس لتعلّم القياس الدقيق، التصميم العملي، وقواعد السلامة.',
-      'desc_EN':
-          'Guided school workshop teaching accurate measurement, practical design, and safety.',
-      'desc_FR':
-          'Atelier guidé pour apprendre la mesure précise, le design pratique et la sécurité.',
-      'skills_AR': 'المهارة اليدوية، الدقة، الصبر، والالتزام بالسلامة.',
-      'skills_EN': 'Manual skill, precision, patience, and safety discipline.',
-      'skills_FR': 'Habileté manuelle, précision, patience et sécurité.',
-      'steps_AR':
-          'تمنح خبرة واقعية مباشرة تساعد في المفاضلة بين المسارات الهندسية والعملية والحرفية.',
-      'steps_EN':
-          'Provides real hands-on experience to compare engineering, practical, and craft paths.',
-      'steps_FR':
-          'Offre une expérience concrète pour comparer filières pratiques, techniques et métiers.',
-    },
-    {
-      'group': 'WORKSHOP',
-      'image':
-          'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'ورشة صيفية: ريادة الأعمال الصغيرة، الإلقاء، والزراعة العملية',
-      'title_EN': 'Summer Workshop: Mini Entrepreneurship, Public Speaking & Practical Agriculture',
-      'title_FR': 'Atelier d’Été : Mini-Entrepreneuriat, Prise de parole & Agriculture',
-      'desc_AR':
-          'ورش صيفية تفاعلية لتنمية مهارات عرض الأفكار، إدارة مشروع صغير، أو العناية بالنباتات والتربة.',
-      'desc_EN':
-          'Interactive summer workshops on pitching ideas, mini-projects, or plant and soil care.',
-      'desc_FR':
-          'Ateliers d’été sur la présentation d’idées, les mini-projets ou l’agriculture.',
-      'skills_AR': 'التواصل والإقناع، المبادرة، والملاحظة الميدانية.',
-      'skills_EN': 'Communication, initiative, and field observation.',
-      'skills_FR': 'Communication, initiative et observation pratique.',
-      'steps_AR':
-          'تساعد الطالب على اكتشاف بيئة العمل المفضلة لديه: مكتبية، تواصلية، أم ميدانية.',
-      'steps_EN':
-          'Helps students discover whether they prefer office, communication, or field settings.',
-      'steps_FR':
-          'Aide à identifier le cadre préféré : bureau, échanges ou terrain.',
+          'Tester l’atelier afin d’évaluer l’adéquation avec les intérêts de l’élève.',
     },
   ];
 
+  // فئات المستلزمات الدراسية عبر مواقع الشركات (نظام العمولة)
   static const List schoolSupplies = [
     {
       'id': 'bag_elem',
       'stage': 'ELEM',
       'cat': 'BAG',
-      'price': 18.0,
+      'partner': 'متجر شريك — الحقائب المدرسية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=kids+school+backpack',
       'image':
           'https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'حقيبة مدرسية مريحة للمرحلة الابتدائية',
-      'title_EN': 'Ergonomic School Bag for Elementary Students',
-      'title_FR': 'Sac d’école ergonomique pour le primaire',
-      'desc_AR': 'خفيفة الوزن مع أحزمة مبطنة وتقسيم عملي للكتب والدفاتر اليومية.',
-      'desc_EN': 'Lightweight with padded straps and practical compartments for daily books.',
-      'desc_FR': 'Léger avec bretelles rembourrées et compartiments pratiques.',
+      'title_AR': 'حقائب مدرسية للمرحلة الابتدائية',
+      'title_EN': 'School Bags for Elementary Stage',
+      'title_FR': 'Sacs d’école pour le primaire',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة لاختيار الحقائب المناسبة لطلاب المرحلة الابتدائية.',
+      'desc_EN': 'Directs to the partner company site to browse elementary school bags.',
+      'desc_FR': 'Oriente vers le site partenaire pour choisir des sacs adaptés au primaire.',
     },
     {
       'id': 'nb_elem',
       'stage': 'ELEM',
       'cat': 'NOTEBOOK',
-      'price': 6.5,
+      'partner': 'متجر شريك — الدفاتر المدرسية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=composition+notebooks',
       'image':
           'https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'مجموعة دفاتر مسطّرة للابتدائية (4 دفاتر)',
-      'title_EN': 'Elementary Ruled Notebooks Pack (4 Pack)',
-      'title_FR': 'Lot de cahiers lignés pour le primaire (lot de 4)',
-      'desc_AR': 'ورق مريح للكتابة وتحسين الخط مع غلاف متين يتحمّل الاستخدام اليومي.',
-      'desc_EN': 'Smooth writing paper and sturdy covers built for daily school use.',
-      'desc_FR': 'Papier agréable à l’écriture et couverture résistante.',
+      'title_AR': 'دفاتر مدرسية للمرحلة الابتدائية',
+      'title_EN': 'Notebooks for Elementary Stage',
+      'title_FR': 'Cahiers pour le primaire',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة للدفاتر الدراسية اليومية للابتدائية.',
+      'desc_EN': 'Directs to the partner company site for daily elementary notebooks.',
+      'desc_FR': 'Oriente vers le site partenaire pour les cahiers du primaire.',
     },
     {
       'id': 'stat_elem',
       'stage': 'ELEM',
       'cat': 'STATIONERY',
-      'price': 5.0,
+      'partner': 'متجر شريك — القرطاسية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=kids+school+supplies+kit',
       'image':
           'https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'طقم قرطاسية وأقلام تلوين وأدوات هندسية بسيطة',
-      'title_EN': 'Kids Stationery, Coloring & Basic Geometry Kit',
-      'title_FR': 'Kit papeterie, coloriage et géométrie de base',
-      'desc_AR': 'أقلام رصاص، ممحاة، مبراة، وألوان مناسبة للأنشطة الصفية والمنزلية.',
-      'desc_EN': 'Pencils, eraser, sharpener, and colors suited for class and home work.',
-      'desc_FR': 'Crayons, gomme, taille-crayon et couleurs pour l’école et la maison.',
+      'title_AR': 'قرطاسية وأدوات مدرسية للمرحلة الابتدائية',
+      'title_EN': 'Stationery & Supplies for Elementary Stage',
+      'title_FR': 'Papeterie et fournitures pour le primaire',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة للأقلام والألوان والأدوات المدرسية الأساسية.',
+      'desc_EN': 'Directs to the partner company site for basic school stationery and colors.',
+      'desc_FR': 'Oriente vers le site partenaire pour les fournitures et couleurs.',
     },
     {
       'id': 'bag_sec',
       'stage': 'SEC',
       'cat': 'BAG',
-      'price': 24.0,
+      'partner': 'متجر شريك — الحقائب (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=student+backpack',
       'image':
           'https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'حقيبة ظهر عملية للمرحلة المتوسطة والثانوية',
-      'title_EN': 'Practical Backpack for Middle & High School',
-      'title_FR': 'Sac à dos pratique pour collège et lycée',
-      'desc_AR': 'مساحة منظمة للكتب الدراسية والملفات والآلة الحاسبة والمقلمة.',
-      'desc_EN': 'Organized space for textbooks, folders, calculator, and pencil case.',
-      'desc_FR': 'Espace organisé pour manuels, classeurs, calculatrice et trousse.',
+      'title_AR': 'حقائب للمرحلة المتوسطة والثانوية',
+      'title_EN': 'Bags for Middle & High School',
+      'title_FR': 'Sacs pour collège et lycée',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة لحقائب الطلاب في المرحلتين المتوسطة والثانوية.',
+      'desc_EN': 'Directs to the partner company site for middle and high school backpacks.',
+      'desc_FR': 'Oriente vers le site partenaire pour les sacs collège et lycée.',
     },
     {
       'id': 'nb_sec',
       'stage': 'SEC',
       'cat': 'NOTEBOOK',
-      'price': 9.0,
+      'partner': 'متجر شريك — الدفاتر (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=spiral+notebooks',
       'image':
           'https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'دفاتر ملاحظات سلكية للمواد العلمية والأدبية',
-      'title_EN': 'Spiral Study Notebooks for Science & Humanities',
-      'title_FR': 'Cahiers spirales pour matières scientifiques et littéraires',
-      'desc_AR': 'تساعد على تنظيم الملخصات والمراجعات اليومية قبل الاختبارات.',
-      'desc_EN': 'Helps organize daily summaries and exam revision notes.',
-      'desc_FR': 'Idéal pour structurer les fiches et révisions quotidiennes.',
+      'title_AR': 'دفاتر للمرحلة المتوسطة والثانوية',
+      'title_EN': 'Notebooks for Middle & High School',
+      'title_FR': 'Cahiers pour collège et lycée',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة للدفاتر الدراسية وتدوين الملاحظات.',
+      'desc_EN': 'Directs to the partner company site for study and note notebooks.',
+      'desc_FR': 'Oriente vers le site partenaire pour les cahiers de prise de notes.',
     },
     {
       'id': 'stat_sec',
       'stage': 'SEC',
       'cat': 'STATIONERY',
-      'price': 7.5,
+      'partner': 'متجر شريك — القرطاسية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=study+planner+and+highlighters',
       'image':
           'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'أقلام تحديد وملاحظات لاصقة ومنظم مهام دراسية',
-      'title_EN': 'Highlighters, Sticky Notes & Study Planner Set',
-      'title_FR': 'Surligneurs, notes adhésives et organiseur d’étude',
-      'desc_AR': 'أدوات عملية لإبراز الأفكار الرئيسية وتقسيم جدول المذاكرة.',
-      'desc_EN': 'Practical tools for highlighting key ideas and planning study blocks.',
-      'desc_FR': 'Outils pratiques pour surligner l’essentiel et planifier les révisions.',
+      'title_AR': 'قرطاسية ومنظمات دراسة للمتوسطة والثانوية',
+      'title_EN': 'Stationery & Study Organizers for Middle & High School',
+      'title_FR': 'Papeterie et organiseurs pour collège et lycée',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة لأدوات التحديد والتنظيم والمذاكرة.',
+      'desc_EN': 'Directs to the partner company site for highlighters and study organizers.',
+      'desc_FR': 'Oriente vers le site partenaire pour surligneurs et organiseurs.',
     },
     {
       'id': 'bag_uni',
       'stage': 'UNI',
       'cat': 'BAG',
-      'price': 32.0,
+      'partner': 'متجر شريك — الحقائب الجامعية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=laptop+backpack+for+college',
       'image':
           'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'حقيبة جامعية مع قسم مخصص للابتوب والملفات',
-      'title_EN': 'University Backpack with Laptop & Folder Compartment',
-      'title_FR': 'Sac universitaire avec compartiment ordinateur et dossiers',
-      'desc_AR': 'مناسبة للتنقل بين المحاضرات والمكتبة الجامعية وحمل الأجهزة والدفاتر.',
-      'desc_EN': 'Suited for lectures, university library trips, laptop, and notes.',
-      'desc_FR': 'Adapté aux cours, à la bibliothèque, à l’ordinateur et aux notes.',
+      'title_AR': 'حقائب للمرحلة الجامعية',
+      'title_EN': 'Bags for University Stage',
+      'title_FR': 'Sacs pour l’université',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة لحقائب الجامعة واللابتوب والملفات.',
+      'desc_EN': 'Directs to the partner company site for college and laptop bags.',
+      'desc_FR': 'Oriente vers le site partenaire pour sacs universitaires et ordinateur.',
     },
     {
       'id': 'nb_uni',
       'stage': 'UNI',
       'cat': 'NOTEBOOK',
-      'price': 11.0,
+      'partner': 'متجر شريك — الدفاتر الجامعية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=college+lecture+notebook',
       'image':
           'https://images.unsplash.com/photo-1506784983877-45594efa4cbe?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'دفاتر محاضرات ومخطط فصلي للطلاب الجامعيين',
-      'title_EN': 'Lecture Notebooks & Semester Planner for University',
-      'title_FR': 'Cahiers de cours et agenda semestriel universitaire',
-      'desc_AR': 'مصممة لتدوين المحاضرات ومتابعة المشاريع والمواعيد الجامعية.',
-      'desc_EN': 'Designed for lecture notes, course projects, and academic deadlines.',
-      'desc_FR': 'Conçu pour les notes de cours, projets et échéances académiques.',
+      'title_AR': 'دفاتر ومخططات للمرحلة الجامعية',
+      'title_EN': 'Notebooks & Planners for University Stage',
+      'title_FR': 'Cahiers et agendas pour l’université',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة لدفاتر المحاضرات والتخطيط الفصلي.',
+      'desc_EN': 'Directs to the partner company site for lecture notebooks and planners.',
+      'desc_FR': 'Oriente vers le site partenaire pour cahiers de cours et agendas.',
     },
     {
       'id': 'stat_uni',
       'stage': 'UNI',
       'cat': 'STATIONERY',
-      'price': 8.5,
+      'partner': 'متجر شريك — القرطاسية الجامعية (رابط عمولة)',
+      'url': 'https://www.amazon.com/s?k=office+and+study+stationery+set',
       'image':
           'https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=900&q=80',
-      'title_AR': 'طقم قرطاسية جامعية وفواصل ملفات وملاحظات دراسية',
-      'title_EN': 'University Stationery, Tab Dividers & Study Notes Kit',
-      'title_FR': 'Kit papeterie universitaire, intercalaires et fiches',
-      'desc_AR': 'يساعد على ترتيب المراجع والفصول الدراسية والبحوث الجامعية.',
-      'desc_EN': 'Helps organize references, course modules, and research notes.',
-      'desc_FR': 'Aide à classer références, modules et notes de recherche.',
+      'title_AR': 'قرطاسية وأدوات تنظيم للمرحلة الجامعية',
+      'title_EN': 'Stationery & Organization Tools for University Stage',
+      'title_FR': 'Papeterie et organisation pour l’université',
+      'desc_AR': 'توجيه إلى موقع الشركة المزوّدة لأدوات ترتيب المراجع والملفات الجامعية.',
+      'desc_EN': 'Directs to the partner company site for university study and filing tools.',
+      'desc_FR': 'Oriente vers le site partenaire pour le classement et l’étude.',
     },
   ];
 
@@ -1296,7 +1167,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                           final activeTabWidget = currentTab == 0
                               ? _buildTracksSection(filtered)
                               : currentTab == 1
-                                  ? _buildSuppliesShopSection()
+                                  ? _buildSuppliesLinksSection()
                                   : currentTab == 2
                                       ? _buildLibrarySection()
                                       : _buildCommunitySection();
@@ -1460,7 +1331,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildSuppliesShopSection() {
+  Widget _buildSuppliesLinksSection() {
     final stages = ['ALL', 'ELEM', 'SEC', 'UNI'];
     final cats = ['ALL', 'NOTEBOOK', 'STATIONERY', 'BAG'];
 
@@ -1469,20 +1340,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       final okCat = selectedSupplyCat == 'ALL' || item['cat'] == selectedSupplyCat;
       return okStage && okCat;
     }).toList();
-
-    int totalCount = 0;
-    double totalPrice = 0;
-    for (final entry in cartQty.entries) {
-      if (entry.value > 0) {
-        totalCount += entry.value;
-        final found = schoolSupplies.firstWhere(
-          (p) => p['id'] == entry.key,
-          orElse: () => {'price': 0.0},
-        );
-        final unit = (found['price'] as num?)?.toDouble() ?? 0.0;
-        totalPrice += unit * entry.value;
-      }
-    }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -1513,6 +1370,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                   _t('shopSub'),
                   style: const TextStyle(
                     fontSize: 13,
+                    height: 1.5,
                     color: Color(0xFF475569),
                   ),
                 ),
@@ -1544,40 +1402,9 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             ),
           ),
         ),
-        if (totalCount > 0)
-          Card(
-            elevation: 0,
-            color: const Color(0xFFF0F9FF),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFFBAE6FD)),
-            ),
-            margin: const EdgeInsets.only(bottom: 12),
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Text(
-                      '${_t('cartSummary')}: $totalCount  •  ${_t('totalLabel')}: ${totalPrice.toStringAsFixed(2)}',
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        color: Color(0xFF0F4C81),
-                      ),
-                    ),
-                  ),
-                  TextButton(
-                    onPressed: () => setState(() => cartQty.clear()),
-                    child: Text(_t('clearCart')),
-                  ),
-                ],
-              ),
-            ),
-          ),
         ...visibleItems.map((item) {
-          final id = item['id'].toString();
-          final qty = cartQty[id] ?? 0;
-          final price = (item['price'] as num?)?.toDouble() ?? 0.0;
+          final partner = (item['partner'] ?? '').toString();
+          final url = (item['url'] ?? '').toString();
           final imgUrl = (item['image'] ?? '').toString();
 
           return Card(
@@ -1597,7 +1424,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     _buildPhotoFrame(
                       url: imgUrl,
                       height: 140,
-                      fallbackIcon: Icons.shopping_bag,
+                      fallbackIcon: Icons.storefront,
                     ),
                     const SizedBox(height: 10),
                   ],
@@ -1622,55 +1449,38 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     _field(item, 'desc'),
                     style: const TextStyle(height: 1.5),
                   ),
-                  const SizedBox(height: 10),
-                  Row(
-                    children: [
-                      Text(
-                        price.toStringAsFixed(2),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                          color: Color(0xFF0F4C81),
+                  if (partner.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      '${_t('partnerLabel')}: $partner',
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w600,
+                        color: Color(0xFF0F4C81),
+                      ),
+                    ),
+                  ],
+                  if (url.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    SelectableText(
+                      url,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: Color(0xFF475569),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Builder(
+                        builder: (btnContext) => OutlinedButton.icon(
+                          onPressed: () => _copyLink(btnContext, url),
+                          icon: const Icon(Icons.copy, size: 16),
+                          label: Text(_t('copyPartnerLink')),
                         ),
                       ),
-                      const Spacer(),
-                      if (qty > 0) ...[
-                        IconButton(
-                          onPressed: () {
-                            setState(() {
-                              if (qty <= 1) {
-                                cartQty.remove(id);
-                              } else {
-                                cartQty[id] = qty - 1;
-                              }
-                            });
-                          },
-                          icon: const Icon(Icons.remove_circle_outline),
-                        ),
-                        Text(
-                          '$qty',
-                          style: const TextStyle(fontWeight: FontWeight.bold),
-                        ),
-                        IconButton(
-                          onPressed: () {
-                            setState(() {
-                              cartQty[id] = qty + 1;
-                            });
-                          },
-                          icon: const Icon(Icons.add_circle_outline),
-                        ),
-                      ] else
-                        ElevatedButton.icon(
-                          onPressed: () {
-                            setState(() {
-                              cartQty[id] = 1;
-                            });
-                          },
-                          icon: const Icon(Icons.add_shopping_cart, size: 17),
-                          label: Text(_t('addToCart')),
-                        ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ],
               ),
             ),

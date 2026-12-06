@@ -59,8 +59,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
 
   static const Map ui = {
     'AR': {
-      'title': 'CareerMap | مساري واضح',
-      'introTitle': 'بناء شخصية الطالب (Building a Student\'s Personality)',
+      'brandTitle': 'CareerMap | مساري واضح',
+      'heroHook': 'اكتشف ذاتك واختر مسارك بثقة — خطوتك الأولى نحو تخصصك ومستقبلك',
+      'heroSub': 'منصة إرشادية تجمع بين فهم الشخصية، عادات الدراسة، التخصصات الجامعية والمهنية، والاختبارات الموثوقة في مكان واحد.',
+      'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+      'introTitle': 'بناء شخصية الطالب',
       'introBody':
           'يجمع بناء شخصية الطالب بين السمات الداخلية — كالثقة بالنفس والعادات العاطفية — وبين التجارب الاجتماعية اليومية، والدعم الصفي، وبناء المهارات بوعي. وبينما يمنح الطبع الفطري للطلاب نقطة انطلاق أساسية، يُظهر علم النفس أن العادات وطريقة التفكير والبيئة المحيطة تشكّل بقوة كيفية نموهم وتطورهم بمرور الوقت.',
       'introSource':
@@ -71,14 +74,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'habitsSource':
           'المراجع المذكورة: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (DOI: 10.1111/j.1745-6924.2008.00089.x)؛ Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5؛ IJESSR (p. 25): McCrae & John (1992)، Bidjerano & Dai (2007)، Eysenck (1994)، Chamorro-Premuzic & Furnham (2009)، Noftle & Robins (2007)، Poropat (2009).',
       'disclaimer': 'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
-      'sidebarTitle': 'مواقع ومراجع مفيدة للطالب',
-      'sidebarSub': 'روابط معرفية واختبارات خارجية فورية (انسخي الرابط لفتحه في تبويب جديد):',
+      'testsBoxTitle': 'مركز الاختبارات والمقاييس الموحد (جميع الاختبارات في مكان واحد)',
+      'testsBoxSub': 'اختر الاختبار أو المرجع المناسب وانسخ الرابط لفتحه فوراً في نافذة جديدة (تظهر النتائج الفورية على المنصة الخارجية وغالباً باللغة الإنجليزية مع إمكانية استخدام ترجمة المتصفح):',
       'copyLink': 'نسخ الرابط',
       'copiedMsg': 'تم نسخ الرابط إلى الحافظة؛ الصقيه في شريط العنوان لفتح الموقع.',
       'tab0': 'التخصصات والمسارات',
-      'tab1': 'اختبر نفسك',
-      'tab2': 'المكتبة',
-      'tab3': 'التعليقات والمصادر',
+      'tab1': 'المكتبة',
+      'tab2': 'التعليقات والمصادر',
       'search': 'ابحث عن تخصص أو مسار حرفي أو زراعي...',
       'grpAll': 'الكل',
       'grpUni': 'جامعي',
@@ -88,8 +90,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'نبذة عن المجال:',
       'skills': 'أبرز المهارات المطلوبة:',
       'steps': 'خطوات عملية للبدء والاستكشاف:',
-      'toQuiz': 'انتقل إلى اختبر نفسك',
-      'extNote': 'ملاحظة: يفتح الاختبار على موقع Truity الخارجي وتظهر النتيجة فوراً هناك (غالباً باللغة الإنجليزية؛ ويمكن استخدام ترجمة المتصفح). انسخي الرابط لفتحه في تبويب جديد.',
       'shelfAll': 'الكل',
       'shelfDev': 'تطوير الشخصية',
       'shelfFin': 'الوعي المالي',
@@ -108,7 +108,10 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'refs': 'المصادر: يستند التنظيم الاسترشادي إلى نموذج هولاند (RIASEC)، والسمات الشخصية الخمس الكبرى (Big Five / OCEAN)، ومفاهيم O*NET، ومعايير NCDA، وأبعاد الشخصية (مثل MBTI) والقيم المهنية، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
     },
     'EN': {
-      'title': 'CareerMap | Clear Pathway',
+      'brandTitle': 'CareerMap | Clear Pathway',
+      'heroHook': 'Discover Yourself & Choose Your Path with Confidence — Your First Step Toward Your Future',
+      'heroSub': 'A guidance hub bringing together personality insights, daily study habits, academic and practical tracks, and trusted assessments in one place.',
+      'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
       'introTitle': 'Building a Student\'s Personality',
       'introBody':
           'Building a student\'s personality combines inner traits—like self-belief and emotional habits—with everyday social experiences, classroom support, and conscious skill-building. While temperament gives students a starting baseline, psychology shows that habits, mindset, and environment strongly shape how they grow over time.',
@@ -120,14 +123,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'habitsSource':
           'Cited works: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x); Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5; IJESSR (p. 25): McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
       'disclaimer': 'Disclaimer: Results are for guidance only and not 100% guaranteed due to possible misunderstanding of questions or imprecise answers.',
-      'sidebarTitle': 'Useful Sites & Resources for Students',
-      'sidebarSub': 'Reference guides & instant external tests (copy link to open in a new tab):',
+      'testsBoxTitle': 'Unified Assessments & Personality Hub (All Tests in One Place)',
+      'testsBoxSub': 'Copy any link below to open it in a new tab with instant external results (mostly in English; browser translation is available):',
       'copyLink': 'Copy Link',
       'copiedMsg': 'Link copied to clipboard; paste it in your browser address bar.',
       'tab0': 'Majors & Pathways',
-      'tab1': 'Test Yourself',
-      'tab2': 'Library',
-      'tab3': 'Community & Sources',
+      'tab1': 'Library',
+      'tab2': 'Community & Sources',
       'search': 'Search a major, craft, or agricultural pathway...',
       'grpAll': 'All',
       'grpUni': 'University',
@@ -137,8 +139,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'About the Field:',
       'skills': 'Key Skills:',
       'steps': 'Practical Steps to Explore:',
-      'toQuiz': 'Go to Test Yourself',
-      'extNote': 'Note: Opens on Truity with instant results (mostly in English; browser translation can be used). Copy the link to open in a new tab.',
       'shelfAll': 'All',
       'shelfDev': 'Personal Growth',
       'shelfFin': 'Financial Literacy',
@@ -157,8 +157,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'refs': 'Sources: Guidance draws on Holland (RIASEC), Big Five Personality Traits (OCEAN), O*NET concepts, NCDA standards, personality dimensions (such as MBTI), and work values.',
     },
     'FR': {
-      'title': 'CareerMap | Parcours Clair',
-      'introTitle': 'Construire la personnalité de l’étudiant (Building a Student\'s Personality)',
+      'brandTitle': 'CareerMap | Parcours Clair',
+      'heroHook': 'Découvrez-vous et choisissez votre voie avec confiance — Votre premier pas vers l’avenir',
+      'heroSub': 'Un espace d’orientation réunissant personnalité, habitudes d’étude, filières académiques et métiers pratiques, et tests fiables au même endroit.',
+      'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
+      'introTitle': 'Construire la personnalité de l’étudiant',
       'introBody':
           'La construction de la personnalité d’un étudiant associe des traits intérieurs — comme la confiance en soi et les habitudes émotionnelles — aux expériences sociales quotidiennes, au soutien en classe et au développement conscient des compétences. Si le tempérament offre une base de départ, la psychologie montre que les habitudes, l’état d’esprit et l’environnement façonnent fortement son évolution au fil du temps.',
       'introSource':
@@ -169,14 +172,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'habitsSource':
           'Références citées : Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x) ; Chata, Kangumu & Abah (2023), Creative Education, Vol. 14 No. 5 ; IJESSR (p. 25) : McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
       'disclaimer': 'Avertissement : Les résultats sont indicatifs et non garantis à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
-      'sidebarTitle': 'Sites & Ressources Utiles pour l’Étudiant',
-      'sidebarSub': 'Guides de référence et tests externes immédiats (copiez le lien pour ouvrir) :',
+      'testsBoxTitle': 'Espace unifié des tests et modèles de personnalité',
+      'testsBoxSub': 'Copiez un lien ci-dessous pour l’ouvrir dans un nouvel onglet avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider) :',
       'copyLink': 'Copier le lien',
       'copiedMsg': 'Lien copié dans le presse-papiers ; collez-le dans la barre d’adresse.',
       'tab0': 'Filières & Parcours',
-      'tab1': 'Testez-vous',
-      'tab2': 'Bibliothèque',
-      'tab3': 'Communauté & Sources',
+      'tab1': 'Bibliothèque',
+      'tab2': 'Communauté & Sources',
       'search': 'Rechercher une filière, un métier ou un parcours agricole...',
       'grpAll': 'Tous',
       'grpUni': 'Universitaire',
@@ -186,8 +188,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'about': 'À propos du domaine :',
       'skills': 'Compétences clés :',
       'steps': 'Étapes pratiques pour explorer :',
-      'toQuiz': 'Aller à Testez-vous',
-      'extNote': 'Remarque : S’ouvre sur Truity avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider). Copiez le lien pour ouvrir.',
       'shelfAll': 'Tous',
       'shelfDev': 'Développement personnel',
       'shelfFin': 'Éducation financière',
@@ -207,7 +207,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   };
 
-  static const List usefulLinks = [
+  static const List allTestsAndLinks = [
     {
       'num': '1',
       'title_AR': 'السمات الشخصية الخمس الكبرى: نموذج العوامل الخمسة للشخصية (Simply Psychology)',
@@ -252,6 +252,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   static const List tracks = [
     {
       'group': 'UNI',
+      'image': 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'إدارة الأعمال، المحاسبة، التمويل، والتسويق',
       'title_EN': 'Business Administration, Accounting, Finance & Marketing',
       'title_FR': 'Administration des affaires, Comptabilité, Finance & Marketing',
@@ -267,6 +268,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'group': 'UNI',
+      'image': 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'القانون والدراسات القانونية',
       'title_EN': 'Law & Legal Studies',
       'title_FR': 'Droit & Études juridiques',
@@ -282,6 +284,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'group': 'UNI',
+      'image': 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'علوم الحاسب والأنظمة التقنية',
       'title_EN': 'Computer Science & Technical Systems',
       'title_FR': 'Informatique & Systèmes techniques',
@@ -297,6 +300,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'group': 'UNI',
+      'image': 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الهندسة الكهربائية، الهندسة المعمارية، والهندسة الزراعية',
       'title_EN': 'Electrical, Architectural & Agricultural Engineering',
       'title_FR': 'Génie électrique, Architecture & Génie agricole',
@@ -312,6 +316,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'group': 'UNI',
+      'image': 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الطب، الصيدلة، والعلوم الحيوية',
       'title_EN': 'Medicine, Pharmacy & Life Sciences',
       'title_FR': 'Médecine, Pharmacie & Sciences du vivant',
@@ -327,6 +332,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'group': 'CRAFT',
+      'image': 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الفنون والحرف، النجارة والتمديدات والسباكة، الخياطة، والزراعة العملية',
       'title_EN': 'Arts & Crafts, Carpentry, Wiring, Plumbing, Tailoring & Practical Agriculture',
       'title_FR': 'Arts & Métiers, Menuiserie, Électricité, Plomberie, Couture & Agriculture pratique',
@@ -342,30 +348,10 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List externalQuizzes = [
-    {
-      'title_AR': 'اختبار هولاند للميول المهنية والأكاديمية (Holland Code Career Quiz — Truity)',
-      'title_EN': 'Holland Code Career Quiz (Truity)',
-      'title_FR': 'Test du code de Holland (Holland Code Career Quiz — Truity)',
-      'desc_AR': 'يساعد الطالب على معرفة ميوله المهنية والأكاديمية وفق نموذج هولاند (RIASEC) وظهور النتيجة الفورية على موقع Truity.',
-      'desc_EN': 'Helps students discover career and academic interests via the Holland (RIASEC) model with instant results on Truity.',
-      'desc_FR': 'Aide à découvrir les intérêts selon le modèle de Holland (RIASEC) avec résultat immédiat sur Truity.',
-      'url': 'https://www.truity.com/test/holland-code-career-test',
-    },
-    {
-      'title_AR': 'اختبار الشخصية المجاني (Free Personality Test — MBTI / Truity)',
-      'title_EN': 'Free Personality Test (MBTI / Truity)',
-      'title_FR': 'Test de personnalité gratuit (MBTI / Truity)',
-      'desc_AR': 'يساعد الطالب على استكشاف نمط شخصيته (MBTI) وكيف يتواصل ويتخذ قراراته وتظهر النتيجة فوراً على موقع Truity.',
-      'desc_EN': 'Helps students explore their personality type (MBTI), communication, and decisions with instant results on Truity.',
-      'desc_FR': 'Aide à explorer son type de personnalité (MBTI) et sa prise de décision avec résultat immédiat sur Truity.',
-      'url': 'https://www.truity.com/test/type-finder-personality-test-new',
-    },
-  ];
-
   static const List books = [
     {
       'shelf': 'DEV',
+      'image': 'https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'العادات السبع للناس الأكثر فعالية',
       'title_EN': 'The 7 Habits of Highly Effective People',
       'title_FR': 'Les 7 Habitudes de ceux qui réalisent tout ce qu’ils entreprennent',
@@ -378,6 +364,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'DEV',
+      'image': 'https://images.unsplash.com/photo-1512820790803-83ca734da794?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'العادات الذرية',
       'title_EN': 'Atomic Habits',
       'title_FR': 'Atomic Habits',
@@ -390,6 +377,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'FIN',
+      'image': 'https://images.unsplash.com/photo-1554224154-26032ffc0d07?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الأب الغني والأب الفقير',
       'title_EN': 'Rich Dad Poor Dad',
       'title_FR': 'Père riche, père pauvre',
@@ -402,6 +390,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'FIN',
+      'image': 'https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'سيكولوجية المال',
       'title_EN': 'The Psychology of Money',
       'title_FR': 'La Psychologie de l’argent',
@@ -414,6 +403,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'COM',
+      'image': 'https://images.unsplash.com/photo-1495446815901-a7297e633e8d?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'الرجال من المريخ والنساء من الزهرة',
       'title_EN': 'Men Are from Mars, Women Are from Venus',
       'title_FR': 'Les hommes viennent de Mars, les femmes viennent de Vénus',
@@ -426,6 +416,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
     {
       'shelf': 'COM',
+      'image': 'https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80',
       'title_AR': 'كيف تكسب الأصدقاء وتؤثر في الناس',
       'title_EN': 'How to Win Friends and Influence People',
       'title_FR': 'Comment se faire des amis et influencer les autres',
@@ -561,17 +552,97 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
-  Widget _buildIntroSection() {
+  Widget _buildPhotoFrame({
+    required String url,
+    required double height,
+    IconData fallbackIcon = Icons.school,
+  }) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(10),
+      child: Image.network(
+        url,
+        height: height,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Container(
+          height: height,
+          width: double.infinity,
+          color: const Color(0xFFE0F2FE),
+          alignment: Alignment.center,
+          child: Icon(
+            fallbackIcon,
+            size: 36,
+            color: const Color(0xFF0F4C81),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCenteredHookAndIntro() {
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 860),
+        constraints: const BoxConstraints(maxWidth: 900),
         child: Column(
           children: [
             Card(
               elevation: 0,
               color: Colors.white,
               shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(12),
+                borderRadius: BorderRadius.circular(14),
+                side: const BorderSide(color: Color(0xFFE2E8F0)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    Text(
+                      _t('brandTitle'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
+                        letterSpacing: 0.4,
+                        color: Color(0xFF0369A1),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      _t('heroHook'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 21,
+                        fontWeight: FontWeight.bold,
+                        height: 1.35,
+                        color: Color(0xFF0F172A),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _t('heroSub'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        height: 1.55,
+                        color: Color(0xFF475569),
+                      ),
+                    ),
+                    const SizedBox(height: 14),
+                    _buildPhotoFrame(
+                      url: _t('heroImage'),
+                      height: 190,
+                      fallbackIcon: Icons.auto_stories,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Card(
+              elevation: 0,
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(14),
                 side: const BorderSide(color: Color(0xFFE2E8F0)),
               ),
               child: Padding(
@@ -593,7 +664,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 13.5,
-                        height: 1.6,
+                        height: 1.65,
                         color: Color(0xFF1E293B),
                       ),
                     ),
@@ -623,7 +694,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                       textAlign: TextAlign.center,
                       style: const TextStyle(
                         fontSize: 13,
-                        height: 1.6,
+                        height: 1.65,
                         color: Color(0xFF1E293B),
                       ),
                     ),
@@ -666,124 +737,146 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildUsefulLinksSidebar() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Card(
-          elevation: 0,
-          color: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: Color(0xFFE2E8F0)),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _t('sidebarTitle'),
-                  style: const TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                    color: Color(0xFF0F4C81),
-                  ),
+  Widget _buildUnifiedTestsPanel() {
+    return Card(
+      elevation: 0,
+      color: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(14),
+        side: const BorderSide(color: Color(0xFFE2E8F0)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            _buildPhotoFrame(
+              url: 'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
+              height: 120,
+              fallbackIcon: Icons.psychology,
+            ),
+            const SizedBox(height: 10),
+            Text(
+              _t('testsBoxTitle'),
+              style: const TextStyle(
+                fontSize: 16,
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0F4C81),
+              ),
+            ),
+            const SizedBox(height: 4),
+            Text(
+              _t('testsBoxSub'),
+              style: const TextStyle(
+                fontSize: 12.5,
+                height: 1.5,
+                color: Color(0xFF475569),
+              ),
+            ),
+            const SizedBox(height: 12),
+            ...allTestsAndLinks.map((item) {
+              final numLabel = item['num'] ?? '';
+              final url = item['url'] ?? '';
+              return Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(10),
+                  border: Border.all(color: const Color(0xFFE2E8F0)),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  _t('sidebarSub'),
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    color: Color(0xFF475569),
-                  ),
-                ),
-                const SizedBox(height: 12),
-                ...usefulLinks.map((link) {
-                  final numLabel = link['num'] ?? '';
-                  final url = link['url'] ?? '';
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 12),
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF8FAFC),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: const Color(0xFFE2E8F0)),
-                    ),
-                    child: Column(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            CircleAvatar(
-                              radius: 13,
-                              backgroundColor: const Color(0xFF0F4C81),
-                              child: Text(
-                                numLabel,
-                                style: const TextStyle(
-                                  color: Colors.white,
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
+                        CircleAvatar(
+                          radius: 13,
+                          backgroundColor: const Color(0xFF0F4C81),
+                          child: Text(
+                            numLabel,
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.bold,
                             ),
-                            const SizedBox(width: 8),
-                            Expanded(
-                              child: Text(
-                                _field(link, 'title'),
-                                style: const TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13.5,
-                                  color: Color(0xFF0F172A),
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        Text(
-                          _field(link, 'desc'),
-                          style: const TextStyle(
-                            fontSize: 12.5,
-                            height: 1.5,
-                            color: Color(0xFF334155),
                           ),
                         ),
-                        const SizedBox(height: 6),
-                        SelectableText(
-                          url,
-                          style: const TextStyle(
-                            fontSize: 11.5,
-                            color: Color(0xFF0F4C81),
-                          ),
-                        ),
-                        const SizedBox(height: 8),
-                        SizedBox(
-                          width: double.infinity,
-                          child: Builder(
-                            builder: (btnContext) => OutlinedButton.icon(
-                              onPressed: () => _copyLink(btnContext, url),
-                              icon: const Icon(Icons.copy, size: 16),
-                              label: Text(_t('copyLink')),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            _field(item, 'title'),
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 13.5,
+                              color: Color(0xFF0F172A),
                             ),
                           ),
                         ),
                       ],
                     ),
-                  );
-                }),
-              ],
-            ),
+                    const SizedBox(height: 6),
+                    Text(
+                      _field(item, 'desc'),
+                      style: const TextStyle(
+                        fontSize: 12.5,
+                        height: 1.5,
+                        color: Color(0xFF334155),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    SelectableText(
+                      url,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        color: Color(0xFF0F4C81),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Builder(
+                        builder: (btnContext) => OutlinedButton.icon(
+                          onPressed: () => _copyLink(btnContext, url),
+                          icon: const Icon(Icons.copy, size: 16),
+                          label: Text(_t('copyLink')),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            }),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildActiveLanguageChip() {
+    const order = ['AR', 'EN', 'FR'];
+    final nextCode = order[(order.indexOf(lang) + 1) % order.length];
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      child: ActionChip(
+        avatar: const Icon(Icons.language, size: 16, color: Color(0xFF0F4C81)),
+        label: Text(
+          lang,
+          style: const TextStyle(
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF0F4C81),
           ),
         ),
-      ],
+        tooltip: 'Switch to $nextCode',
+        onPressed: () => setState(() => lang = nextCode),
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
+    final tabs = [_t('tab0'), _t('tab1'), _t('tab2')];
     final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
 
     final filtered = tracks.where((item) {
@@ -810,24 +903,16 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             backgroundColor: Colors.white,
             surfaceTintColor: Colors.white,
             elevation: 0.5,
+            centerTitle: true,
             title: Text(
-              _t('title'),
+              _t('brandTitle'),
               style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 color: Color(0xFF0F4C81),
               ),
             ),
             actions: [
-              for (final code in ['AR', 'EN', 'FR'])
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  child: ChoiceChip(
-                    label: Text(code),
-                    selected: lang == code,
-                    onSelected: (_) => setState(() => lang = code),
-                  ),
-                ),
-              const SizedBox(width: 8),
+              _buildActiveLanguageChip(),
             ],
           ),
           body: SingleChildScrollView(
@@ -835,8 +920,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                _buildIntroSection(),
-                const SizedBox(height: 14),
+                _buildCenteredHookAndIntro(),
+                const SizedBox(height: 16),
                 Center(
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
@@ -864,10 +949,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     final activeTabWidget = currentTab == 0
                         ? _buildTracksSection(filtered)
                         : currentTab == 1
-                            ? _buildQuizzesSection()
-                            : currentTab == 2
-                                ? _buildLibrarySection()
-                                : _buildCommunitySection();
+                            ? _buildLibrarySection()
+                            : _buildCommunitySection();
 
                     if (constraints.maxWidth >= 920) {
                       return Row(
@@ -875,7 +958,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                         children: [
                           Expanded(flex: 7, child: activeTabWidget),
                           const SizedBox(width: 16),
-                          Expanded(flex: 3, child: _buildUsefulLinksSidebar()),
+                          Expanded(flex: 3, child: _buildUnifiedTestsPanel()),
                         ],
                       );
                     }
@@ -884,7 +967,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                       children: [
                         activeTabWidget,
                         const SizedBox(height: 16),
-                        _buildUsefulLinksSidebar(),
+                        _buildUnifiedTestsPanel(),
                       ],
                     );
                   },
@@ -928,6 +1011,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         ...filtered.map((item) {
           final keyId = (item['title_AR'] ?? '').toString();
           final isExpanded = expandedTrackTitle == keyId;
+          final imgUrl = (item['image'] ?? '').toString();
           return Card(
             elevation: 0,
             color: Colors.white,
@@ -941,6 +1025,16 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (imgUrl.isNotEmpty) ...[
+                    _buildPhotoFrame(
+                      url: imgUrl,
+                      height: 145,
+                      fallbackIcon: item['group'] == 'CRAFT'
+                          ? Icons.handyman
+                          : Icons.school,
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -999,97 +1093,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     const SizedBox(height: 4),
                     Text(_field(item, 'steps')),
                     const SizedBox(height: 12),
-                    Wrap(
-                      spacing: 8,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            setState(() {
-                              currentTab = 1;
-                            });
-                          },
-                          child: Text(_t('toQuiz')),
-                        ),
-                        OutlinedButton(
-                          onPressed: () => _toggleTrackDetails(keyId),
-                          child: Text(_t('hideDetails')),
-                        ),
-                      ],
+                    OutlinedButton(
+                      onPressed: () => _toggleTrackDetails(keyId),
+                      child: Text(_t('hideDetails')),
                     ),
                   ],
-                ],
-              ),
-            ),
-          );
-        }),
-      ],
-    );
-  }
-
-  Widget _buildQuizzesSection() {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Card(
-          elevation: 0,
-          color: const Color(0xFFFFFBEB),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-            side: const BorderSide(color: Color(0xFFFDE68A)),
-          ),
-          margin: const EdgeInsets.only(bottom: 12),
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Text(
-              _t('extNote'),
-              style: const TextStyle(
-                fontSize: 13,
-                height: 1.5,
-                color: Color(0xFF78350F),
-              ),
-            ),
-          ),
-        ),
-        ...externalQuizzes.map((q) {
-          final targetUrl = q['url'] ?? 'https://www.truity.com/';
-          return Card(
-            elevation: 0,
-            color: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
-              side: const BorderSide(color: Color(0xFFE2E8F0)),
-            ),
-            margin: const EdgeInsets.only(bottom: 12),
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    _field(q, 'title'),
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 15,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    _field(q, 'desc'),
-                    style: const TextStyle(height: 1.5),
-                  ),
-                  const SizedBox(height: 8),
-                  SelectableText(
-                    targetUrl,
-                    style: const TextStyle(fontSize: 12, color: Color(0xFF0F4C81)),
-                  ),
-                  const SizedBox(height: 10),
-                  Builder(
-                    builder: (btnContext) => ElevatedButton.icon(
-                      onPressed: () => _copyLink(btnContext, targetUrl),
-                      icon: const Icon(Icons.copy, size: 16),
-                      label: Text(_t('copyLink')),
-                    ),
-                  ),
                 ],
               ),
             ),
@@ -1128,6 +1136,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         ),
         const SizedBox(height: 12),
         ...visible.map((b) {
+          final imgUrl = (b['image'] ?? '').toString();
           return Card(
             elevation: 0,
             color: Colors.white,
@@ -1141,6 +1150,14 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  if (imgUrl.isNotEmpty) ...[
+                    _buildPhotoFrame(
+                      url: imgUrl,
+                      height: 130,
+                      fallbackIcon: Icons.menu_book,
+                    ),
+                    const SizedBox(height: 10),
+                  ],
                   Text(
                     '${_field(b, 'title')} — ${_field(b, 'author')}',
                     style: const TextStyle(

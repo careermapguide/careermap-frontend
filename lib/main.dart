@@ -72,7 +72,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           'المراجع المذكورة: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (DOI: 10.1111/j.1745-6924.2008.00089.x)؛ Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5؛ IJESSR (p. 25): McCrae & John (1992)، Bidjerano & Dai (2007)، Eysenck (1994)، Chamorro-Premuzic & Furnham (2009)، Noftle & Robins (2007)، Poropat (2009).',
       'disclaimer': 'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
       'sidebarTitle': 'مواقع ومراجع مفيدة للطالب',
-      'sidebarSub': 'روابط معرفية واختبارات خارجية فورية (انسخي الرابط أو افتحيه في تبويب جديد):',
+      'sidebarSub': 'روابط معرفية واختبارات خارجية فورية (انسخي الرابط لفتحه في تبويب جديد):',
       'copyLink': 'نسخ الرابط',
       'copiedMsg': 'تم نسخ الرابط إلى الحافظة؛ الصقيه في شريط العنوان لفتح الموقع.',
       'tab0': 'التخصصات والمسارات',
@@ -342,7 +342,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
- static const List externalQuizzes = [
+  static const List externalQuizzes = [
     {
       'title_AR': 'اختبار هولاند للميول المهنية والأكاديمية (Holland Code Career Quiz — Truity)',
       'title_EN': 'Holland Code Career Quiz (Truity)',
@@ -561,217 +561,223 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
-  Widget _buildIntroBanner() {
-    return Container(
-      width: double.infinity,
-      color: const Color(0xFFF0F9FF),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 880),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                _t('introTitle'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 16.5,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF0C4A6E),
+  Widget _buildIntroSection() {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 860),
+        child: Column(
+          children: [
+            Card(
+              elevation: 0,
+              color: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(12),
+                side: const BorderSide(color: Color(0xFFE2E8F0)),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  children: [
+                    Text(
+                      _t('introTitle'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF0F4C81),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _t('introBody'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13.5,
+                        height: 1.6,
+                        color: Color(0xFF1E293B),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _t('introSource'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        height: 1.45,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
+                    const Divider(height: 22, color: Color(0xFFE2E8F0)),
+                    Text(
+                      _t('habitsTitle'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 16,
+                        fontWeight: FontWeight.bold,
+                        color: Color(0xFF0F4C81),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _t('habitsBody'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        height: 1.6,
+                        color: Color(0xFF1E293B),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      _t('habitsSource'),
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        fontSize: 11.5,
+                        height: 1.45,
+                        color: Color(0xFF64748B),
+                      ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: 5),
-              Text(
-                _t('introBody'),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFBEB),
+                borderRadius: BorderRadius.circular(10),
+                border: Border.all(color: const Color(0xFFFDE68A)),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Text(
+                _t('disclaimer'),
                 textAlign: TextAlign.center,
                 style: const TextStyle(
-                  fontSize: 13,
+                  fontSize: 12.5,
                   height: 1.45,
-                  color: Color(0xFF1E293B),
+                  color: Color(0xFF78350F),
                 ),
               ),
-              const SizedBox(height: 5),
-              Text(
-                _t('introSource'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 11,
-                  height: 1.35,
-                  color: Color(0xFF475569),
-                ),
-              ),
-              const Divider(height: 18, color: Color(0xFFBAE6FD)),
-              Text(
-                _t('habitsTitle'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 15.5,
-                  fontWeight: FontWeight.bold,
-                  color: Color(0xFF0C4A6E),
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                _t('habitsBody'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 12.8,
-                  height: 1.45,
-                  color: Color(0xFF1E293B),
-                ),
-              ),
-              const SizedBox(height: 5),
-              Text(
-                _t('habitsSource'),
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 11,
-                  height: 1.35,
-                  color: Color(0xFF475569),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );
   }
 
-  Widget _buildUsefulLinksSidebar({required bool isCompact}) {
-    final items = usefulLinks.map((link) {
-      final numLabel = link['num'] ?? '';
-      final url = link['url'] ?? '';
-      return Card(
-        margin: const EdgeInsets.only(bottom: 10),
-        elevation: 1,
-        child: Padding(
-          padding: const EdgeInsets.all(12),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: 13,
-                    backgroundColor: const Color(0xFF0C4A6E),
-                    child: Text(
-                      numLabel,
-                      style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 12,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      _field(link, 'title'),
-                      style: const TextStyle(
-                        fontWeight: FontWeight.bold,
-                        fontSize: 13.5,
-                        color: Color(0xFF0F172A),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 6),
-              Text(
-                _field(link, 'desc'),
-                style: const TextStyle(
-                  fontSize: 12.5,
-                  height: 1.4,
-                  color: Color(0xFF334155),
-                ),
-              ),
-              const SizedBox(height: 6),
-              SelectableText(
-                url,
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  color: Color(0xFF0369A1),
-                ),
-              ),
-              const SizedBox(height: 8),
-              SizedBox(
-                width: double.infinity,
-                child: Builder(
-                  builder: (btnContext) => OutlinedButton.icon(
-                    onPressed: () => _copyLink(btnContext, url),
-                    icon: const Icon(Icons.copy, size: 16),
-                    label: Text(_t('copyLink')),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-      );
-    }).toList();
-
-    final header = Column(
+  Widget _buildUsefulLinksSidebar() {
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          _t('sidebarTitle'),
-          style: const TextStyle(
-            fontSize: 15.5,
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF0C4A6E),
+        Card(
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Color(0xFFE2E8F0)),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _t('sidebarTitle'),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF0F4C81),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  _t('sidebarSub'),
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    color: Color(0xFF475569),
+                  ),
+                ),
+                const SizedBox(height: 12),
+                ...usefulLinks.map((link) {
+                  final numLabel = link['num'] ?? '';
+                  final url = link['url'] ?? '';
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.circular(10),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            CircleAvatar(
+                              radius: 13,
+                              backgroundColor: const Color(0xFF0F4C81),
+                              child: Text(
+                                numLabel,
+                                style: const TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                            Expanded(
+                              child: Text(
+                                _field(link, 'title'),
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 13.5,
+                                  color: Color(0xFF0F172A),
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 6),
+                        Text(
+                          _field(link, 'desc'),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            height: 1.5,
+                            color: Color(0xFF334155),
+                          ),
+                        ),
+                        const SizedBox(height: 6),
+                        SelectableText(
+                          url,
+                          style: const TextStyle(
+                            fontSize: 11.5,
+                            color: Color(0xFF0F4C81),
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        SizedBox(
+                          width: double.infinity,
+                          child: Builder(
+                            builder: (btnContext) => OutlinedButton.icon(
+                              onPressed: () => _copyLink(btnContext, url),
+                              icon: const Icon(Icons.copy, size: 16),
+                              label: Text(_t('copyLink')),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  );
+                }),
+              ],
+            ),
           ),
         ),
-        const SizedBox(height: 4),
-        Text(
-          _t('sidebarSub'),
-          style: const TextStyle(
-            fontSize: 12,
-            color: Color(0xFF475569),
-          ),
-        ),
-        const SizedBox(height: 10),
       ],
-    );
-
-    if (isCompact) {
-      return Container(
-        width: double.infinity,
-        color: const Color(0xFFF8FAFC),
-        padding: const EdgeInsets.all(14),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Divider(),
-            header,
-            ...items,
-          ],
-        ),
-      );
-    }
-
-    return Container(
-      width: 340,
-      decoration: BoxDecoration(
-        color: const Color(0xFFF8FAFC),
-        border: Border(
-          left: lang == 'AR'
-              ? BorderSide.none
-              : const BorderSide(color: Color(0xFFE2E8F0)),
-          right: lang == 'AR'
-              ? const BorderSide(color: Color(0xFFE2E8F0))
-              : BorderSide.none,
-        ),
-      ),
-      child: ListView(
-        padding: const EdgeInsets.all(14),
-        children: [
-          header,
-          ...items,
-        ],
-      ),
     );
   }
 
@@ -793,11 +799,24 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
 
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F4C81)),
+      ),
       home: Directionality(
         textDirection: dir,
         child: Scaffold(
           appBar: AppBar(
-            title: Text(_t('title')),
+            backgroundColor: Colors.white,
+            surfaceTintColor: Colors.white,
+            elevation: 0.5,
+            title: Text(
+              _t('title'),
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0F4C81),
+              ),
+            ),
             actions: [
               for (final code in ['AR', 'EN', 'FR'])
                 Padding(
@@ -808,97 +827,90 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     onSelected: (_) => setState(() => lang = code),
                   ),
                 ),
-              const SizedBox(width: 6),
+              const SizedBox(width: 8),
             ],
           ),
-          body: Column(
-            children: [
-              _buildIntroBanner(),
-              Container(
-                width: double.infinity,
-                color: const Color(0xFFFFFBEB),
-                padding: const EdgeInsets.all(8),
-                child: Text(
-                  _t('disclaimer'),
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    color: Color(0xFF78350F),
+          body: SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _buildIntroSection(),
+                const SizedBox(height: 14),
+                Center(
+                  child: SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      children: List.generate(tabs.length, (index) {
+                        return Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 6),
+                          child: ChoiceChip(
+                            label: Text(tabs[index]),
+                            selected: currentTab == index,
+                            onSelected: (_) {
+                              setState(() {
+                                currentTab = index;
+                              });
+                            },
+                          ),
+                        );
+                      }),
+                    ),
                   ),
                 ),
-              ),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.all(8),
-                child: Row(
-                  children: List.generate(tabs.length, (index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(left: 8, right: 8),
-                      child: ChoiceChip(
-                        label: Text(tabs[index]),
-                        selected: currentTab == index,
-                        onSelected: (_) {
-                          setState(() {
-                            currentTab = index;
-                          });
-                        },
-                      ),
-                    );
-                  }),
-                ),
-              ),
-              Expanded(
-                child: LayoutBuilder(
+                const SizedBox(height: 14),
+                LayoutBuilder(
                   builder: (context, constraints) {
                     final activeTabWidget = currentTab == 0
-                        ? _buildTracksTab(filtered)
+                        ? _buildTracksSection(filtered)
                         : currentTab == 1
-                            ? _buildQuizzesTab()
+                            ? _buildQuizzesSection()
                             : currentTab == 2
-                                ? _buildLibraryTab()
-                                : _buildCommunityTab();
+                                ? _buildLibrarySection()
+                                : _buildCommunitySection();
 
-                    if (constraints.maxWidth >= 900) {
+                    if (constraints.maxWidth >= 920) {
                       return Row(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(child: activeTabWidget),
-                          _buildUsefulLinksSidebar(isCompact: false),
+                          Expanded(flex: 7, child: activeTabWidget),
+                          const SizedBox(width: 16),
+                          Expanded(flex: 3, child: _buildUsefulLinksSidebar()),
                         ],
                       );
                     }
 
-                    return SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: 460,
-                            child: activeTabWidget,
-                          ),
-                          _buildUsefulLinksSidebar(isCompact: true),
-                        ],
-                      ),
+                    return Column(
+                      children: [
+                        activeTabWidget,
+                        const SizedBox(height: 16),
+                        _buildUsefulLinksSidebar(),
+                      ],
                     );
                   },
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
     );
   }
 
-  Widget _buildTracksTab(List filtered) {
-    return ListView(
-      padding: const EdgeInsets.all(14),
+  Widget _buildTracksSection(List filtered) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         TextField(
           onChanged: (v) => setState(() => query = v),
           decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.white,
             hintText: _t('search'),
             prefixIcon: const Icon(Icons.search),
-            border: const OutlineInputBorder(),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(10),
+            ),
           ),
         ),
         const SizedBox(height: 10),
@@ -917,9 +929,15 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           final keyId = (item['title_AR'] ?? '').toString();
           final isExpanded = expandedTrackTitle == keyId;
           return Card(
-            margin: const EdgeInsets.only(bottom: 10),
+            elevation: 0,
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
             child: Padding(
-              padding: const EdgeInsets.all(12),
+              padding: const EdgeInsets.all(14),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -937,10 +955,14 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                                 style: const TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 15,
+                                  color: Color(0xFF0F172A),
                                 ),
                               ),
                               const SizedBox(height: 6),
-                              Text(_field(item, 'desc')),
+                              Text(
+                                _field(item, 'desc'),
+                                style: const TextStyle(height: 1.5),
+                              ),
                             ],
                           ),
                         ),
@@ -1004,19 +1026,25 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildQuizzesTab() {
-    return ListView(
-      padding: const EdgeInsets.all(14),
+  Widget _buildQuizzesSection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Card(
+          elevation: 0,
           color: const Color(0xFFFFFBEB),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Color(0xFFFDE68A)),
+          ),
           margin: const EdgeInsets.only(bottom: 12),
           child: Padding(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.all(14),
             child: Text(
               _t('extNote'),
               style: const TextStyle(
                 fontSize: 13,
+                height: 1.5,
                 color: Color(0xFF78350F),
               ),
             ),
@@ -1025,33 +1053,44 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         ...externalQuizzes.map((q) {
           final targetUrl = q['url'] ?? 'https://www.truity.com/';
           return Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(14),
-              title: Text(
-                _field(q, 'title'),
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(_field(q, 'desc')),
-                    const SizedBox(height: 6),
-                    SelectableText(
-                      targetUrl,
-                      style: const TextStyle(fontSize: 12, color: Color(0xFF0369A1)),
+            elevation: 0,
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _field(q, 'title'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
                     ),
-                  ],
-                ),
-              ),
-              trailing: Builder(
-                builder: (btnContext) => ElevatedButton.icon(
-                  onPressed: () => _copyLink(btnContext, targetUrl),
-                  icon: const Icon(Icons.copy, size: 16),
-                  label: Text(_t('copyLink')),
-                ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _field(q, 'desc'),
+                    style: const TextStyle(height: 1.5),
+                  ),
+                  const SizedBox(height: 8),
+                  SelectableText(
+                    targetUrl,
+                    style: const TextStyle(fontSize: 12, color: Color(0xFF0F4C81)),
+                  ),
+                  const SizedBox(height: 10),
+                  Builder(
+                    builder: (btnContext) => ElevatedButton.icon(
+                      onPressed: () => _copyLink(btnContext, targetUrl),
+                      icon: const Icon(Icons.copy, size: 16),
+                      label: Text(_t('copyLink')),
+                    ),
+                  ),
+                ],
               ),
             ),
           );
@@ -1060,7 +1099,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildLibraryTab() {
+  Widget _buildLibrarySection() {
     final shelves = ['ALL', 'DEV', 'FIN', 'COM'];
     String shelfLabel(String code) {
       if (code == 'DEV') return _t('shelfDev');
@@ -1073,8 +1112,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       return selectedShelf == 'ALL' || b['shelf'] == selectedShelf;
     }).toList();
 
-    return ListView(
-      padding: const EdgeInsets.all(14),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Wrap(
           spacing: 8,
@@ -1090,16 +1129,31 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         const SizedBox(height: 12),
         ...visible.map((b) {
           return Card(
-            margin: const EdgeInsets.only(bottom: 10),
-            child: ListTile(
-              contentPadding: const EdgeInsets.all(14),
-              title: Text(
-                '${_field(b, 'title')} — ${_field(b, 'author')}',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(_field(b, 'desc')),
+            elevation: 0,
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${_field(b, 'title')} — ${_field(b, 'author')}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                      fontSize: 15,
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _field(b, 'desc'),
+                    style: const TextStyle(height: 1.5),
+                  ),
+                ],
               ),
             ),
           );
@@ -1108,11 +1162,17 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildCommunityTab() {
-    return ListView(
-      padding: const EdgeInsets.all(14),
+  Widget _buildCommunitySection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Card(
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Color(0xFFE2E8F0)),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -1121,7 +1181,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 Text(
                   _t('commTitle'),
                   style: const TextStyle(
-                    fontSize: 17,
+                    fontSize: 16.5,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -1177,26 +1237,42 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         const SizedBox(height: 12),
         ...comments.map((c) {
           return Card(
+            elevation: 0,
+            color: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+              side: const BorderSide(color: Color(0xFFE2E8F0)),
+            ),
             margin: const EdgeInsets.only(bottom: 10),
-            child: ListTile(
-              title: Text(
-                '${_commentAuthor(c)} (${_roleLabel(c['role'])})',
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-              subtitle: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(_commentText(c)),
+            child: Padding(
+              padding: const EdgeInsets.all(14),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '${_commentAuthor(c)} (${_roleLabel(c['role'])})',
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_commentText(c)),
+                ],
               ),
             ),
           );
         }),
         const SizedBox(height: 12),
         Card(
+          elevation: 0,
+          color: Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(12),
+            side: const BorderSide(color: Color(0xFFE2E8F0)),
+          ),
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
               _t('refs'),
-              style: const TextStyle(height: 1.5),
+              style: const TextStyle(height: 1.55),
             ),
           ),
         ),

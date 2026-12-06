@@ -16,20 +16,16 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String lang = 'AR';
   int currentTab = 0;
 
-  // تبويب التخصصات والورش
   String query = '';
   String selectedGroup = 'ALL';
   String? expandedTrackTitle;
 
-  // المكتبة
   String selectedShelf = 'ALL';
 
-  // التسوق التعليمي (ابتدائي - متوسط/ثانوي - جامعي)
   String selectedStage = 'ALL';
   String selectedSupplyCat = 'ALL';
   final Map<String, int> cartQty = {};
 
-  // التعليقات
   String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();
@@ -324,7 +320,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  // تخصصات جامعية معاصرة + ورش صيفية لطلبة المدارس
   static const List tracks = [
     {
       'group': 'UNI',
@@ -343,7 +338,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'skills_EN': 'Programming, analytical thinking, applied math, and problem solving.',
       'skills_FR': 'Programmation, pensée analytique, maths appliquées et résolution de problèmes.',
       'steps_AR':
-          'تجرية مشاريع برمجية صغيرة أو تحليل بيانات بسيطة لاختبار مدى استمتاعك بالجانب التقني.',
+          'تجربة مشاريع برمجية صغيرة أو تحليل بيانات بسيطة لاختبار مدى استمتاعك بالجانب التقني.',
       'steps_EN':
           'Try small coding or data projects to test how much you enjoy technical problem-solving.',
       'steps_FR':
@@ -512,7 +507,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  // منتجات القرطاسية والدفاتر والحقائب (ابتدائي - متوسط/ثانوي - جامعي)
   static const List schoolSupplies = [
     {
       'id': 'bag_elem',
@@ -866,9 +860,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
-  // مكان مخصص لشعارك الذي ستصممينه:
-  // عند جاهزية الشعار، ارفعيه مثلاً إلى assets/logo.png وأضيفيه في pubspec.yaml
-  // ثم استبدلي الحاوية أدناه بـ Image.asset('assets/logo.png', ...)
   Widget _buildBrandLogo({double size = 42}) {
     return Container(
       width: size,
@@ -1154,135 +1145,4 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               ),
             ),
             const SizedBox(height: 12),
-            ...allTestsAndLinks.map((item) {
-              final numLabel = item['num'] ?? '';
-              final url = item['url'] ?? '';
-              return Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: const Color(0xFFF8FAFC),
-                  borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: const Color(0xFFE2E8F0)),
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        CircleAvatar(
-                          radius: 13,
-                          backgroundColor: const Color(0xFF0F4C81),
-                          child: Text(
-                            numLabel,
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontSize: 12,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            _field(item, 'title'),
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 13.5,
-                              color: Color(0xFF0F172A),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 6),
-                    Text(
-                      _field(item, 'desc'),
-                      style: const TextStyle(
-                        fontSize: 12.5,
-                        height: 1.5,
-                        color: Color(0xFF334155),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
-                    SelectableText(
-                      url,
-                      style: const TextStyle(
-                        fontSize: 11.5,
-                        color: Color(0xFF0F4C81),
-                      ),
-                    ),
-                    const SizedBox(height: 8),
-                    SizedBox(
-                      width: double.infinity,
-                      child: Builder(
-                        builder: (btnContext) => OutlinedButton.icon(
-                          onPressed: () => _copyLink(btnContext, url),
-                          icon: const Icon(Icons.copy, size: 16),
-                          label: Text(_t('copyLink')),
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              );
-            }),
-          ],
-        ),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
-    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
-
-    final filtered = tracks.where((item) {
-      final matchesGroup =
-          selectedGroup == 'ALL' || item['group'] == selectedGroup;
-      if (!matchesGroup) return false;
-      final q = query.trim().toLowerCase();
-      if (q.isEmpty) return true;
-      final text =
-          '${_field(item, 'title')} ${_field(item, 'desc')} ${_field(item, 'skills')}'
-              .toLowerCase();
-      return text.contains(q);
-    }).toList();
-
-    return MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF8FAFC),
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F4C81)),
-      ),
-      home: Directionality(
-        textDirection: dir,
-        child: Scaffold(
-          body: CustomScrollView(
-            slivers: [
-              SliverToBoxAdapter(
-                child: Column(
-                  children: [
-                    _buildBrandHeaderBar(),
-                    const Divider(height: 1, color: Color(0xFFE2E8F0)),
-                  ],
-                ),
-              ),
-              SliverPadding(
-                padding: const EdgeInsets.all(16),
-                sliver: SliverToBoxAdapter(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _buildCenteredHookAndIntro(),
-                      const SizedBox(height: 16),
-                      Center(
-                        child: SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            children: List.generate(tabs.length, (index) {
-                              return Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 6),
-                                child:
+            ...allTestsAndLinks.map((item

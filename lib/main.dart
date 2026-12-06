@@ -855,7 +855,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         constraints: const BoxConstraints(maxWidth: 1040),
         child: Column(
           children: [
-            // ترويسة افتتاحية بأسلوب صحيفة/مجلة كما في الصورة
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -901,7 +900,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               ),
             ),
             const SizedBox(height: 12),
-            // عمودان تحريريان للمقالين كما في تخطيط الصحيفة
             LayoutBuilder(
               builder: (context, constraints) {
                 final leftCol = Container(
@@ -1034,7 +1032,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
               ),
             ),
             const SizedBox(height: 10),
-            // شريط الشراكات والعمولة في الأسفل على غرار خانة الإعلان في الصورة
             Container(
               width: double.infinity,
               decoration: BoxDecoration(
@@ -1319,3 +1316,453 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
         TextField(
           onChanged: (v) => setState(() => query = v),
           decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.white,
+            hintText: _t('search'),
+            prefixIcon: const Icon(Icons.search),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: ['ALL', 'UNI', 'WORKSHOP'].map((g) {
+            return ChoiceChip(
+              label: Text(_groupLabel(g)),
+              selected: selectedGroup == g,
+              onSelected: (_) => setState(() => selectedGroup = g),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 12),
+        ...filtered.map((item) {
+          final keyId = (item['title_AR'] ?? '').toString();
+          final isExpanded = expandedTrackTitle == keyId;
+          final imgUrl = (item['image'] ?? '').toString();
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (imgUrl.isNotEmpty) ...[
+                  _buildPhotoFrame(
+                    url: imgUrl,
+                    height: 145,
+                    fallbackIcon: item['group'] == 'WORKSHOP'
+                        ? Icons.construction
+                        : Icons.school,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => _toggleTrackDetails(keyId),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${_groupLabel(item['group'])} — ${_field(item, 'title')}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                                color: Color(0xFF0F172A),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _field(item, 'desc'),
+                              style: const TextStyle(height: 1.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: () => _toggleTrackDetails(keyId),
+                      child: Text(
+                        isExpanded ? _t('hideDetails') : _t('details'),
+                      ),
+                    ),
+                  ],
+                ),
+                if (isExpanded) ...[
+                  const Divider(height: 20),
+                  Text(
+                    _t('about'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_field(item, 'desc')),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('skills'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_field(item, 'skills')),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('steps'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_field(item, 'steps')),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: () => _toggleTrackDetails(keyId),
+                    child: Text(_t('hideDetails')),
+                  ),
+                ],
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildSuppliesLinksSection() {
+    final stages = ['ALL', 'ELEM', 'SEC', 'UNI'];
+    final cats = ['ALL', 'NOTEBOOK', 'STATIONERY', 'BAG'];
+
+    final visibleItems = schoolSupplies.where((item) {
+      final okStage = selectedStage == 'ALL' || item['stage'] == selectedStage;
+      final okCat = selectedSupplyCat == 'ALL' || item['cat'] == selectedSupplyCat;
+      return okStage && okCat;
+    }).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFFCBD5E1)),
+          ),
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _t('shopTitle'),
+                style: const TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF0F172A),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _t('shopSub'),
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.5,
+                  color: Color(0xFF475569),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: stages.map((st) {
+                  return ChoiceChip(
+                    label: Text(_stageLabel(st)),
+                    selected: selectedStage == st,
+                    onSelected: (_) => setState(() => selectedStage = st),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: cats.map((c) {
+                  return FilterChip(
+                    label: Text(_supplyCatLabel(c)),
+                    selected: selectedSupplyCat == c,
+                    onSelected: (_) => setState(() => selectedSupplyCat = c),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+        ...visibleItems.map((item) {
+          final partner = (item['partner'] ?? '').toString();
+          final url = (item['url'] ?? '').toString();
+          final imgUrl = (item['image'] ?? '').toString();
+
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (imgUrl.isNotEmpty) ...[
+                  _buildPhotoFrame(
+                    url: imgUrl,
+                    height: 140,
+                    fallbackIcon: Icons.storefront,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Text(
+                  '${_stageLabel(item['stage'])} — ${_supplyCatLabel(item['cat'])}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF0284C7),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  _field(item, 'title'),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _field(item, 'desc'),
+                  style: const TextStyle(height: 1.5),
+                ),
+                if (partner.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    '${_t('partnerLabel')}: $partner',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                ],
+                if (url.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  SelectableText(
+                    url,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: Color(0xFF475569),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Builder(
+                      builder: (btnContext) => OutlinedButton.icon(
+                        onPressed: () => _copyLink(btnContext, url),
+                        icon: const Icon(Icons.copy, size: 16),
+                        label: Text(_t('copyPartnerLink')),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildLibrarySection() {
+    final shelves = ['ALL', 'DEV', 'FIN', 'COM'];
+    String shelfLabel(String code) {
+      if (code == 'DEV') return _t('shelfDev');
+      if (code == 'FIN') return _t('shelfFin');
+      if (code == 'COM') return _t('shelfCom');
+      return _t('shelfAll');
+    }
+
+    final visible = books.where((b) {
+      return selectedShelf == 'ALL' || b['shelf'] == selectedShelf;
+    }).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: shelves.map((s) {
+            return ChoiceChip(
+              label: Text(shelfLabel(s)),
+              selected: selectedShelf == s,
+              onSelected: (_) => setState(() => selectedShelf = s),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 12),
+        ...visible.map((b) {
+          final imgUrl = (b['image'] ?? '').toString();
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (imgUrl.isNotEmpty) ...[
+                  _buildPhotoFrame(
+                    url: imgUrl,
+                    height: 130,
+                    fallbackIcon: Icons.menu_book,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Text(
+                  '${_field(b, 'title')} — ${_field(b, 'author')}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _field(b, 'desc'),
+                  style: const TextStyle(height: 1.5),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildCommunitySection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFFCBD5E1)),
+          ),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _t('commTitle'),
+                style: const TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                children: ['STUDENT', 'PARENT', 'UNIVERSITY'].map((r) {
+                  return ChoiceChip(
+                    label: Text(_roleLabel(r)),
+                    selected: senderRole == r,
+                    onSelected: (_) => setState(() => senderRole = r),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _authorController,
+                decoration: InputDecoration(
+                  labelText: _t('authorHint'),
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _commentController,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  labelText: _t('commentHint'),
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: _submitComment,
+                child: Text(_t('send')),
+              ),
+              if (commentMsg != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  commentMsg!,
+                  style: TextStyle(
+                    color: commentOk
+                        ? const Color(0xFF166534)
+                        : const Color(0xFF991B1B),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        ...comments.map((c) {
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${_commentAuthor(c)} (${_roleLabel(c['role'])})',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(_commentText(c)),
+              ],
+            ),
+          );
+        }),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFFCBD5E1)),
+          ),
+          padding: const EdgeInsets.all(16),
+          child: Text(
+            _t('refs'),
+            style: const TextStyle(height: 1.55),
+          ),
+        ),
+      ],
+    );
+  }
+}

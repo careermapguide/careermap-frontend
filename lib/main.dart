@@ -1,5 +1,6 @@
+// ignore: avoid_web_libraries_in_flutter
+import 'dart:html' as html;
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 void main() {
   runApp(const CareerMapBaseApp());
@@ -60,7 +61,20 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   static const Map ui = {
     'AR': {
       'title': 'CareerMap | مساري واضح',
+      'introTitle': 'بناء شخصية الطالب (Building a Student\'s Personality)',
+      'introBody':
+          'يجمع بناء شخصية الطالب بين السمات الداخلية — كالثقة بالنفس والعادات العاطفية — وبين التجارب الاجتماعية اليومية، والدعم الصفي، وبناء المهارات بوعي. وبينما يمنح الطبع الفطري للطلاب نقطة انطلاق أساسية، يُظهر علم النفس أن العادات وطريقة التفكير والبيئة المحيطة تشكّل بقوة كيفية نموهم وتطورهم بمرور الوقت.',
+      'introSource':
+          'المصدر: International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. Joy S. GODWYNS-AGBUDE (2026): "THE BIG FIVE PERSONALITY TRAITS AND STUDY HABITS: A COMPARATIVE ANALYSIS OF SOME SELECTED STUDENTS", Article No. 1204, Sub Id 1855.',
+      'habitsTitle': 'عادات الطلاب والطالبات في الدراسة اليومية والسمات الشخصية الخمس الكبرى',
+      'habitsBody':
+          'تُظهر الدراسات حول عادات الدراسة الذاتية اليومية لدى الطلاب والطالبات أن تحديد أهداف واضحة للدرجات يعزز الالتزام والتحصيل (حيث حدّد 48% من الذكور و46% من الإناث في دراسة شملت 750 طالباً وطالبة أهدافاً لدرجاتهم، وذكر 33% من الذكور و29% من الإناث أنهم يدرسون يومياً وفق جداول قراءة شخصية ويستشيرون معلميهم عند عدم فهم المفاهيم)، مع الحاجة إلى تعزيز الاستفادة من المكتبة وتخصيص وقت بعد المدرسة ومجموعات الدراسة الجماعية. كما يربط نموذج السمات الشخصية الخمس الكبرى (الانفتاح على الخبرة، الضمير/اليقظة، الانبساط، الوفاق، والعصابية) بين الفروق الشخصية وعادات الدراسة والتنظيم الذاتي والتحفيز؛ فالمنضبطون عالياً في الضمير يميلون إلى جداول دراسية منتظمة، بينما قد يواجه أصحاب العصابية المرتفعة قلقاً يؤثر على التركيز، ويميل أصحاب الانفتاح العالي إلى الاستكشاف والتأمل، ويفضّل المنبسطون التعلّم التعاوني والمناقشات الجماعية، ويزدهر أصحاب الوفاق العالي في البيئات التعاونية المنظمة.',
+      'habitsSource':
+          'المراجع المذكورة: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (DOI: 10.1111/j.1745-6924.2008.00089.x)؛ Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5؛ IJESSR (p. 25): McCrae & John (1992)، Bidjerano & Dai (2007)، Eysenck (1994)، Chamorro-Premuzic & Furnham (2009)، Noftle & Robins (2007)، Poropat (2009).',
       'disclaimer': 'تنويه: النتائج استرشادية لمساعدة الطالب وليست مضمونة أو صحيحة بنسبة 100% بسبب احتمال سوء فهم الأسئلة أو عدم دقة الإجابات.',
+      'sidebarTitle': 'مواقع ومراجع مفيدة للطالب',
+      'sidebarSub': 'روابط معرفية واختبارات خارجية فورية (تفتح في نافذة جديدة):',
+      'openSite': 'فتح الموقع',
       'tab0': 'التخصصات والمسارات',
       'tab1': 'اختبر نفسك',
       'tab2': 'المكتبة',
@@ -76,8 +90,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'steps': 'خطوات عملية للبدء والاستكشاف:',
       'toQuiz': 'انتقل إلى اختبر نفسك',
       'openTest': 'فتح الاختبار',
-      'openLinkErr': 'تعذر فتح الرابط تلقائياً، يمكنكِ نسخ الرابط أو فتحه من المتصفح.',
-      'extNote': 'ملاحظة: يفتح الاختبار على موقع Truity الخارجي وتظهر النتيجة فوراً هناك (غالباً باللغة الإنجليزية؛ ويمكن استخدام ترجمة المتصفح).',
+      'extNote': 'ملاحظة: يفتح الاختبار في نافذة جديدة على موقع Truity الخارجي وتظهر النتيجة فوراً هناك (غالباً باللغة الإنجليزية؛ ويمكن استخدام ترجمة المتصفح).',
       'shelfAll': 'الكل',
       'shelfDev': 'تطوير الشخصية',
       'shelfFin': 'الوعي المالي',
@@ -93,11 +106,24 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errLink': 'تم منع التعليق لاحتوائه على روابط أو أرقام هواتف.',
       'errBad': 'تم منع التعليق لاحتوائه على ألفاظ غير لائقة.',
       'posted': 'تم نشر التعليق بعد اجتياز فحص الحماية.',
-      'refs': 'المصادر: يستند التنظيم الاسترشادي إلى نموذج هولاند (RIASEC)، ومفاهيم O*NET، ومعايير NCDA، وأبعاد الشخصية (مثل MBTI) والقيم المهنية، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
+      'refs': 'المصادر: يستند التنظيم الاسترشادي إلى نموذج هولاند (RIASEC)، والسمات الشخصية الخمس الكبرى (Big Five / OCEAN)، ومفاهيم O*NET، ومعايير NCDA، وأبعاد الشخصية (مثل MBTI) والقيم المهنية، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
     },
     'EN': {
       'title': 'CareerMap | Clear Pathway',
+      'introTitle': 'Building a Student\'s Personality',
+      'introBody':
+          'Building a student\'s personality combines inner traits—like self-belief and emotional habits—with everyday social experiences, classroom support, and conscious skill-building. While temperament gives students a starting baseline, psychology shows that habits, mindset, and environment strongly shape how they grow over time.',
+      'introSource':
+          'Source: International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. To cite this article: Joy S. GODWYNS-AGBUDE (2026). THE BIG FIVE PERSONALITY TRAITS AND STUDY HABITS: A COMPARATIVE ANALYSIS OF SOME SELECTED STUDENTS, IJESSR 9 (2): 24–42, Article No. 1204, Sub Id 1855.',
+      'habitsTitle': 'Daily Study Habits of Male & Female Students and the Big Five',
+      'habitsBody':
+          'Research on daily self-study habits among students shows that setting clear grade targets strengthens commitment and achievement (48% of male and 46% of female learners in a 750-learner survey set mark/grade targets, and 33% of male and 29% of female learners studied daily using personal reading timetables and consulted teachers when concepts were unclear), while highlighting the value of library use, dedicated after-school study time, and peer study groups. The Big Five model (Openness to Experience, Conscientiousness, Extraversion, Agreeableness, and Neuroticism) links personality differences to study habits, motivation, and self-regulation: conscientious learners tend toward structured, consistent habits; high neuroticism may bring anxiety that affects concentration; high openness supports curiosity and reflective exploration; extraverted learners often favor group discussion; and higher agreeableness thrives in cooperative, structured settings.',
+      'habitsSource':
+          'Cited works: Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x); Chata, Kangumu, & Abah (2023), Creative Education, Vol. 14 No. 5; IJESSR (p. 25): McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
       'disclaimer': 'Disclaimer: Results are for guidance only and not 100% guaranteed due to possible misunderstanding of questions or imprecise answers.',
+      'sidebarTitle': 'Useful Sites & Resources for Students',
+      'sidebarSub': 'Reference guides & instant external tests (open in a new tab):',
+      'openSite': 'Open Site',
       'tab0': 'Majors & Pathways',
       'tab1': 'Test Yourself',
       'tab2': 'Library',
@@ -113,8 +139,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'steps': 'Practical Steps to Explore:',
       'toQuiz': 'Go to Test Yourself',
       'openTest': 'Open Test',
-      'openLinkErr': 'Could not open the link automatically.',
-      'extNote': 'Note: Opens on external Truity website with instant results (mostly in English; browser translation can be used).',
+      'extNote': 'Note: Opens in a new tab on the external Truity website with instant results (mostly in English; browser translation can be used).',
       'shelfAll': 'All',
       'shelfDev': 'Personal Growth',
       'shelfFin': 'Financial Literacy',
@@ -130,11 +155,24 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errLink': 'Comment blocked because it contains links or phone numbers.',
       'errBad': 'Comment blocked due to inappropriate language.',
       'posted': 'Comment published after passing safety checks.',
-      'refs': 'Sources: Guidance draws on Holland (RIASEC), O*NET concepts, NCDA standards, personality dimensions (such as MBTI), and work values.',
+      'refs': 'Sources: Guidance draws on Holland (RIASEC), Big Five Personality Traits (OCEAN), O*NET concepts, NCDA standards, personality dimensions (such as MBTI), and work values.',
     },
     'FR': {
       'title': 'CareerMap | Parcours Clair',
+      'introTitle': 'Construire la personnalité de l’étudiant (Building a Student\'s Personality)',
+      'introBody':
+          'La construction de la personnalité d’un étudiant associe des traits intérieurs — comme la confiance en soi et les habitudes émotionnelles — aux expériences sociales quotidiennes, au soutien en classe et au développement conscient des compétences. Si le tempérament offre une base de départ, la psychologie montre que les habitudes, l’état d’esprit et l’environnement façonnent fortement son évolution au fil du temps.',
+      'introSource':
+          'Source : International Journal of Education and Social Science Research (IJESSR), ISSN 2581-5148, Vol. 9, Issue 2, March–April 2026, pp. 24–42. Joy S. GODWYNS-AGBUDE (2026) : "THE BIG FIVE PERSONALITY TRAITS AND STUDY HABITS: A COMPARATIVE ANALYSIS OF SOME SELECTED STUDENTS", IJESSR 9 (2) : 24–42, Article No. 1204, Sub Id 1855.',
+      'habitsTitle': 'Habitudes d’étude quotidiennes des élèves et modèle des Big Five',
+      'habitsBody':
+          'Les études sur les habitudes d’étude autonome montrent que fixer des objectifs de notes renforce l’engagement et la réussite (48 % des garçons et 46 % des filles sur 750 élèves ont fixé des objectifs de notes, et 33 % des garçons et 29 % des filles étudiaient chaque jour selon un planning personnel et consultaient leurs enseignants), tout en soulignant l’intérêt de la bibliothèque, d’un temps d’étude dédié après les cours et du travail en groupe. Le modèle des Big Five (Ouverture, Conscienciosité, Extraversion, Agréabilité, Névrosisme) relie les différences de personnalité aux habitudes d’étude, à la motivation et à l’autorégulation : la conscienciosité favorise des habitudes structurées, un névrosisme élevé peut accroître l’anxiété et nuire à la concentration, l’ouverture encourage l’exploration et la réflexion, l’extraversion s’accorde aux échanges en groupe et l’agréabilité aux cadres coopératifs structurés.',
+      'habitsSource':
+          'Références citées : Credé & Kuncel (2008), Perspectives on Psychological Science, 3, 425–453 (https://doi.org/10.1111/j.1745-6924.2008.00089.x) ; Chata, Kangumu & Abah (2023), Creative Education, Vol. 14 No. 5 ; IJESSR (p. 25) : McCrae & John (1992), Bidjerano & Dai (2007), Eysenck (1994), Chamorro-Premuzic & Furnham (2009), Noftle & Robins (2007), Poropat (2009).',
       'disclaimer': 'Avertissement : Les résultats sont indicatifs et non garantis à 100 % en raison d’une mauvaise compréhension des questions ou de réponses imprécises.',
+      'sidebarTitle': 'Sites & Ressources Utiles pour l’Étudiant',
+      'sidebarSub': 'Guides de référence et tests externes immédiats (nouvel onglet) :',
+      'openSite': 'Ouvrir le site',
       'tab0': 'Filières & Parcours',
       'tab1': 'Testez-vous',
       'tab2': 'Bibliothèque',
@@ -150,8 +188,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'steps': 'Étapes pratiques pour explorer :',
       'toQuiz': 'Aller à Testez-vous',
       'openTest': 'Ouvrir le test',
-      'openLinkErr': 'Impossible d’ouvrir le lien automatiquement.',
-      'extNote': 'Remarque : S’ouvre sur Truity avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider).',
+      'extNote': 'Remarque : S’ouvre dans un nouvel onglet sur Truity avec résultat immédiat (souvent en anglais ; la traduction du navigateur peut aider).',
       'shelfAll': 'Tous',
       'shelfDev': 'Développement personnel',
       'shelfFin': 'Éducation financière',
@@ -167,9 +204,51 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'errLink': 'Commentaire bloqué car il contient des liens ou des numéros.',
       'errBad': 'Commentaire bloqué en raison d’un langage inapproprié.',
       'posted': 'Commentaire publié après contrôle de sécurité.',
-      'refs': 'Sources : Cadres généraux incluant Holland (RIASEC), O*NET, NCDA, dimensions de personnalité (type MBTI) et valeurs professionnelles.',
+      'refs': 'Sources : Cadres généraux incluant Holland (RIASEC), Big Five (OCEAN), O*NET, NCDA, dimensions de personnalité (type MBTI) et valeurs professionnelles.',
     },
   };
+
+  static const List> usefulLinks = [
+    {
+      'num': '1',
+      'title_AR': 'السمات الشخصية الخمس الكبرى: نموذج العوامل الخمسة للشخصية (Simply Psychology)',
+      'title_EN': 'Big Five Personality Traits: The 5-Factor Model of Personality (Simply Psychology)',
+      'title_FR': 'Les cinq grands traits de personnalité : modèle OCEAN (Simply Psychology)',
+      'desc_AR':
+          'سمات الشخصية الخمس الكبرى، والمعروفة أيضًا باسم OCEAN أو CANOE، هي نموذج نفسي يصف خمسة أبعاد واسعة للشخصية: الانفتاح، والضمير، والانبساط، والوفاق، والعصابية (02/10/2026).',
+      'desc_EN':
+          'The Big Five personality traits, also known as OCEAN or CANOE, is a psychological model describing five broad dimensions: Openness, Conscientiousness, Extraversion, Agreeableness, and Neuroticism.',
+      'desc_FR':
+          'Les cinq grands traits (OCEAN ou CANOE) décrivent cinq dimensions larges : Ouverture, Conscienciosité, Extraversion, Agréabilité et Névrosisme.',
+      'url': 'https://www.simplypsychology.org/big-five-personality.html',
+    },
+    {
+      'num': '2',
+      'title_AR': 'اختبار هولاند للميول المهنية والأكاديمية (Holland Code Career Quiz — Truity)',
+      'title_EN': 'Holland Code Career Quiz (Truity)',
+      'title_FR': 'Test du code de Holland (Holland Code Career Quiz — Truity)',
+      'desc_AR':
+          'يساعد الطالب على معرفة ميوله المهنية والأكاديمية وفق نموذج هولاند (RIASEC) وظهور النتيجة الفورية على موقع Truity.',
+      'desc_EN':
+          'Helps students discover career and academic interests via the Holland (RIASEC) model with instant results on Truity.',
+      'desc_FR':
+          'Aide à découvrir les intérêts selon le modèle de Holland (RIASEC) avec résultat immédiat sur Truity.',
+      'url': 'https://www.truity.com/test/holland-code-career-test',
+    },
+    {
+      'num': '3',
+      'title_AR': 'اختبار الشخصية المجاني (Free Personality Test — MBTI / Truity)',
+      'title_EN': 'Free Personality Test (MBTI / Truity)',
+      'title_FR': 'Test de personnalité gratuit (MBTI / Truity)',
+      'desc_AR':
+          'يساعد الطالب على استكشاف نمط شخصيته (MBTI) وكيف يتواصل ويتخذ قراراته وتظهر النتيجة فوراً على موقع Truity.',
+      'desc_EN':
+          'Helps students explore their personality type (MBTI), communication, and decisions with instant results on Truity.',
+      'desc_FR':
+          'Aide à explorer son type de personnalité (MBTI) et sa prise de décision avec résultat immédiat sur Truity.',
+      'url': 'https://www.truity.com/test/type-finder-personality-test-new',
+    },
+  ];
 
   static const List tracks = [
     {
@@ -281,7 +360,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'desc_AR': 'يساعد الطالب على استكشاف نمط شخصيته (MBTI) وكيف يتواصل ويتخذ قراراته وتظهر النتيجة فوراً على موقع Truity.',
       'desc_EN': 'Helps students explore their personality type (MBTI), communication, and decisions with instant results on Truity.',
       'desc_FR': 'Aide à explorer son type de personnalité (MBTI) et sa prise de décision avec résultat immédiat sur Truity.',
-      'url': 'https://www.truity.com/',
+      'url': 'https://www.truity.com/test/type-finder-personality-test-new',
     },
   ];
 
@@ -397,14 +476,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     return _field(c, 'text');
   }
 
-  Future<void> _openExternalUrl(BuildContext context, String rawUrl) async {
-    final uri = Uri.parse(rawUrl);
-    final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
-    if (!ok && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('${_t('openLinkErr')} ($rawUrl)')),
-      );
-    }
+  void _openExternalUrl(String rawUrl) {
+    html.window.open(rawUrl, '_blank');
   }
 
   @override
@@ -484,6 +557,218 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
+  Widget _buildIntroBanner() {
+    return Container(
+      width: double.infinity,
+      color: const Color(0xFFF0F9FF),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+      child: Center(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 880),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Text(
+                _t('introTitle'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF0C4A6E),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                _t('introBody'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.45,
+                  color: Color(0xFF1E293B),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                _t('introSource'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 11,
+                  height: 1.35,
+                  color: Color(0xFF475569),
+                ),
+              ),
+              const Divider(height: 18, color: Color(0xFFBAE6FD)),
+              Text(
+                _t('habitsTitle'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 15.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF0C4A6E),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                _t('habitsBody'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 12.8,
+                  height: 1.45,
+                  color: Color(0xFF1E293B),
+                ),
+              ),
+              const SizedBox(height: 5),
+              Text(
+                _t('habitsSource'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 11,
+                  height: 1.35,
+                  color: Color(0xFF475569),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUsefulLinksSidebar({required bool isCompact}) {
+    final items = usefulLinks.map((link) {
+      final numLabel = link['num'] ?? '';
+      final url = link['url'] ?? '';
+      return Card(
+        margin: const EdgeInsets.only(bottom: 10),
+        elevation: 1,
+        child: Padding(
+          padding: const EdgeInsets.all(12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  CircleAvatar(
+                    radius: 13,
+                    backgroundColor: const Color(0xFF0C4A6E),
+                    child: Text(
+                      numLabel,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 12,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      _field(link, 'title'),
+                      style: const TextStyle(
+                        fontWeight: FontWeight.bold,
+                        fontSize: 13.5,
+                        color: Color(0xFF0F172A),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 6),
+              Text(
+                _field(link, 'desc'),
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  height: 1.4,
+                  color: Color(0xFF334155),
+                ),
+              ),
+              const SizedBox(height: 6),
+              Text(
+                url,
+                style: const TextStyle(
+                  fontSize: 11,
+                  color: Color(0xFF0369A1),
+                ),
+              ),
+              const SizedBox(height: 8),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: () => _openExternalUrl(url),
+                  icon: const Icon(Icons.open_in_new, size: 16),
+                  label: Text(_t('openSite')),
+                ),
+              ),
+            ],
+          ),
+        ),
+      );
+    }).toList();
+
+    final header = Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          _t('sidebarTitle'),
+          style: const TextStyle(
+            fontSize: 15.5,
+            fontWeight: FontWeight.bold,
+            color: Color(0xFF0C4A6E),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          _t('sidebarSub'),
+          style: const TextStyle(
+            fontSize: 12,
+            color: Color(0xFF475569),
+          ),
+        ),
+        const SizedBox(height: 10),
+      ],
+    );
+
+    if (isCompact) {
+      return Container(
+        width: double.infinity,
+        color: const Color(0xFFF8FAFC),
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Divider(),
+            header,
+            ...items,
+          ],
+        ),
+      );
+    }
+
+    return Container(
+      width: 340,
+      decoration: BoxDecoration(
+        color: const Color(0xFFF8FAFC),
+        border: Border(
+          left: lang == 'AR'
+              ? BorderSide.none
+              : const BorderSide(color: Color(0xFFE2E8F0)),
+          right: lang == 'AR'
+              ? const BorderSide(color: Color(0xFFE2E8F0))
+              : BorderSide.none,
+        ),
+      ),
+      child: ListView(
+        padding: const EdgeInsets.all(14),
+        children: [
+          header,
+          ...items,
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
@@ -522,14 +807,16 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           ),
           body: Column(
             children: [
+              _buildIntroBanner(),
               Container(
                 width: double.infinity,
                 color: const Color(0xFFFFFBEB),
-                padding: const EdgeInsets.all(10),
+                padding: const EdgeInsets.all(8),
                 child: Text(
                   _t('disclaimer'),
+                  textAlign: TextAlign.center,
                   style: const TextStyle(
-                    fontSize: 12.5,
+                    fontSize: 12,
                     color: Color(0xFF78350F),
                   ),
                 ),
@@ -555,13 +842,39 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 ),
               ),
               Expanded(
-                child: currentTab == 0
-                    ? _buildTracksTab(filtered)
-                    : currentTab == 1
-                        ? _buildQuizzesTab()
-                        : currentTab == 2
-                            ? _buildLibraryTab()
-                            : _buildCommunityTab(),
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final activeTabWidget = currentTab == 0
+                        ? _buildTracksTab(filtered)
+                        : currentTab == 1
+                            ? _buildQuizzesTab()
+                            : currentTab == 2
+                                ? _buildLibraryTab()
+                                : _buildCommunityTab();
+
+                    if (constraints.maxWidth >= 900) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(child: activeTabWidget),
+                          _buildUsefulLinksSidebar(isCompact: false),
+                        ],
+                      );
+                    }
+
+                    return SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 460,
+                            child: activeTabWidget,
+                          ),
+                          _buildUsefulLinksSidebar(isCompact: true),
+                        ],
+                      ),
+                    );
+                  },
+                ),
               ),
             ],
           ),
@@ -727,11 +1040,9 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                   ],
                 ),
               ),
-              trailing: Builder(
-                builder: (btnContext) => ElevatedButton(
-                  onPressed: () => _openExternalUrl(btnContext, targetUrl),
-                  child: Text(_t('openTest')),
-                ),
+              trailing: ElevatedButton(
+                onPressed: () => _openExternalUrl(targetUrl),
+                child: Text(_t('openTest')),
               ),
             ),
           );

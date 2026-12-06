@@ -59,7 +59,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
 
   static const Map ui = {
     'AR': {
-      'brandTitle': 'CareerMap | مساري واضح',
+      'brandTitle': 'CareerMap',
+      'brandTag': 'مساري واضح',
       'heroHook': 'اكتشف ذاتك واختر مسارك بثقة — خطوتك الأولى نحو تخصصك ومستقبلك',
       'heroSub': 'منصة إرشادية تجمع بين فهم الشخصية، عادات الدراسة، التخصصات الجامعية والمهنية، والاختبارات الموثوقة في مكان واحد.',
       'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
@@ -108,7 +109,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'refs': 'المصادر: يستند التنظيم الاسترشادي إلى نموذج هولاند (RIASEC)، والسمات الشخصية الخمس الكبرى (Big Five / OCEAN)، ومفاهيم O*NET، ومعايير NCDA، وأبعاد الشخصية (مثل MBTI) والقيم المهنية، مع التمييز بين الدراسة الجامعية والمسارات الحرفية والعملية.',
     },
     'EN': {
-      'brandTitle': 'CareerMap | Clear Pathway',
+      'brandTitle': 'CareerMap',
+      'brandTag': 'Clear Pathway',
       'heroHook': 'Discover Yourself & Choose Your Path with Confidence — Your First Step Toward Your Future',
       'heroSub': 'A guidance hub bringing together personality insights, daily study habits, academic and practical tracks, and trusted assessments in one place.',
       'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
@@ -157,7 +159,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'refs': 'Sources: Guidance draws on Holland (RIASEC), Big Five Personality Traits (OCEAN), O*NET concepts, NCDA standards, personality dimensions (such as MBTI), and work values.',
     },
     'FR': {
-      'brandTitle': 'CareerMap | Parcours Clair',
+      'brandTitle': 'CareerMap',
+      'brandTag': 'Parcours Clair',
       'heroHook': 'Découvrez-vous et choisissez votre voie avec confiance — Votre premier pas vers l’avenir',
       'heroSub': 'Un espace d’orientation réunissant personnalité, habitudes d’étude, filières académiques et métiers pratiques, et tests fiables au même endroit.',
       'heroImage': 'https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1200&q=80',
@@ -552,6 +555,74 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     });
   }
 
+  Widget _buildBrandLogo({double size = 38}) {
+    return Container(
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF0F4C81), Color(0xFF0284C7)],
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+        ),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      child: CustomPaint(
+        painter: _CareerMapLogoPainter(),
+      ),
+    );
+  }
+
+  Widget _buildBrandHeaderBar() {
+    const order = ['AR', 'EN', 'FR'];
+    final nextCode = order[(order.indexOf(lang) + 1) % order.length];
+    return Container(
+      color: Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+      child: Row(
+        children: [
+          _buildBrandLogo(size: 38),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  _t('brandTitle'),
+                  style: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.bold,
+                    color: Color(0xFF0F4C81),
+                  ),
+                ),
+                Text(
+                  _t('brandTag'),
+                  style: const TextStyle(
+                    fontSize: 12,
+                    color: Color(0xFF64748B),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          ActionChip(
+            avatar: const Icon(Icons.language, size: 16, color: Color(0xFF0F4C81)),
+            label: Text(
+              lang,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                color: Color(0xFF0F4C81),
+              ),
+            ),
+            tooltip: 'Switch to $nextCode',
+            onPressed: () => setState(() => lang = nextCode),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _buildPhotoFrame({
     required String url,
     required double height,
@@ -596,17 +667,8 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                 padding: const EdgeInsets.all(18),
                 child: Column(
                   children: [
-                    Text(
-                      _t('brandTitle'),
-                      textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
-                        letterSpacing: 0.4,
-                        color: Color(0xFF0369A1),
-                      ),
-                    ),
-                    const SizedBox(height: 6),
+                    _buildBrandLogo(size: 52),
+                    const SizedBox(height: 10),
                     Text(
                       _t('heroHook'),
                       textAlign: TextAlign.center,
@@ -854,26 +916,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     );
   }
 
-  Widget _buildActiveLanguageChip() {
-    const order = ['AR', 'EN', 'FR'];
-    final nextCode = order[(order.indexOf(lang) + 1) % order.length];
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 8),
-      child: ActionChip(
-        avatar: const Icon(Icons.language, size: 16, color: Color(0xFF0F4C81)),
-        label: Text(
-          lang,
-          style: const TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Color(0xFF0F4C81),
-          ),
-        ),
-        tooltip: 'Switch to $nextCode',
-        onPressed: () => setState(() => lang = nextCode),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final tabs = [_t('tab0'), _t('tab1'), _t('tab2')];
@@ -899,81 +941,79 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       home: Directionality(
         textDirection: dir,
         child: Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.white,
-            surfaceTintColor: Colors.white,
-            elevation: 0.5,
-            centerTitle: true,
-            title: Text(
-              _t('brandTitle'),
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF0F4C81),
+          body: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    _buildBrandHeaderBar(),
+                    const Divider(height: 1, color: Color(0xFFE2E8F0)),
+                  ],
+                ),
               ),
-            ),
-            actions: [
-              _buildActiveLanguageChip(),
-            ],
-          ),
-          body: SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                _buildCenteredHookAndIntro(),
-                const SizedBox(height: 16),
-                Center(
-                  child: SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: List.generate(tabs.length, (index) {
-                        return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 6),
-                          child: ChoiceChip(
-                            label: Text(tabs[index]),
-                            selected: currentTab == index,
-                            onSelected: (_) {
-                              setState(() {
-                                currentTab = index;
-                              });
-                            },
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildCenteredHookAndIntro(),
+                      const SizedBox(height: 16),
+                      Center(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: List.generate(tabs.length, (index) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                child: ChoiceChip(
+                                  label: Text(tabs[index]),
+                                  selected: currentTab == index,
+                                  onSelected: (_) {
+                                    setState(() {
+                                      currentTab = index;
+                                    });
+                                  },
+                                ),
+                              );
+                            }),
                           ),
-                        );
-                      }),
-                    ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final activeTabWidget = currentTab == 0
+                              ? _buildTracksSection(filtered)
+                              : currentTab == 1
+                                  ? _buildLibrarySection()
+                                  : _buildCommunitySection();
+
+                          if (constraints.maxWidth >= 920) {
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(flex: 7, child: activeTabWidget),
+                                const SizedBox(width: 16),
+                                Expanded(flex: 3, child: _buildUnifiedTestsPanel()),
+                              ],
+                            );
+                          }
+
+                          return Column(
+                            children: [
+                              activeTabWidget,
+                              const SizedBox(height: 16),
+                              _buildUnifiedTestsPanel(),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
                   ),
                 ),
-                const SizedBox(height: 14),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final activeTabWidget = currentTab == 0
-                        ? _buildTracksSection(filtered)
-                        : currentTab == 1
-                            ? _buildLibrarySection()
-                            : _buildCommunitySection();
-
-                    if (constraints.maxWidth >= 920) {
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Expanded(flex: 7, child: activeTabWidget),
-                          const SizedBox(width: 16),
-                          Expanded(flex: 3, child: _buildUnifiedTestsPanel()),
-                        ],
-                      );
-                    }
-
-                    return Column(
-                      children: [
-                        activeTabWidget,
-                        const SizedBox(height: 16),
-                        _buildUnifiedTestsPanel(),
-                      ],
-                    );
-                  },
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),
@@ -1296,4 +1336,39 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       ],
     );
   }
+}
+
+class _CareerMapLogoPainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+
+    final ringPaint = Paint()
+      ..color = Colors.white.withValues(alpha: 0.9)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.06;
+
+    canvas.drawCircle(
+      Offset(w * 0.5, h * 0.5),
+      w * 0.31,
+      ringPaint,
+    );
+
+    final path = Path()
+      ..moveTo(w * 0.34, h * 0.64)
+      ..lineTo(w * 0.50, h * 0.32)
+      ..lineTo(w * 0.66, h * 0.64)
+      ..lineTo(w * 0.50, h * 0.53)
+      ..close();
+
+    final needlePaint = Paint()
+      ..color = const Color(0xFFFDE047)
+      ..style = PaintingStyle.fill;
+
+    canvas.drawPath(path, needlePaint);
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

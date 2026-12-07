@@ -63,7 +63,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'text_EN': 'Connecting tracks, quizzes, books, and sources supports early exploration.',
       'text_FR': 'Relier parcours, tests, livres et sources aide à l’orientation.',
     },
- 
+
 
   static const Map<String, Map<String, String>> ui = {
     'AR': {

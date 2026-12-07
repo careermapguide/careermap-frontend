@@ -2483,7 +2483,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           }).toList(),
         ),
         const SizedBox(height: 12),
-        ...filtered.map((item) {
+        ...tracks.where((item) { final q = query.trim().toLowerCase(); final matchGroup = selectedGroup == 'ALL' || (item['group']?.toString() ?? '') == selectedGroup; final matchQuery = q.isEmpty || item.values.any((v) => v.toString().toLowerCase().contains(q)); return matchGroup && matchQuery; }).map((item) {
           final keyId = item['title_AR'] ?? '';
           final isExpanded = expandedTrackTitle == keyId;
           final imgUrl = item['image'] ?? '';

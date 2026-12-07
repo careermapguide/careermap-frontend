@@ -2018,6 +2018,11 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    _t('article4Sec1Points'),
-                    style: const
+                 Text(
+            _t('article4Sec1Points'),
+            style: const TextStyle(
+              fontSize: 12.5,
+              height: 1.65,
+              color: Color(0xFF1E293B),
+            ),
+          ),

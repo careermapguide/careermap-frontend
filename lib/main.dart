@@ -35,7 +35,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String? commentMsg;
   bool commentOk = false;
 
-  final List> comments = [
+  final List comments = [
     {
       'role': 'STUDENT',
       'author_AR': 'مشارك تجريبي',
@@ -63,7 +63,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
       'text_EN': 'Connecting tracks, quizzes, books, and sources supports early exploration.',
       'text_FR': 'Relier parcours, tests, livres et sources aide à l’orientation.',
     },
-  ];
+  static const Map ui = {
 
   static const Map<String, Map<String, String>> ui = {
     'AR': {
@@ -761,7 +761,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   };
 
-  static const List> skillTableRows = [
+  static const List skillTableRows = [
     {
       'type_AR': 'المهارات التواصلية',
       'ex_AR': 'التحدث أمام الجمهور، الاستماع الفعّال، الإقناع.',
@@ -808,7 +808,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List> allTestsAndLinks = [
+  static const List allTestsAndLinks = [
     {
       'num': '1',
       'title_AR': 'السمات الشخصية الخمس الكبرى: نموذج العوامل الخمسة للشخصية (Simply Psychology)',
@@ -899,7 +899,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List> schoolSupplies = [
+  static const List schoolSupplies = [
     {
       'id': 'bag_elem',
       'stage': 'ELEM',
@@ -1037,7 +1037,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List> books = [
+  static const List books = [
     {
       'shelf': 'DEV',
       'image':

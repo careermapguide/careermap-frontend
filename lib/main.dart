@@ -29,6 +29,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String selectedSupplyCat = 'ALL';
 
   // التعليقات
+ التعليقات    //
   String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();

@@ -1367,4 +1367,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     height: 1.65,
-                    color: Color(0
+                   color: Color(0xFF1E293B),
+             ),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}

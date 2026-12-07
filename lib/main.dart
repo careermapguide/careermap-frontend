@@ -9,7 +9,7 @@ class CareerMapBaseApp extends StatefulWidget {
   const CareerMapBaseApp({super.key});
 
   @override
-  State<CareerMapBaseApp> createState() => _CareerMapBaseAppState();
+  State<CareerMapBaseApp> createState() => _CareerMapBaseAppState(); 
 }
 
 class _CareerMapBaseAppState extends State<CareerMapBaseApp> {

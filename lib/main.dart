@@ -9,14 +9,14 @@ class CareerMapBaseApp extends StatefulWidget {
   const CareerMapBaseApp({super.key});
 
   @override
-  State<CareerMapBaseApp> createState() => _CareerMapBaseAppState(); 
+  State<CareerMapBaseApp> createState() => _CareerMapBaseAppState();
 }
 
 class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String lang = 'AR';
   int currentTab = 0;
 
-  // التخصصات والورش (جاهزة للإضافة من تسجيلكِ المباشر)
+  // التخصصات والورش
   String query = '';
   String selectedGroup = 'ALL';
   String? expandedTrackTitle;
@@ -29,14 +29,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
   String selectedSupplyCat = 'ALL';
 
   // التعليقات
-
   String senderRole = 'STUDENT';
   final _authorController = TextEditingController();
   final _commentController = TextEditingController();
   String? commentMsg;
   bool commentOk = false;
 
-  final List comments = [
+  final List> comments = [
     {
       'role': 'STUDENT',
       'author_AR': 'مشارك تجريبي',
@@ -66,14 +65,13 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const Map ui = {
+  static const Map<String, Map<String, String>> ui = {
     'AR': {
       'brandTitle': 'CareerMap',
       'brandTag': 'مساري واضح',
       'heroTagline':
           'هو التناغم الواعي بين قدراتك العلمية وشغفك الشخصي لتصنع من خلالهما خارطة طريق تقودك إلى مستقبل مهني ناجح ومزدهر',
 
-      // المقالة المستقلة الأولى: كيف يختار الطالب طريقه للمستقبل حسب قدراته
       'futurePathTitle': 'كيف يختار الطالب طريقه للمستقبل حسب قدراته',
       'futurePathIntro':
           'للحصول على أفضل نتيجة عند اختيار مسارك المستقبلي، أنصحك بـ الاعتماد على قاعدة "التقاطع الثلاثي" (الشغف، القدرة، وحاجة السوق)؛ لأن اختيار التخصص أو المهنة بناءً على رغبة عاطفية فقط أو ضغط اجتماعي قد يؤدي إلى التعثر، بينما يضمن هذا التقاطع الاستمرارية والنجاح.\n'
@@ -108,7 +106,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           '- مرحلتك الدراسية الحالية (ثانوي أم جامعي)\n'
           '- أبرز المواد أو الهوايات التي تجيدها وتستمتع بها',
 
-      // المقالة المستقلة الثانية: ما يجب على الطالب معرفته قبل التسجيل في أي جامعة + المسار التقني والمهني (TVET)
       'uniGuideTitle': 'ما يجب على الطالب معرفته قبل التسجيل في أي جامعة (والمسار التقني والمهني البديل)',
       'uniGuideIntro':
           'قبل التسجيل في أي جامعة، على الطالب معرفة بعض الأمور المهمة والتأكد منها بدقة:',
@@ -164,7 +161,6 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
           '2. برامج التلمذة الصناعية (Apprenticeships) التي تطرحها الغرف الصناعية والتجارية.\n'
           '3. منح التدريب المهني التي تقدمها الشركات الصناعية الكبرى والموانئ وشركات الطاقة.',
 
-      // مقالة تطوير مهارات الطالب
       'article2Title': 'تطوير مهارات الطالب: مفتاح النجاح في المستقبل',
       'article2Intro':
           'لم يعد النجاح في العصر الحديث يقتصر على حفظ المناهج الدراسية والحصول على أعلى الدرجات فحسب، بل أصبح سوق العمل والحياة العامة يتطلبان شخصية متكاملة تمتلك مهارات عملية، وقدرة على التكيف، وتفكيراً قيادياً. إن مرحلة الدراسة هي البيئة المثالية لبناء هذه الشخصية وصقلها قبل الانخراط في تحديات الواقع.',
@@ -765,7 +761,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   };
 
-  static const List skillTableRows = [
+  static const List> skillTableRows = [
     {
       'type_AR': 'المهارات التواصلية',
       'ex_AR': 'التحدث أمام الجمهور، الاستماع الفعّال، الإقناع.',
@@ -812,7 +808,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List allTestsAndLinks = [
+  static const List> allTestsAndLinks = [
     {
       'num': '1',
       'title_AR': 'السمات الشخصية الخمس الكبرى: نموذج العوامل الخمسة للشخصية (Simply Psychology)',
@@ -854,9 +850,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  // قائمة التخصصات الجامعية والورش الصيفية:
-  // أرسلي أي تخصص جديد أو ورشة صيفية تسجلينها لإضافتها هنا.
-  static const List tracks = [
+  static const List> tracks = [
     {
       'group': 'UNI',
       'image':
@@ -905,8 +899,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  // فئات المستلزمات الدراسية عبر مواقع الشركات (نظام العمولة)
-  static const List schoolSupplies = [
+  static const List> schoolSupplies = [
     {
       'id': 'bag_elem',
       'stage': 'ELEM',
@@ -1044,7 +1037,7 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     },
   ];
 
-  static const List books = [
+  static const List> books = [
     {
       'shelf': 'DEV',
       'image':
@@ -1162,22 +1155,22 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
     return _t('roleStudent');
   }
 
-  String _field(Map item, String prefix) {
+  String _field(Map<String, String> item, String prefix) {
     final localized = item['${prefix}_$lang'];
-    if (localized != null && localized.toString().isNotEmpty) {
-      return localized.toString();
+    if (localized != null && localized.isNotEmpty) {
+      return localized;
     }
-    return (item['${prefix}_AR'] ?? '').toString();
+    return item['${prefix}_AR'] ?? '';
   }
 
-  String _commentAuthor(Map c) {
-    final direct = (c['author'] ?? '').toString();
+  String _commentAuthor(Map<String, String> c) {
+    final direct = c['author'] ?? '';
     if (direct.isNotEmpty) return direct;
     return _field(c, 'author');
   }
 
-  String _commentText(Map c) {
-    final direct = (c['text'] ?? '').toString();
+  String _commentText(Map<String, String> c) {
+    final direct = c['text'] ?? '';
     if (direct.isNotEmpty) return direct;
     return _field(c, 'text');
   }
@@ -1368,8 +1361,1565 @@ class _CareerMapBaseAppState extends State<CareerMapBaseApp> {
                     fontSize: 16,
                     fontWeight: FontWeight.w600,
                     height: 1.65,
-                   color: Color(0xFF1E293B),
-             ),
+                    color: Color(0xFF1E293B),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildPhotoFrame({
+    required String url,
+    required double height,
+    IconData fallbackIcon = Icons.school,
+  }) {
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(6),
+      child: Image.network(
+        url,
+        height: height,
+        width: double.infinity,
+        fit: BoxFit.cover,
+        errorBuilder: (_, __, ___) => Container(
+          height: height,
+          width: double.infinity,
+          color: const Color(0xFFF1F5F9),
+          alignment: Alignment.center,
+          child: Icon(
+            fallbackIcon,
+            size: 36,
+            color: const Color(0xFF0F172A),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSkillsMatrixTable() {
+    return Container(
+      decoration: BoxDecoration(
+        border: Border.all(color: const Color(0xFFCBD5E1)),
+        borderRadius: BorderRadius.circular(6),
+      ),
+      child: Table(
+        border: TableBorder.symmetric(
+          inside: const BorderSide(color: Color(0xFFE2E8F0)),
+        ),
+        columnWidths: const {
+          0: FlexColumnWidth(1.1),
+          1: FlexColumnWidth(1.5),
+          2: FlexColumnWidth(1.5),
+        },
+        children: [
+          TableRow(
+            decoration: const BoxDecoration(color: Color(0xFFF1F5F9)),
+            children: [
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  _t('colSkillType'),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  _t('colSkillEx'),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(8),
+                child: Text(
+                  _t('colSkillImpact'),
+                  style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12.5),
+                ),
+              ),
+            ],
+          ),
+          ...skillTableRows.map((row) {
+            return TableRow(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    _field(row, 'type'),
+                    style: const TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 12,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    _field(row, 'ex'),
+                    style: const TextStyle(fontSize: 12, height: 1.45),
+                  ),
+                ),
+                Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Text(
+                    _field(row, 'impact'),
+                    style: const TextStyle(fontSize: 12, height: 1.45),
+                  ),
+                ),
+              ],
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildEditorialArticlesSection() {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 1040),
+        child: Column(
+          children: [
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFF0F172A),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Text(
+                      _t('futurePathTitle'),
+                      style: const TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('futurePathIntro'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _t('futurePathSteps'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF0F9FF),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: const Color(0xFFBAE6FD)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _t('futurePathSummaryTitle'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                            color: Color(0xFF0369A1),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _t('futurePathSummary'),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            height: 1.6,
+                            color: Color(0xFF0F172A),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFF0369A1),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Text(
+                      _t('uniGuideTitle'),
+                      style: const TextStyle(
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('uniGuideIntro'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF8FAFC),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: const Color(0xFFE2E8F0)),
+                    ),
+                    child: Text(
+                      _t('uniGuideQuestions'),
+                      style: const TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        height: 1.65,
+                        color: Color(0xFF0F172A),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _t('uniGuideMajorsTitle'),
+                    style: const TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _t('uniGuideMajorsBody'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const Divider(height: 24),
+                  Text(
+                    _t('uniGuideTvetTitle'),
+                    style: const TextStyle(
+                      fontSize: 14.5,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0369A1),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _t('uniGuideTvetIntro'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('uniGuideTvetPaths'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF0F9FF),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: const Color(0xFFBAE6FD)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _t('uniGuideLocalStartTitle'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                            color: Color(0xFF0369A1),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _t('uniGuideLocalStart'),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            height: 1.6,
+                            color: Color(0xFF0F172A),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final article2Card = Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xFFCBD5E1)),
+                  ),
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        color: const Color(0xFF0284C7),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        child: Text(
+                          _t('article2Title'),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        _t('article2Intro'),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.65,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        _t('article2Sec1Title'),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article2Sec1Intro'),
+                        style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article2Sec1Points'),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          height: 1.6,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        _t('article2Sec2Title'),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 8),
+                      _buildSkillsMatrixTable(),
+                      const SizedBox(height: 12),
+                      Text(
+                        _t('article2Sec3Title'),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article2Sec3Intro'),
+                        style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article2Sec3Points'),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          height: 1.6,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(10),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF8FAFC),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: const Color(0xFFE2E8F0)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _t('article2OutroTitle'),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13,
+                                color: Color(0xFF0F172A),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _t('article2Outro'),
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                height: 1.55,
+                                color: Color(0xFF1E293B),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+
+                final article3Card = Container(
+                  width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(8),
+                    border: Border.all(color: const Color(0xFFCBD5E1)),
+                  ),
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        width: double.infinity,
+                        color: const Color(0xFF1E293B),
+                        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                        child: Text(
+                          _t('article3Title'),
+                          style: const TextStyle(
+                            fontSize: 15,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        _t('article3Intro'),
+                        style: const TextStyle(
+                          fontSize: 13,
+                          height: 1.65,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        _t('article3Sec1Title'),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article3Sec1Intro'),
+                        style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article3Sec1Points'),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          height: 1.65,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Text(
+                        _t('article3Sec2Title'),
+                        style: const TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.bold,
+                          color: Color(0xFF0F172A),
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article3Sec2Intro'),
+                        style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        _t('article3Sec2Points'),
+                        style: const TextStyle(
+                          fontSize: 12.5,
+                          height: 1.65,
+                          color: Color(0xFF1E293B),
+                        ),
+                      ),
+                      const SizedBox(height: 12),
+                      Container(
+                        width: double.infinity,
+                        padding: const EdgeInsets.all(12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF0F9FF),
+                          borderRadius: BorderRadius.circular(6),
+                          border: Border.all(color: const Color(0xFFBAE6FD)),
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              _t('article3SummaryTitle'),
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 13.5,
+                                color: Color(0xFF0369A1),
+                              ),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              _t('article3Summary'),
+                              style: const TextStyle(
+                                fontSize: 12.5,
+                                height: 1.6,
+                                color: Color(0xFF0F172A),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+
+                if (constraints.maxWidth >= 820) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: article2Card),
+                      const SizedBox(width: 14),
+                      Expanded(child: article3Card),
+                    ],
+                  );
+                }
+
+                return Column(
+                  children: [
+                    article2Card,
+                    const SizedBox(height: 14),
+                    article3Card,
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: 14),
+
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFF0369A1),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Text(
+                      _t('article4Title'),
+                      style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('article4Intro'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _t('article4Sec1Title'),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _t('article4Sec1Intro'),
+                    style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _t('article4Sec1Points'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _t('article4Sec2Title'),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _t('article4Sec2Intro'),
+                    style: const TextStyle(fontSize: 12.5, color: Color(0xFF334155)),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _t('article4Sec2Points'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _t('article4Sec3Title'),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _t('article4Sec3Points'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Text(
+                    _t('article4Sec4Title'),
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.bold,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    _t('article4Sec4Points'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  Container(
+                    width: double.infinity,
+                    padding: const EdgeInsets.all(12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF0F9FF),
+                      borderRadius: BorderRadius.circular(6),
+                      border: Border.all(color: const Color(0xFFBAE6FD)),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _t('article4SummaryTitle'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                            color: Color(0xFF0369A1),
+                          ),
+                        ),
+                        const SizedBox(height: 4),
+                        Text(
+                          _t('article4Summary'),
+                          style: const TextStyle(
+                            fontSize: 12.5,
+                            height: 1.6,
+                            color: Color(0xFF0F172A),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: const Color(0xFFCBD5E1)),
+              ),
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: double.infinity,
+                    color: const Color(0xFF0F172A),
+                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                    child: Text(
+                      _t('articleSourcesTitle'),
+                      style: const TextStyle(
+                        fontSize: 14.5,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _t('articleSourcesIntro'),
+                    style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF334155),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    _t('articleSourcesBody'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.65,
+                      color: Color(0xFF1E293B),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: const Color(0xFFFFFBEB),
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: const Color(0xFFFDE68A)),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              child: Text(
+                _t('disclaimer'),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  height: 1.45,
+                  color: Color(0xFF78350F),
+                ),
+              ),
+            ),
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: const Color(0xFF0F172A),
+                borderRadius: BorderRadius.circular(8),
+              ),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          _t('partnerBannerTitle'),
+                          style: const TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          _t('partnerBannerSub'),
+                          style: const TextStyle(
+                            fontSize: 12,
+                            color: Color(0xFFE2E8F0),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  OutlinedButton(
+                    style: OutlinedButton.styleFrom(
+                      foregroundColor: Colors.white,
+                      side: const BorderSide(color: Colors.white70),
+                    ),
+                    onPressed: () => setState(() => currentTab = 1),
+                    child: Text(_t('openSuppliesTab')),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildUnifiedTestsPanel() {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: const Color(0xFFCBD5E1)),
+      ),
+      padding: const EdgeInsets.all(14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _buildPhotoFrame(
+            url:
+                'https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=900&q=80',
+            height: 120,
+            fallbackIcon: Icons.psychology,
+          ),
+          const SizedBox(height: 10),
+          Container(
+            width: double.infinity,
+            color: const Color(0xFF0F172A),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+            child: Text(
+              _t('testsBoxTitle'),
+              style: const TextStyle(
+                fontSize: 14.5,
+                fontWeight: FontWeight.bold,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            _t('testsBoxSub'),
+            style: const TextStyle(
+              fontSize: 12.5,
+              height: 1.5,
+              color: Color(0xFF475569),
+            ),
+          ),
+          const SizedBox(height: 12),
+          ...allTestsAndLinks.map((item) {
+            final numLabel = item['num'] ?? '';
+            final url = item['url'] ?? '';
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: const Color(0xFFF8FAFC),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: const Color(0xFFE2E8F0)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      CircleAvatar(
+                        radius: 13,
+                        backgroundColor: const Color(0xFF0F172A),
+                        child: Text(
+                          numLabel,
+                          style: const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          _field(item, 'title'),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 13.5,
+                            color: Color(0xFF0F172A),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    _field(item, 'desc'),
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      height: 1.5,
+                      color: Color(0xFF334155),
+                    ),
+                  ),
+                  const SizedBox(height: 6),
+                  SelectableText(
+                    url,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: Color(0xFF0284C7),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Builder(
+                      builder: (btnContext) => OutlinedButton.icon(
+                        onPressed: () => _copyLink(btnContext, url),
+                        icon: const Icon(Icons.copy, size: 16),
+                        label: Text(_t('copyLink')),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            );
+          }),
+        ],
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final tabs = [_t('tab0'), _t('tab1'), _t('tab2'), _t('tab3')];
+    final dir = lang == 'AR' ? TextDirection.rtl : TextDirection.ltr;
+
+    final filtered = tracks.where((item) {
+      final matchesGroup =
+          selectedGroup == 'ALL' || item['group'] == selectedGroup;
+      if (!matchesGroup) return false;
+      final q = query.trim().toLowerCase();
+      if (q.isEmpty) return true;
+      final text =
+          '${_field(item, 'title')} ${_field(item, 'desc')} ${_field(item, 'skills')}'
+              .toLowerCase();
+      return text.contains(q);
+    }).toList();
+
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        scaffoldBackgroundColor: const Color(0xFFF1F5F9),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF0F172A)),
+      ),
+      home: Directionality(
+        textDirection: dir,
+        child: Scaffold(
+          body: CustomScrollView(
+            slivers: [
+              SliverToBoxAdapter(
+                child: Column(
+                  children: [
+                    _buildHeroMasthead(),
+                    const Divider(height: 2, thickness: 2, color: Color(0xFF0F172A)),
+                  ],
+                ),
+              ),
+              SliverPadding(
+                padding: const EdgeInsets.all(16),
+                sliver: SliverToBoxAdapter(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      _buildEditorialArticlesSection(),
+                      const SizedBox(height: 16),
+                      Center(
+                        child: SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            children: List.generate(tabs.length, (index) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 6),
+                                child: ChoiceChip(
+                                  label: Text(tabs[index]),
+                                  selected: currentTab == index,
+                                  onSelected: (_) {
+                                    setState(() {
+                                      currentTab = index;
+                                    });
+                                  },
+                                ),
+                              );
+                            }),
+                          ),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      LayoutBuilder(
+                        builder: (context, constraints) {
+                          final activeTabWidget = currentTab == 0
+                              ? _buildTracksSection(filtered)
+                              : currentTab == 1
+                                  ? _buildSuppliesLinksSection()
+                                  : currentTab == 2
+                                      ? _buildLibrarySection()
+                                      : _buildCommunitySection();
+
+                          if (constraints.maxWidth >= 920) {
+                            return Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(flex: 7, child: activeTabWidget),
+                                const SizedBox(width: 16),
+                                Expanded(flex: 3, child: _buildUnifiedTestsPanel()),
+                              ],
+                            );
+                          }
+
+                          return Column(
+                            children: [
+                              activeTabWidget,
+                              const SizedBox(height: 16),
+                              _buildUnifiedTestsPanel(),
+                            ],
+                          );
+                        },
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildTracksSection(List> filtered) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        TextField(
+          onChanged: (v) => setState(() => query = v),
+          decoration: InputDecoration(
+            filled: true,
+            fillColor: Colors.white,
+            hintText: _t('search'),
+            prefixIcon: const Icon(Icons.search),
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(8),
+            ),
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: ['ALL', 'UNI', 'WORKSHOP'].map((g) {
+            return ChoiceChip(
+              label: Text(_groupLabel(g)),
+              selected: selectedGroup == g,
+              onSelected: (_) => setState(() => selectedGroup = g),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 12),
+        ...filtered.map((item) {
+          final keyId = item['title_AR'] ?? '';
+          final isExpanded = expandedTrackTitle == keyId;
+          final imgUrl = item['image'] ?? '';
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (imgUrl.isNotEmpty) ...[
+                  _buildPhotoFrame(
+                    url: imgUrl,
+                    height: 145,
+                    fallbackIcon: item['group'] == 'WORKSHOP'
+                        ? Icons.construction
+                        : Icons.school,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: InkWell(
+                        onTap: () => _toggleTrackDetails(keyId),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              '${_groupLabel(item['group'] ?? 'ALL')} — ${_field(item, 'title')}',
+                              style: const TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 15,
+                                color: Color(0xFF0F172A),
+                              ),
+                            ),
+                            const SizedBox(height: 6),
+                            Text(
+                              _field(item, 'desc'),
+                              style: const TextStyle(height: 1.5),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    TextButton(
+                      onPressed: () => _toggleTrackDetails(keyId),
+                      child: Text(
+                        isExpanded ? _t('hideDetails') : _t('details'),
+                      ),
+                    ),
+                  ],
+                ),
+                if (isExpanded) ...[
+                  const Divider(height: 20),
+                  Text(
+                    _t('about'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_field(item, 'desc')),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('skills'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_field(item, 'skills')),
+                  const SizedBox(height: 10),
+                  Text(
+                    _t('steps'),
+                    style: const TextStyle(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(height: 4),
+                  Text(_field(item, 'steps')),
+                  const SizedBox(height: 12),
+                  OutlinedButton(
+                    onPressed: () => _toggleTrackDetails(keyId),
+                    child: Text(_t('hideDetails')),
+                  ),
+                ],
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildSuppliesLinksSection() {
+    final stages = ['ALL', 'ELEM', 'SEC', 'UNI'];
+    final cats = ['ALL', 'NOTEBOOK', 'STATIONERY', 'BAG'];
+
+    final visibleItems = schoolSupplies.where((item) {
+      final okStage = selectedStage == 'ALL' || item['stage'] == selectedStage;
+      final okCat = selectedSupplyCat == 'ALL' || item['cat'] == selectedSupplyCat;
+      return okStage && okCat;
+    }).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFFCBD5E1)),
+          ),
+          margin: const EdgeInsets.only(bottom: 12),
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _t('shopTitle'),
+                style: const TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.bold,
+                  color: Color(0xFF0F172A),
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                _t('shopSub'),
+                style: const TextStyle(
+                  fontSize: 13,
+                  height: 1.5,
+                  color: Color(0xFF475569),
+                ),
+              ),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: stages.map((st) {
+                  return ChoiceChip(
+                    label: Text(_stageLabel(st)),
+                    selected: selectedStage == st,
+                    onSelected: (_) => setState(() => selectedStage = st),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: cats.map((c) {
+                  return FilterChip(
+                    label: Text(_supplyCatLabel(c)),
+                    selected: selectedSupplyCat == c,
+                    onSelected: (_) => setState(() => selectedSupplyCat = c),
+                  );
+                }).toList(),
+              ),
+            ],
+          ),
+        ),
+        ...visibleItems.map((item) {
+          final partner = item['partner'] ?? '';
+          final url = item['url'] ?? '';
+          final imgUrl = item['image'] ?? '';
+
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (imgUrl.isNotEmpty) ...[
+                  _buildPhotoFrame(
+                    url: imgUrl,
+                    height: 140,
+                    fallbackIcon: Icons.storefront,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Text(
+                  '${_stageLabel(item['stage'] ?? 'ALL')} — ${_supplyCatLabel(item['cat'] ?? 'ALL')}',
+                  style: const TextStyle(
+                    fontSize: 12,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF0284C7),
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  _field(item, 'title'),
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _field(item, 'desc'),
+                  style: const TextStyle(height: 1.5),
+                ),
+                if (partner.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Text(
+                    '${_t('partnerLabel')}: $partner',
+                    style: const TextStyle(
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600,
+                      color: Color(0xFF0F172A),
+                    ),
+                  ),
+                ],
+                if (url.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  SelectableText(
+                    url,
+                    style: const TextStyle(
+                      fontSize: 11.5,
+                      color: Color(0xFF475569),
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  SizedBox(
+                    width: double.infinity,
+                    child: Builder(
+                      builder: (btnContext) => OutlinedButton.icon(
+                        onPressed: () => _copyLink(btnContext, url),
+                        icon: const Icon(Icons.copy, size: 16),
+                        label: Text(_t('copyPartnerLink')),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildLibrarySection() {
+    final shelves = ['ALL', 'DEV', 'FIN', 'COM'];
+    String shelfLabel(String code) {
+      if (code == 'DEV') return _t('shelfDev');
+      if (code == 'FIN') return _t('shelfFin');
+      if (code == 'COM') return _t('shelfCom');
+      return _t('shelfAll');
+    }
+
+    final visible = books.where((b) {
+      return selectedShelf == 'ALL' || b['shelf'] == selectedShelf;
+    }).toList();
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: shelves.map((s) {
+            return ChoiceChip(
+              label: Text(shelfLabel(s)),
+              selected: selectedShelf == s,
+              onSelected: (_) => setState(() => selectedShelf = s),
+            );
+          }).toList(),
+        ),
+        const SizedBox(height: 12),
+        ...visible.map((b) {
+          final imgUrl = b['image'] ?? '';
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 12),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                if (imgUrl.isNotEmpty) ...[
+                  _buildPhotoFrame(
+                    url: imgUrl,
+                    height: 130,
+                    fallbackIcon: Icons.menu_book,
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                Text(
+                  '${_field(b, 'title')} — ${_field(b, 'author')}',
+                  style: const TextStyle(
+                    fontWeight: FontWeight.bold,
+                    fontSize: 15,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  _field(b, 'desc'),
+                  style: const TextStyle(height: 1.5),
+                ),
+              ],
+            ),
+          );
+        }),
+      ],
+    );
+  }
+
+  Widget _buildCommunitySection() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFFCBD5E1)),
+          ),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _t('commTitle'),
+                style: const TextStyle(
+                  fontSize: 16.5,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                children: ['STUDENT', 'PARENT', 'UNIVERSITY'].map((r) {
+                  return ChoiceChip(
+                    label: Text(_roleLabel(r)),
+                    selected: senderRole == r,
+                    onSelected: (_) => setState(() => senderRole = r),
+                  );
+                }).toList(),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _authorController,
+                decoration: InputDecoration(
+                  labelText: _t('authorHint'),
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              TextField(
+                controller: _commentController,
+                maxLines: 3,
+                decoration: InputDecoration(
+                  labelText: _t('commentHint'),
+                  border: const OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 10),
+              ElevatedButton(
+                onPressed: _submitComment,
+                child: Text(_t('send')),
+              ),
+              if (commentMsg != null) ...[
+                const SizedBox(height: 8),
+                Text(
+                  commentMsg!,
+                  style: TextStyle(
+                    color: commentOk
+                        ? const Color(0xFF166534)
+                        : const Color(0xFF991B1B),
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ],
+          ),
+        ),
+        const SizedBox(height: 12),
+        ...comments.map((c) {
+          return Container(
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(8),
+              border: Border.all(color: const Color(0xFFCBD5E1)),
+            ),
+            margin: const EdgeInsets.only(bottom: 10),
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${_commentAuthor(c)} (${_roleLabel(c['role'] ?? 'STUDENT')})',
+                  style: const TextStyle(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(height: 4),
+                Text(_commentText(c)),
+              ],
+            ),
+          );
+        }),
+        const SizedBox(height: 12),
+        Container(
+          width: double.infinity,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(8),
+            border: Border.all(color: const Color(0xFFCBD5E1)),
+          ),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                _t('refs'),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  height: 1.55,
+                ),
+              ),
+              const Divider(height: 18),
+              Text(
+                _t('articleSourcesBody'),
+                style: const TextStyle(
+                  fontSize: 12.5,
+                  height: 1.65,
+                  color: Color(0xFF1E293B),
+                ),
               ),
             ],
           ),

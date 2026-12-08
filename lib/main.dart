@@ -32,7 +32,7 @@ class _CareerMapHomePageState extends State<CareerMapHomePage> {
   String query = '';
   String selectedGroup = 'ALL';
 
-  static const List> tracks = [
+  static const List tracks = [
     {
       'title': 'Software Engineering & AI',
       'group': 'UNI',

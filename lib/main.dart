@@ -31,7 +31,8 @@ class CareerMapHomePage extends StatefulWidget {
 class _CareerMapHomePageState extends State<CareerMapHomePage> {
   String query = '';
   String selectedGroup = 'ALL';
-static const List tracks = [
+
+  static const List> tracks = [
     {
       'title': 'Software Engineering & AI',
       'group': 'UNI',
@@ -67,6 +68,12 @@ static const List tracks = [
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
+            Image.asset(
+              'career_map_title.png',
+              fit: BoxFit.contain,
+              height: 180,
+            ),
+            const SizedBox(height: 12),
             TextField(
               decoration: const InputDecoration(
                 hintText: 'Search career tracks...',
@@ -78,28 +85,42 @@ static const List tracks = [
             const SizedBox(height: 12),
             Wrap(
               spacing: 8,
-              children: ['ALL', 'UNI', 'WORKSHOP'].map((g) {
-                return ChoiceChip(
-                  label: Text(g),
-                  selected: selectedGroup == g,
-                  onSelected: (_) => setState(() => selectedGroup = g),
-                );
-              }).toList(),
+              children: [
+                ChoiceChip(
+                  label: const Text('All'),
+                  selected: selectedGroup == 'ALL',
+                  onSelected: (_) => setState(() => selectedGroup = 'ALL'),
+                ),
+                ChoiceChip(
+                  label: const Text('University'),
+                  selected: selectedGroup == 'UNI',
+                  onSelected: (_) => setState(() => selectedGroup = 'UNI'),
+                ),
+                ChoiceChip(
+                  label: const Text('Workshops'),
+                  selected: selectedGroup == 'WORKSHOP',
+                  onSelected: (_) => setState(() => selectedGroup = 'WORKSHOP'),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: ListView.builder(
-                itemCount: filtered.length,
-                itemBuilder: (context, index) {
-                  final item = filtered[index];
-                  return Card(
-                    child: ListTile(
-                      title: Text(item['title'] ?? ''),
-                      subtitle: Text(item['desc'] ?? ''),
+              child: filtered.isEmpty
+                  ? const Center(child: Text('No matching career tracks found.'))
+                  : ListView.builder(
+                      itemCount: filtered.length,
+                      itemBuilder: (context, index) {
+                        final track = filtered[index];
+                        return Card(
+                          margin: const EdgeInsets.only(bottom: 10),
+                          child: ListTile(
+                            title: Text(track['title'] ?? ''),
+                            subtitle: Text(track['desc'] ?? ''),
+                            trailing: Chip(label: Text(track['group'] ?? '')),
+                          ),
+                        );
+                      },
                     ),
-                  );
-                },
-              ),
             ),
           ],
         ),

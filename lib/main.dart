@@ -72,6 +72,10 @@ class _CareerMapHomePageState extends State<CareerMapHomePage> {
               'career_map_title.png',
               fit: BoxFit.contain,
               height: 180,
+              errorBuilder: (context, error, stackTrace) => const Text(
+                'CareerMap',
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              ),
             ),
             const SizedBox(height: 12),
             TextField(

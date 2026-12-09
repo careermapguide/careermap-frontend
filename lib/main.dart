@@ -602,55 +602,65 @@ While traditional academic routes often prioritize theory over execution, studen
                     constraints: const BoxConstraints(maxWidth: 1140),
                     child: Column(
                       children: [
-                        Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 22),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(24),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.18),
-                                blurRadius: 26,
-                                offset: const Offset(0, 12),
-                              ),
-                            ],
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: isDesktop ? 920 : double.infinity,
                           ),
-                          child: Image.network(
-                            'career_map_title.png',
-                            height: isDesktop ? 290 : 210,
-                            fit: BoxFit.contain,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Text(
-                                'CAREER MAP',
-                                style: TextStyle(
-                                  fontSize: isDesktop ? 64 : 44,
-                                  fontWeight: FontWeight.w900,
-                                  color: const Color(0xFF0F2942),
-                                  letterSpacing: 1.5,
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isDesktop ? 28 : 16,
+                              vertical: isDesktop ? 18 : 14,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(22),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.16),
+                                  blurRadius: 24,
+                                  offset: const Offset(0, 10),
                                 ),
-                              );
-                            },
+                              ],
+                            ),
+                            child: Image.network(
+                              'career_map_title.png',
+                              width: double.infinity,
+                              fit: BoxFit.fitWidth,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Text(
+                                  'CAREER MAP',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: isDesktop ? 56 : 36,
+                                    fontWeight: FontWeight.w900,
+                                    color: const Color(0xFF0F2942),
+                                    letterSpacing: 1.5,
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 26),
+                        const SizedBox(height: 24),
                         Text(
                           'Aligning Your Academic Abilities and Personal Passions with the Right Career Path',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: isDesktop ? 34 : 24,
+                            fontSize: isDesktop ? 28 : 21,
                             fontWeight: FontWeight.w800,
-                            height: 1.3,
+                            height: 1.35,
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 12),
+                        const SizedBox(height: 10),
                         ConstrainedBox(
                           constraints: const BoxConstraints(maxWidth: 780),
                           child: const Text(
                             'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 16,
+                              fontSize: 15.5,
                               height: 1.55,
                               color: Colors.white70,
                             ),

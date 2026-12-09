@@ -613,11 +613,15 @@ While traditional academic routes often prioritize theory over execution, studen
                               vertical: isDesktop ? 8 : 6,
                             ),
                             decoration: BoxDecoration(
-                              color: Colors.white,
+                              color: const Color(0xFFFAFBFD),
                               borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                color: const Color(0xFFD4AF37).withValues(alpha: 0.45),
+                                width: 1.5,
+                              ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.16),
+                                  color: Colors.black.withValues(alpha: 0.2),
                                   blurRadius: 22,
                                   offset: const Offset(0, 8),
                                 ),

@@ -596,61 +596,61 @@ While traditional academic routes often prioritize theory over execution, studen
             children: [
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 48),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1140),
                     child: Column(
                       children: [
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                          padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 22),
                           decoration: BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(22),
+                            borderRadius: BorderRadius.circular(24),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.16),
-                                blurRadius: 24,
-                                offset: const Offset(0, 10),
+                                color: Colors.black.withValues(alpha: 0.18),
+                                blurRadius: 26,
+                                offset: const Offset(0, 12),
                               ),
                             ],
                           ),
                           child: Image.network(
                             'career_map_title.png',
-                            height: isDesktop ? 145 : 105,
+                            height: isDesktop ? 290 : 210,
                             fit: BoxFit.contain,
                             errorBuilder: (context, error, stackTrace) {
                               return Text(
                                 'CAREER MAP',
                                 style: TextStyle(
-                                  fontSize: isDesktop ? 42 : 30,
+                                  fontSize: isDesktop ? 64 : 44,
                                   fontWeight: FontWeight.w900,
                                   color: const Color(0xFF0F2942),
-                                  letterSpacing: 1.2,
+                                  letterSpacing: 1.5,
                                 ),
                               );
                             },
                           ),
                         ),
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 26),
                         Text(
                           'Aligning Your Academic Abilities and Personal Passions with the Right Career Path',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: isDesktop ? 26 : 20,
-                            fontWeight: FontWeight.w700,
-                            height: 1.35,
+                            fontSize: isDesktop ? 34 : 24,
+                            fontWeight: FontWeight.w800,
+                            height: 1.3,
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 10),
+                        const SizedBox(height: 12),
                         ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 760),
+                          constraints: const BoxConstraints(maxWidth: 780),
                           child: const Text(
                             'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 15.5,
+                              fontSize: 16,
                               height: 1.55,
                               color: Colors.white70,
                             ),

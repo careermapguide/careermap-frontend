@@ -21,13 +21,13 @@ class CareerMapApp extends StatelessWidget {
         scaffoldBackgroundColor: const Color(0xFFFAFBFD),
         useMaterial3: true,
       ),
-      home: const CareerMapHomePage(),
+      home: CareerMapHomePage(),
     );
   }
 }
 
 class CareerMapHomePage extends StatelessWidget {
-  const CareerMapHomePage({super.key});
+  CareerMapHomePage({super.key});
 
   static const Color pageBg = Color(0xFFFAFBFD);
   static const Color navyColor = Color(0xFF0F2942);
@@ -36,7 +36,7 @@ class CareerMapHomePage extends StatelessWidget {
   static const Color storeCardBg = Color(0xFFF3F6FA);
   static const Color testsCardBg = Color(0xFFF1F5F9);
 
-  static const List> articles = [
+  static final List> articles = [
     {
       'step': 'ARTICLE 01',
       'title': 'Discovering Your Academic Strengths',
@@ -574,4 +574,3 @@ class CareerMapHomePage extends StatelessWidget {
     );
   }
 }
- 

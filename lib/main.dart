@@ -575,398 +575,435 @@ While traditional academic routes often prioritize theory over execution, studen
     ];
 
     return Scaffold(
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Container(
-              width: double.infinity,
-              color: Colors.white,
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1140),
-                  child: Column(
-                    children: [
-                      Image.network(
-                        'career_map_title.png',
-                        height: 82,
-                        fit: BoxFit.contain,
-                        errorBuilder: (context, error, stackTrace) {
-                          return const Text(
-                            'CareerMap',
-                            style: TextStyle(
-                              fontSize: 34,
-                              fontWeight: FontWeight.w800,
-                              color: Color(0xFF0F2942),
-                              letterSpacing: -0.5,
-                            ),
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 14),
-                      const Text(
-                        'Aligning Your Academic Abilities and Personal Passions with the Right Career Path',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 18,
-                          fontWeight: FontWeight.w600,
-                          color: Color(0xFF1E293B),
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                        ConstrainedBox(
-                        constraints: BoxConstraints(maxWidth: 720),
-                        child: Text(
-                          'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',
-                          textAlign: TextAlign.center,
-                          style: TextStyle(
-                            fontSize: 14.5,
-                            height: 1.5,
-                            color: Color(0xFF64748B),
+      backgroundColor: Colors.transparent,
+      body: Container(
+        width: double.infinity,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: [
+              Color(0xFF2B1B68),
+              Color(0xFF214A8A),
+              Color(0xFF1B86B8),
+              Color(0xFF32C5E9),
+            ],
+            stops: [0.0, 0.35, 0.72, 1.0],
+          ),
+        ),
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              Container(
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 44),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1140),
+                    child: Column(
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 28, vertical: 16),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(22),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.16),
+                                blurRadius: 24,
+                                offset: const Offset(0, 10),
+                              ),
+                            ],
+                          ),
+                          child: Image.network(
+                            'career_map_title.png',
+                            height: isDesktop ? 145 : 105,
+                            fit: BoxFit.contain,
+                            errorBuilder: (context, error, stackTrace) {
+                              return Text(
+                                'CAREER MAP',
+                                style: TextStyle(
+                                  fontSize: isDesktop ? 42 : 30,
+                                  fontWeight: FontWeight.w900,
+                                  color: const Color(0xFF0F2942),
+                                  letterSpacing: 1.2,
+                                ),
+                              );
+                            },
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 22),
+                        Text(
+                          'Aligning Your Academic Abilities and Personal Passions with the Right Career Path',
+                          textAlign: TextAlign.center,
+                          style: TextStyle(
+                            fontSize: isDesktop ? 26 : 20,
+                            fontWeight: FontWeight.w700,
+                            height: 1.35,
+                            color: Colors.white,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 760),
+                          child: const Text(
+                            'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',
+                            textAlign: TextAlign.center,
+                            style: TextStyle(
+                              fontSize: 15.5,
+                              height: 1.55,
+                              color: Colors.white70,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            const Divider(height: 1, color: Color(0xFFE2E8F0)),
-            Center(
-              child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 1180),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      _buildSectionHeading(
-                        title: 'Articles & Academic Pathways',
-                        subtitle:
-                            'Explore core insights on student mindsets, skill development, university degrees, and applied technical tracks.',
-                      ),
-                      const SizedBox(height: 24),
-                      if (isDesktop)
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              child: Column(
-                                children: leftColumnItems
-                                    .map(
-                                      (item) => Padding(
-                                        padding: const EdgeInsets.only(bottom: 20),
-                                        child: _buildContentCard(context, item),
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
-                            ),
-                            const SizedBox(width: 24),
-                            Expanded(
-                              child: Column(
-                                children: rightColumnItems
-                                    .map(
-                                      (item) => Padding(
-                                        padding: const EdgeInsets.only(bottom: 20),
-                                        child: _buildContentCard(context, item),
-                                      ),
-                                    )
-                                    .toList(),
-                              ),
-                            ),
-                          ],
-                        )
-                      else
-                        Column(
-                          children: allContentItems
-                              .map(
-                                (item) => Padding(
-                                  padding: const EdgeInsets.only(bottom: 18),
-                                  child: _buildContentCard(context, item),
-                                ),
-                              )
-                              .toList(),
+              Divider(height: 1, color: Colors.white.withValues(alpha: 0.2)),
+              Center(
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 1180),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 36),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        _buildSectionHeading(
+                          title: 'Articles & Academic Pathways',
+                          subtitle:
+                              'Explore core insights on student mindsets, skill development, university degrees, and applied technical tracks.',
                         ),
-                      const SizedBox(height: 36),
-                      _buildSectionHeading(
-                        title: 'Personality & Career Assessments',
-                        subtitle:
-                            'Take scientifically backed assessments to understand your interests, work style, and natural strengths.',
-                      ),
-                      const SizedBox(height: 20),
-                      LayoutBuilder(
-                        builder: (context, constraints) {
-                          if (constraints.maxWidth >= 860) {
-                            return Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                        const SizedBox(height: 24),
+                        if (isDesktop)
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  children: leftColumnItems
+                                      .map(
+                                        (item) => Padding(
+                                          padding: const EdgeInsets.only(bottom: 20),
+                                          child: _buildContentCard(context, item),
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ),
+                              const SizedBox(width: 24),
+                              Expanded(
+                                child: Column(
+                                  children: rightColumnItems
+                                      .map(
+                                        (item) => Padding(
+                                          padding: const EdgeInsets.only(bottom: 20),
+                                          child: _buildContentCard(context, item),
+                                        ),
+                                      )
+                                      .toList(),
+                                ),
+                              ),
+                            ],
+                          )
+                        else
+                          Column(
+                            children: allContentItems
+                                .map(
+                                  (item) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 18),
+                                    child: _buildContentCard(context, item),
+                                  ),
+                                )
+                                .toList(),
+                          ),
+                        const SizedBox(height: 36),
+                        _buildSectionHeading(
+                          title: 'Personality & Career Assessments',
+                          subtitle:
+                              'Take scientifically backed assessments to understand your interests, work style, and natural strengths.',
+                        ),
+                        const SizedBox(height: 20),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            if (constraints.maxWidth >= 860) {
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: assessments
+                                    .map(
+                                      (test) => Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                                          child: _buildAssessmentCard(context, test),
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
+                              );
+                            }
+                            return Column(
                               children: assessments
                                   .map(
-                                    (test) => Expanded(
-                                      child: Padding(
-                                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                                        child: _buildAssessmentCard(context, test),
-                                      ),
+                                    (test) => Padding(
+                                      padding: const EdgeInsets.only(bottom: 16),
+                                      child: _buildAssessmentCard(context, test),
                                     ),
                                   )
                                   .toList(),
                             );
-                          }
-                          return Column(
-                            children: assessments
-                                .map(
-                                  (test) => Padding(
-                                    padding: const EdgeInsets.only(bottom: 16),
-                                    child: _buildAssessmentCard(context, test),
-                                  ),
-                                )
-                                .toList(),
-                          );
-                        },
-                      ),
-                      const SizedBox(height: 40),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(28),
-                        decoration: BoxDecoration(
-                          gradient: const LinearGradient(
-                            colors: [Color(0xFF0F2942), Color(0xFF1E6B7B)],
-                            begin: Alignment.topLeft,
-                            end: Alignment.bottomRight,
+                          },
+                        ),
+                        const SizedBox(height: 40),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(28),
+                          decoration: BoxDecoration(
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF0F2942), Color(0xFF1E6B7B)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(18),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.18),
+                                blurRadius: 18,
+                                offset: const Offset(0, 8),
+                              ),
+                            ],
                           ),
-                          borderRadius: BorderRadius.circular(18),
-                          boxShadow: [
-                            BoxShadow(
-                              color: const Color(0xFF0F2942).withValues(alpha: 0.12),
-                              blurRadius: 18,
-                              offset: const Offset(0, 8),
-                            ),
-                          ],
-                        ),
-                        child: Wrap(
-                          alignment: WrapAlignment.spaceBetween,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          spacing: 20,
-                          runSpacing: 16,
-                          children: [
-                            ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 680),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                      vertical: 5,
-                                    ),
-                                    decoration: BoxDecoration(
-                                      color: Colors.white.withValues(alpha: 0.18),
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: const Text(
-                                      'COMING SOON',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontSize: 11,
-                                        fontWeight: FontWeight.w700,
-                                        letterSpacing: 1.2,
-                                      ),
-                                    ),
-                                  ),
-                                  const SizedBox(height: 12),
-                                  const Text(
-                                    'CareerMap Study Tools & Productivity Store',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 21,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  const SizedBox(height: 6),
-                                  const Text(
-                                    'A curated selection of planners, study essentials, and student productivity resources to support your academic journey.',
-                                    style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 14.5,
-                                      height: 1.5,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 20,
-                                vertical: 12,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.white.withValues(alpha: 0.14),
-                                borderRadius: BorderRadius.circular(12),
-                                border: Border.all(
-                                  color: Colors.white.withValues(alpha: 0.35),
-                                ),
-                              ),
-                              child: const Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Icon(Icons.storefront_rounded, color: Colors.white, size: 20),
-                                  SizedBox(width: 8),
-                                  Text(
-                                    'Launching Soon',
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.w600,
-                                      fontSize: 14,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(height: 40),
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.all(24),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: const Color(0xFFE2E8F0)),
-                        ),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Row(
-                              children: [
-                                Icon(
-                                  Icons.menu_book_rounded,
-                                  color: Color(0xFF0F2942),
-                                  size: 22,
-                                ),
-                                SizedBox(width: 10),
-                                Text(
-                                  'Research & Literature References',
-                                  style: TextStyle(
-                                    fontSize: 17,
-                                    fontWeight: FontWeight.bold,
-                                    color: Color(0xFF0F2942),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            const SizedBox(height: 14),
-                            ...references.map(
-                              (ref) => Padding(
-                                padding: const EdgeInsets.only(bottom: 8),
-                                child: Row(
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 20,
+                            runSpacing: 16,
+                            children: [
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 680),
+                                child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    const Text(
-                                      '• ',
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        color: Color(0xFF1E6B7B),
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: const Text(
+                                        'COMING SOON',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 1.2,
+                                        ),
                                       ),
                                     ),
-                                    Expanded(
-                                      child: RichText(
-                                        text: TextSpan(
-                                          style: const TextStyle(
-                                            fontSize: 14,
-                                            height: 1.5,
-                                            color: Color(0xFF334155),
-                                          ),
-                                          children: [
-                                            TextSpan(
-                                              text: '${ref.author}: ',
-                                              style: const TextStyle(
-                                                fontWeight: FontWeight.w700,
-                                                color: Color(0xFF0F2942),
-                                              ),
-                                            ),
-                                            TextSpan(
-                                              text: ref.work,
-                                              style: const TextStyle(
-                                                fontStyle: FontStyle.italic,
-                                              ),
-                                            ),
-                                          ],
-                                        ),
+                                    const SizedBox(height: 12),
+                                    const Text(
+                                      'CareerMap Study Tools & Productivity Store',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontSize: 21,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(height: 6),
+                                    const Text(
+                                      'A curated selection of planners, study essentials, and student productivity resources to support your academic journey.',
+                                      style: TextStyle(
+                                        color: Colors.white70,
+                                        fontSize: 14.5,
+                                        height: 1.5,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 12,
+                                ),
+                                decoration: BoxDecoration(
+                                  color: Colors.white.withValues(alpha: 0.14),
+                                  borderRadius: BorderRadius.circular(12),
+                                  border: Border.all(
+                                    color: Colors.white.withValues(alpha: 0.35),
+                                  ),
+                                ),
+                                child: const Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Icon(Icons.storefront_rounded, color: Colors.white, size: 20),
+                                    SizedBox(width: 8),
+                                    Text(
+                                      'Launching Soon',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w600,
+                                        fontSize: 14,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 40),
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(24),
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withValues(alpha: 0.08),
+                                blurRadius: 14,
+                                offset: const Offset(0, 6),
+                              ),
+                            ],
+                          ),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const Row(
+                                children: [
+                                  Icon(
+                                    Icons.menu_book_rounded,
+                                    color: Color(0xFF0F2942),
+                                    size: 22,
+                                  ),
+                                  SizedBox(width: 10),
+                                  Text(
+                                    'Research & Literature References',
+                                    style: TextStyle(
+                                      fontSize: 17,
+                                      fontWeight: FontWeight.bold,
+                                      color: Color(0xFF0F2942),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(height: 14),
+                              ...references.map(
+                                (ref) => Padding(
+                                  padding: const EdgeInsets.only(bottom: 8),
+                                  child: Row(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      const Text(
+                                        '• ',
+                                        style: TextStyle(
+                                          fontWeight: FontWeight.bold,
+                                          color: Color(0xFF1E6B7B),
+                                        ),
+                                      ),
+                                      Expanded(
+                                        child: RichText(
+                                          text: TextSpan(
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                              height: 1.5,
+                                              color: Color(0xFF334155),
+                                            ),
+                                            children: [
+                                              TextSpan(
+                                                text: '${ref.author}: ',
+                                                style: const TextStyle(
+                                                  fontWeight: FontWeight.w700,
+                                                  color: Color(0xFF0F2942),
+                                                ),
+                                              ),
+                                              TextSpan(
+                                                text: ref.work,
+                                                style: const TextStyle(
+                                                  fontStyle: FontStyle.italic,
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
+              Container(
+                width: double.infinity,
+                color: const Color(0xFF0F2942),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+                child: Center(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 1140),
+                    child: Column(
+                      children: [
+                        Wrap(
+                          alignment: WrapAlignment.center,
+                          spacing: 24,
+                          runSpacing: 8,
+                          children: [
+                            TextButton(
+                              onPressed: () => _openFooterInfoDialog(
+                                context,
+                                'About CareerMap',
+                                'CareerMap is an educational guidance platform dedicated to helping students align their academic strengths, personal passions, and practical skills with suitable university majors, technical tracks, and future career paths.',
+                              ),
+                              child: const Text(
+                                'About Us',
+                                style: TextStyle(color: Colors.white, fontSize: 14),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => _openFooterInfoDialog(
+                                context,
+                                'Contact Us',
+                                'Have questions, suggestions, or partnership inquiries?\n\nReach out to our team at:\ninfo@careermap.edu',
+                              ),
+                              child: const Text(
+                                'Contact',
+                                style: TextStyle(color: Colors.white, fontSize: 14),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => _openFooterInfoDialog(
+                                context,
+                                'Privacy Policy',
+                                'CareerMap respects student privacy. We do not collect sensitive personal data or store assessment answers on our servers. External personality assessments are hosted on their respective official platforms.',
+                              ),
+                              child: const Text(
+                                'Privacy Policy',
+                                style: TextStyle(color: Colors.white, fontSize: 14),
+                              ),
                             ),
                           ],
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 10),
+                        const Text(
+                          '© 2026 CareerMap. All rights reserved.',
+                          style: TextStyle(color: Colors.white60, fontSize: 13),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
               ),
-            ),
-            Container(
-              width: double.infinity,
-              color: const Color(0xFF0F2942),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1140),
-                  child: Column(
-                    children: [
-                      Wrap(
-                        alignment: WrapAlignment.center,
-                        spacing: 24,
-                        runSpacing: 8,
-                        children: [
-                          TextButton(
-                            onPressed: () => _openFooterInfoDialog(
-                              context,
-                              'About CareerMap',
-                              'CareerMap is an educational guidance platform dedicated to helping students align their academic strengths, personal passions, and practical skills with suitable university majors, technical tracks, and future career paths.',
-                            ),
-                            child: const Text(
-                              'About Us',
-                              style: TextStyle(color: Colors.white, fontSize: 14),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () => _openFooterInfoDialog(
-                              context,
-                              'Contact Us',
-                              'Have questions, suggestions, or partnership inquiries?\n\nReach out to our team at:\ninfo@careermap.edu',
-                            ),
-                            child: const Text(
-                              'Contact',
-                              style: TextStyle(color: Colors.white, fontSize: 14),
-                            ),
-                          ),
-                          TextButton(
-                            onPressed: () => _openFooterInfoDialog(
-                              context,
-                              'Privacy Policy',
-                              'CareerMap respects student privacy. We do not collect sensitive personal data or store assessment answers on our servers. External personality assessments are hosted on their respective official platforms.',
-                            ),
-                            child: const Text(
-                              'Privacy Policy',
-                              style: TextStyle(color: Colors.white, fontSize: 14),
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 10),
-                      const Text(
-                        '© 2026 CareerMap. All rights reserved.',
-                        style: TextStyle(color: Colors.white60, fontSize: 13),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -979,9 +1016,9 @@ While traditional academic routes often prioritize theory over execution, studen
         Text(
           title,
           style: const TextStyle(
-            fontSize: 22,
+            fontSize: 23,
             fontWeight: FontWeight.w800,
-            color: Color(0xFF0F2942),
+            color: Colors.white,
           ),
         ),
         const SizedBox(height: 4),
@@ -989,7 +1026,7 @@ While traditional academic routes often prioritize theory over execution, studen
           subtitle,
           style: const TextStyle(
             fontSize: 14.5,
-            color: Color(0xFF64748B),
+            color: Colors.white70,
           ),
         ),
       ],
@@ -1001,12 +1038,11 @@ While traditional academic routes often prioritize theory over execution, studen
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
           ),
         ],
       ),
@@ -1095,12 +1131,11 @@ While traditional academic routes often prioritize theory over execution, studen
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
           ),
         ],
       ),

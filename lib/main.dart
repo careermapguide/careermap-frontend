@@ -614,7 +614,7 @@ While traditional academic routes often prioritize theory over execution, studen
                         ),
                       ),
                       const SizedBox(height: 8),
-                       ConstrainedBox(
+                        ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: 720),
                         child: Text(
                           'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',

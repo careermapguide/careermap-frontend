@@ -596,7 +596,7 @@ While traditional academic routes often prioritize theory over execution, studen
             children: [
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 44),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1140),
@@ -604,13 +604,13 @@ While traditional academic routes often prioritize theory over execution, studen
                       children: [
                         ConstrainedBox(
                           constraints: BoxConstraints(
-                            maxWidth: isDesktop ? 1080 : double.infinity,
+                            maxWidth: isDesktop ? 740 : double.infinity,
                           ),
                           child: Container(
                             width: double.infinity,
                             padding: EdgeInsets.symmetric(
-                              horizontal: isDesktop ? 10 : 6,
-                              vertical: isDesktop ? 8 : 6,
+                              horizontal: isDesktop ? 14 : 10,
+                              vertical: isDesktop ? 10 : 8,
                             ),
                             decoration: BoxDecoration(
                               color: const Color(0xFFFAFBFD),
@@ -621,8 +621,8 @@ While traditional academic routes often prioritize theory over execution, studen
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: Colors.black.withValues(alpha: 0.2),
-                                  blurRadius: 22,
+                                  color: Colors.black.withValues(alpha: 0.18),
+                                  blurRadius: 20,
                                   offset: const Offset(0, 8),
                                 ),
                               ],
@@ -636,7 +636,7 @@ While traditional academic routes often prioritize theory over execution, studen
                                   'CAREER MAP',
                                   textAlign: TextAlign.center,
                                   style: TextStyle(
-                                    fontSize: isDesktop ? 56 : 36,
+                                    fontSize: isDesktop ? 48 : 34,
                                     fontWeight: FontWeight.w900,
                                     color: const Color(0xFF0F2942),
                                     letterSpacing: 1.5,
@@ -646,12 +646,12 @@ While traditional academic routes often prioritize theory over execution, studen
                             ),
                           ),
                         ),
-                        const SizedBox(height: 22),
+                        const SizedBox(height: 20),
                         Text(
                           'Aligning Your Academic Abilities and Personal Passions with the Right Career Path',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: isDesktop ? 26 : 20,
+                            fontSize: isDesktop ? 24 : 19,
                             fontWeight: FontWeight.w800,
                             height: 1.35,
                             color: Colors.white,

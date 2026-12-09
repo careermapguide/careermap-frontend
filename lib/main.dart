@@ -1026,4 +1026,4 @@ While traditional academic routes often prioritize theory over execution, studen
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: item.accentColor.withValues(alpha
+                        color: item.accentColor.withValues(alpha: 0.1)

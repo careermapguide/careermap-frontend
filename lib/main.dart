@@ -36,7 +36,7 @@ class CareerMapHomePage extends StatelessWidget {
   static const Color storeCardBg = Color(0xFFF3F6FA);
   static const Color testsCardBg = Color(0xFFF1F5F9);
 
-  static final List> articles = [
+  static final List articles = [
     {
       'step': 'ARTICLE 01',
       'title': 'Discovering Your Academic Strengths',
@@ -71,7 +71,7 @@ class CareerMapHomePage extends StatelessWidget {
     },
   ];
 
-  void _showArticleDialog(BuildContext context, Map<String, String> article) {
+  void _showArticleDialog(BuildContext context, Map article) {
     showDialog(
       context: context,
       builder: (ctx) => AlertDialog(
@@ -315,7 +315,7 @@ class CareerMapHomePage extends StatelessWidget {
 
   Widget _buildArticleCard(
     BuildContext context,
-    Map<String, String> article,
+    Map article,
     Color accentColor,
   ) {
     return InkWell(

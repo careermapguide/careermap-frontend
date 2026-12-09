@@ -587,8 +587,8 @@ While traditional academic routes often prioritize theory over execution, studen
                   constraints: const BoxConstraints(maxWidth: 1140),
                   child: Column(
                     children: [
-                      Image.asset(
-                        'assets/images/career_map_title.png',
+                      Image.network(
+                        'career_map_title.png',
                         height: 82,
                         fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) {
@@ -614,7 +614,7 @@ While traditional academic routes often prioritize theory over execution, studen
                         ),
                       ),
                       const SizedBox(height: 8),
-                         ConstrainedBox(
+                      const ConstrainedBox(
                         constraints: BoxConstraints(maxWidth: 720),
                         child: Text(
                           'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',
@@ -1026,142 +1026,4 @@ While traditional academic routes often prioritize theory over execution, studen
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
                       decoration: BoxDecoration(
-                        color: item.accentColor.withValues(alpha: 0.1),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: Text(
-                        item.tag,
-                        style: TextStyle(
-                          color: item.accentColor,
-                          fontSize: 11,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.0,
-                        ),
-                      ),
-                    ),
-                    const Spacer(),
-                    Icon(item.icon, color: item.accentColor, size: 22),
-                  ],
-                ),
-                const SizedBox(height: 14),
-                Text(
-                  item.title,
-                  style: const TextStyle(
-                    fontSize: 18,
-                    fontWeight: FontWeight.bold,
-                    height: 1.35,
-                    color: Color(0xFF0F2942),
-                  ),
-                ),
-                const SizedBox(height: 10),
-                Text(
-                  item.summary,
-                  style: const TextStyle(
-                    fontSize: 14.5,
-                    height: 1.55,
-                    color: Color(0xFF475569),
-                  ),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    Text(
-                      'Read Full Guide',
-                      style: TextStyle(
-                        color: item.accentColor,
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    Icon(
-                      Icons.arrow_forward_rounded,
-                      size: 16,
-                      color: item.accentColor,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAssessmentCard(BuildContext context, AssessmentItem test) {
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: const Color(0xFFE2E8F0)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.03),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF1E6B7B).withValues(alpha: 0.1),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(test.icon, color: const Color(0xFF1E6B7B), size: 22),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  test.badge,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF1E6B7B),
-                    letterSpacing: 0.8,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            test.title,
-            style: const TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF0F2942),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            test.subtitle,
-            style: const TextStyle(
-              fontSize: 14,
-              height: 1.5,
-              color: Color(0xFF475569),
-            ),
-          ),
-          const SizedBox(height: 16),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              foregroundColor: const Color(0xFF0F2942),
-              side: const BorderSide(color: Color(0xFFCBD5E1)),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            ),
-            onPressed: () => _launchExternalUrl(context, test.url),
-            icon: const Icon(Icons.open_in_new_rounded, size: 16),
-            label: const Text('Start Assessment'),
-          ),
-        ],
-      ),
-    );
-  }
-}
+                        color: item.accentColor.withValues(alpha

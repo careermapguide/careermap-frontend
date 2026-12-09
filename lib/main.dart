@@ -596,66 +596,72 @@ While traditional academic routes often prioritize theory over execution, studen
             children: [
               Container(
                 width: double.infinity,
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 36),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 44),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1140),
                     child: Column(
                       children: [
-                        Container(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: isDesktop ? 16 : 12,
-                            vertical: isDesktop ? 10 : 8,
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxWidth: isDesktop ? 1080 : double.infinity,
                           ),
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.14),
-                                blurRadius: 18,
-                                offset: const Offset(0, 6),
-                              ),
-                            ],
-                          ),
-                          child: Image.network(
-                            'career_map_title.png',
-                            height: isDesktop ? 135 : 95,
-                            fit: BoxFit.contain,
-                            errorBuilder: (context, error, stackTrace) {
-                              return Text(
-                                'CAREER MAP',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(
-                                  fontSize: isDesktop ? 42 : 30,
-                                  fontWeight: FontWeight.w900,
-                                  color: const Color(0xFF0F2942),
-                                  letterSpacing: 1.2,
+                          child: Container(
+                            width: double.infinity,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isDesktop ? 10 : 6,
+                              vertical: isDesktop ? 8 : 6,
+                            ),
+                            decoration: BoxDecoration(
+                              color: Colors.white,
+                              borderRadius: BorderRadius.circular(18),
+                              boxShadow: [
+                                BoxShadow(
+                                  color: Colors.black.withValues(alpha: 0.16),
+                                  blurRadius: 22,
+                                  offset: const Offset(0, 8),
                                 ),
-                              );
-                            },
+                              ],
+                            ),
+                            child: Image.network(
+                              'career_map_title.png',
+                              width: double.infinity,
+                              fit: BoxFit.fitWidth,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Text(
+                                  'CAREER MAP',
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    fontSize: isDesktop ? 56 : 36,
+                                    fontWeight: FontWeight.w900,
+                                    color: const Color(0xFF0F2942),
+                                    letterSpacing: 1.5,
+                                  ),
+                                );
+                              },
+                            ),
                           ),
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: 22),
                         Text(
                           'Aligning Your Academic Abilities and Personal Passions with the Right Career Path',
                           textAlign: TextAlign.center,
                           style: TextStyle(
-                            fontSize: isDesktop ? 24 : 19,
-                            fontWeight: FontWeight.w700,
+                            fontSize: isDesktop ? 26 : 20,
+                            fontWeight: FontWeight.w800,
                             height: 1.35,
                             color: Colors.white,
                           ),
                         ),
-                        const SizedBox(height: 8),
+                        const SizedBox(height: 10),
                         ConstrainedBox(
-                          constraints: const BoxConstraints(maxWidth: 740),
+                          constraints: const BoxConstraints(maxWidth: 780),
                           child: const Text(
                             'Evidence-based articles, undergraduate and technical specialization guides, and verified self-discovery assessments for students.',
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontSize: 15,
-                              height: 1.5,
+                              fontSize: 15.5,
+                              height: 1.55,
                               color: Colors.white70,
                             ),
                           ),

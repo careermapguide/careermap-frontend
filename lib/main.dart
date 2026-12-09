@@ -63,10 +63,19 @@ class AssessmentItem {
   });
 }
 
+class ReferenceItem {
+  final String author;
+  final String work;
+
+  const ReferenceItem({
+    required this.author,
+    required this.work,
+  });
+}
+
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
-  // Left Column Content: Articles 01 & 02 + University Majors
   static const List<ContentItem> leftColumnItems = [
     ContentItem(
       tag: 'ARTICLE 01',
@@ -188,7 +197,6 @@ Quick Comparison of Undergraduate Degrees
     ),
   ];
 
-  // Right Column Content: Articles 03 & 04 + Technical Education
   static const List<ContentItem> rightColumnItems = [
     ContentItem(
       tag: 'ARTICLE 03',
@@ -367,7 +375,6 @@ While traditional academic routes often prioritize theory over execution, studen
     ),
   ];
 
-  // Verified Career & Personality Assessments
   static const List<AssessmentItem> assessments = [
     AssessmentItem(
       badge: 'HOLLAND CODES (RIASEC)',
@@ -395,33 +402,32 @@ While traditional academic routes often prioritize theory over execution, studen
     ),
   ];
 
-  // Scientific & Research References
-  static const List> references = [
-    {
-      'author': 'Robert T. Kiyosaki',
-      'work':
+  static const List<ReferenceItem> references = [
+    ReferenceItem(
+      author: 'Robert T. Kiyosaki',
+      work:
           "Why 'A' Students Work for 'C' Students, and 'B' Students Work for the Government",
-    },
-    {
-      'author': 'Thomas J. Stanley & William D. Danko',
-      'work': 'The Millionaire Next Door (Academic & Entrepreneurial Statistics)',
-    },
-    {
-      'author': 'Daniel Goleman',
-      'work': 'Emotional Intelligence: Why It Can Matter More Than IQ',
-    },
-    {
-      'author': 'World Economic Forum (WEF)',
-      'work': 'The Future of Jobs Report (Global Labor Market & AI Competencies)',
-    },
-    {
-      'author': 'Stephen R. Covey',
-      'work': 'The 7 Habits of Highly Effective People (Proactivity & Prioritization)',
-    },
-    {
-      'author': 'Gallup',
-      'work': 'CliftonStrengths & Student Career Readiness Research',
-    },
+    ),
+    ReferenceItem(
+      author: 'Thomas J. Stanley & William D. Danko',
+      work: 'The Millionaire Next Door (Academic & Entrepreneurial Statistics)',
+    ),
+    ReferenceItem(
+      author: 'Daniel Goleman',
+      work: 'Emotional Intelligence: Why It Can Matter More Than IQ',
+    ),
+    ReferenceItem(
+      author: 'World Economic Forum (WEF)',
+      work: 'The Future of Jobs Report (Global Labor Market & AI Competencies)',
+    ),
+    ReferenceItem(
+      author: 'Stephen R. Covey',
+      work: 'The 7 Habits of Highly Effective People (Proactivity & Prioritization)',
+    ),
+    ReferenceItem(
+      author: 'Gallup',
+      work: 'CliftonStrengths & Student Career Readiness Research',
+    ),
   ];
 
   Future<void> _launchExternalUrl(BuildContext context, String urlString) async {
@@ -446,7 +452,6 @@ While traditional academic routes often prioritize theory over execution, studen
             constraints: const BoxConstraints(maxWidth: 780, maxHeight: 680),
             child: Column(
               children: [
-                // Dialog Header
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
                   decoration: BoxDecoration(
@@ -489,7 +494,6 @@ While traditional academic routes often prioritize theory over execution, studen
                     ],
                   ),
                 ),
-                // Dialog Body
                 Expanded(
                   child: SingleChildScrollView(
                     padding: const EdgeInsets.all(28),
@@ -503,7 +507,6 @@ While traditional academic routes often prioritize theory over execution, studen
                     ),
                   ),
                 ),
-                // Dialog Footer
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                   decoration: const BoxDecoration(
@@ -566,12 +569,15 @@ While traditional academic routes often prioritize theory over execution, studen
   Widget build(BuildContext context) {
     final double screenWidth = MediaQuery.of(context).size.width;
     final bool isDesktop = screenWidth >= 900;
+    final List<ContentItem> allContentItems = [
+      ...leftColumnItems,
+      ...rightColumnItems,
+    ];
 
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
           children: [
-            // 1. Clean White Brand Header
             Container(
               width: double.infinity,
               color: Colors.white,
@@ -625,10 +631,7 @@ While traditional academic routes often prioritize theory over execution, studen
                 ),
               ),
             ),
-
             const Divider(height: 1, color: Color(0xFFE2E8F0)),
-
-            // 2. Main Two-Column Content Grid (Articles + Majors + Technical Tracks)
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 1180),
@@ -650,10 +653,12 @@ While traditional academic routes often prioritize theory over execution, studen
                             Expanded(
                               child: Column(
                                 children: leftColumnItems
-                                    .map((item) => Padding(
-                                          padding: const EdgeInsets.only(bottom: 20),
-                                          child: _buildContentCard(context, item),
-                                        ))
+                                    .map(
+                                      (item) => Padding(
+                                        padding: const EdgeInsets.only(bottom: 20),
+                                        child: _buildContentCard(context, item),
+                                      ),
+                                    )
                                     .toList(),
                               ),
                             ),
@@ -661,10 +666,12 @@ While traditional academic routes often prioritize theory over execution, studen
                             Expanded(
                               child: Column(
                                 children: rightColumnItems
-                                    .map((item) => Padding(
-                                          padding: const EdgeInsets.only(bottom: 20),
-                                          child: _buildContentCard(context, item),
-                                        ))
+                                    .map(
+                                      (item) => Padding(
+                                        padding: const EdgeInsets.only(bottom: 20),
+                                        child: _buildContentCard(context, item),
+                                      ),
+                                    )
                                     .toList(),
                               ),
                             ),
@@ -672,17 +679,16 @@ While traditional academic routes often prioritize theory over execution, studen
                         )
                       else
                         Column(
-                          children: [...leftColumnItems, ...rightColumnItems]
-                              .map((item) => Padding(
-                                    padding: const EdgeInsets.only(bottom: 18),
-                                    child: _buildContentCard(context, item),
-                                  ))
+                          children: allContentItems
+                              .map(
+                                (item) => Padding(
+                                  padding: const EdgeInsets.only(bottom: 18),
+                                  child: _buildContentCard(context, item),
+                                ),
+                              )
                               .toList(),
                         ),
-
                       const SizedBox(height: 36),
-
-                      // 3. Personality & Career Assessments Section
                       _buildSectionHeading(
                         title: 'Personality & Career Assessments',
                         subtitle:
@@ -695,29 +701,30 @@ While traditional academic routes often prioritize theory over execution, studen
                             return Row(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: assessments
-                                  .map((test) => Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                                          child: _buildAssessmentCard(context, test),
-                                        ),
-                                      ))
+                                  .map(
+                                    (test) => Expanded(
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 8),
+                                        child: _buildAssessmentCard(context, test),
+                                      ),
+                                    ),
+                                  )
                                   .toList(),
                             );
                           }
                           return Column(
                             children: assessments
-                                .map((test) => Padding(
-                                      padding: const EdgeInsets.only(bottom: 16),
-                                      child: _buildAssessmentCard(context, test),
-                                    ))
+                                .map(
+                                  (test) => Padding(
+                                    padding: const EdgeInsets.only(bottom: 16),
+                                    child: _buildAssessmentCard(context, test),
+                                  ),
+                                )
                                 .toList(),
                           );
                         },
                       ),
-
                       const SizedBox(height: 40),
-
-                      // 4. Study Tools Store (Coming Soon)
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(28),
@@ -818,10 +825,7 @@ While traditional academic routes often prioritize theory over execution, studen
                           ],
                         ),
                       ),
-
                       const SizedBox(height: 40),
-
-                      // 5. Research & Academic References Section
                       Container(
                         width: double.infinity,
                         padding: const EdgeInsets.all(24),
@@ -875,14 +879,14 @@ While traditional academic routes often prioritize theory over execution, studen
                                           ),
                                           children: [
                                             TextSpan(
-                                              text: '${ref['author']}: ',
+                                              text: '${ref.author}: ',
                                               style: const TextStyle(
                                                 fontWeight: FontWeight.w700,
                                                 color: Color(0xFF0F2942),
                                               ),
                                             ),
                                             TextSpan(
-                                              text: ref['work'],
+                                              text: ref.work,
                                               style: const TextStyle(
                                                 fontStyle: FontStyle.italic,
                                               ),
@@ -903,8 +907,6 @@ While traditional academic routes often prioritize theory over execution, studen
                 ),
               ),
             ),
-
-            // 6. Clean Footer (About, Contact, Privacy Policy)
             Container(
               width: double.infinity,
               color: const Color(0xFF0F2942),

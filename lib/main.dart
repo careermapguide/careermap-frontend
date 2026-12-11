@@ -68,7 +68,6 @@ class StoreItem {
   final String title;
   final String subtitle;
   final String shippingNote;
-  final String actionLabel;
   final String url;
   final IconData icon;
 
@@ -77,7 +76,6 @@ class StoreItem {
     required this.title,
     required this.subtitle,
     required this.shippingNote,
-    required this.actionLabel,
     required this.url,
     required this.icon,
   });
@@ -428,8 +426,7 @@ While traditional academic routes often prioritize theory over execution, studen
       title: 'Moleskine',
       subtitle:
           'Global Italian brand specializing in durable academic notebooks, annual planners, and clean writing tools for lectures and research.',
-      shippingNote: 'Direct purchase & delivery via official regional stores.',
-      actionLabel: 'Shop at Official Store',
+      shippingNote: 'Purchase & delivery completed on the official store.',
       url: 'https://www.moleskine.com',
       icon: Icons.menu_book_rounded,
     ),
@@ -438,8 +435,7 @@ While traditional academic routes often prioritize theory over execution, studen
       title: 'Leuchtturm1917',
       subtitle:
           'German stationery maker known for indexed notebooks, structured bullet journals, and systematic study note-taking tools.',
-      shippingNote: 'Direct purchase & international delivery via official store.',
-      actionLabel: 'Shop at Official Store',
+      shippingNote: 'Purchase & delivery completed on the official store.',
       url: 'https://www.leuchtturm1917.com',
       icon: Icons.edit_note_rounded,
     ),
@@ -448,8 +444,7 @@ While traditional academic routes often prioritize theory over execution, studen
       title: 'Clever Fox',
       subtitle:
           'UK-registered brand specializing in student productivity planners, habit trackers, and project organization tools.',
-      shippingNote: 'Direct shipping in UK/US/CA & regional online availability.',
-      actionLabel: 'Shop at Official Store',
+      shippingNote: 'Check regional shipping availability on the official store.',
       url: 'https://cleverfoxplanner.com',
       icon: Icons.track_changes_rounded,
     ),
@@ -492,6 +487,227 @@ While traditional academic routes often prioritize theory over execution, studen
         );
       }
     }
+  }
+
+  void _openStoreWindow(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return Dialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+          backgroundColor: Colors.white,
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 900, maxHeight: 720),
+            child: Column(
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 18),
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      colors: [Color(0xFF0F2942), Color(0xFF1E6B7B)],
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                    ),
+                    borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.storefront_rounded, color: Colors.white, size: 24),
+                      const SizedBox(width: 12),
+                      const Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              'CURATED AFFILIATE STORES',
+                              style: TextStyle(
+                                color: Colors.white70,
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1.2,
+                              ),
+                            ),
+                            SizedBox(height: 2),
+                            Text(
+                              'CareerMap Study Tools & Productivity Store',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 17,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(Icons.close, color: Colors.white),
+                        onPressed: () => Navigator.of(context).pop(),
+                      ),
+                    ],
+                  ),
+                ),
+                Expanded(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.all(24),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          width: double.infinity,
+                          padding: const EdgeInsets.all(16),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFF8FAFC),
+                            borderRadius: BorderRadius.circular(14),
+                            border: Border.all(
+                              color: const Color(0xFFD4AF37).withValues(alpha: 0.6),
+                            ),
+                          ),
+                          child: const Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                'Ethical Standards & Affiliate Disclosure',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                  fontSize: 14.5,
+                                  color: Color(0xFF0F2942),
+                                ),
+                              ),
+                              SizedBox(height: 6),
+                              Text(
+                                'Selected brands are curated to align with public decency, mutual respect, and non-discrimination across religions and backgrounds. CareerMap acts as an affiliate discovery guide; purchases, payments, and shipping are handled directly on each official store.',
+                                style: TextStyle(
+                                  fontSize: 13.5,
+                                  height: 1.5,
+                                  color: Color(0xFF334155),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(height: 20),
+                        ...storeItems.map(
+                          (item) => Padding(
+                            padding: const EdgeInsets.only(bottom: 14),
+                            child: Container(
+                              padding: const EdgeInsets.all(18),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(14),
+                                border: Border.all(color: const Color(0xFFE2E8F0)),
+                              ),
+                              child: Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(10),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFF0F2942).withValues(alpha: 0.08),
+                                      borderRadius: BorderRadius.circular(12),
+                                    ),
+                                    child: Icon(
+                                      item.icon,
+                                      color: const Color(0xFF0F2942),
+                                      size: 22,
+                                    ),
+                                  ),
+                                  const SizedBox(width: 14),
+                                  Expanded(
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          item.badge,
+                                          style: const TextStyle(
+                                            fontSize: 11,
+                                            fontWeight: FontWeight.w700,
+                                            color: Color(0xFF1E6B7B),
+                                            letterSpacing: 0.8,
+                                          ),
+                                        ),
+                                        const SizedBox(height: 4),
+                                        Text(
+                                          item.title,
+                                          style: const TextStyle(
+                                            fontSize: 16.5,
+                                            fontWeight: FontWeight.bold,
+                                            color: Color(0xFF0F2942),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          item.subtitle,
+                                          style: const TextStyle(
+                                            fontSize: 13.8,
+                                            height: 1.45,
+                                            color: Color(0xFF475569),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 6),
+                                        Text(
+                                          item.shippingNote,
+                                          style: const TextStyle(
+                                            fontSize: 12.5,
+                                            fontWeight: FontWeight.w600,
+                                            color: Color(0xFF1E6B7B),
+                                          ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        FilledButton.icon(
+                                          style: FilledButton.styleFrom(
+                                            backgroundColor: const Color(0xFF0F2942),
+                                            foregroundColor: Colors.white,
+                                            shape: RoundedRectangleBorder(
+                                              borderRadius: BorderRadius.circular(10),
+                                            ),
+                                          ),
+                                          onPressed: () =>
+                                              _launchExternalUrl(context, item.url),
+                                          icon: const Icon(
+                                            Icons.open_in_new_rounded,
+                                            size: 16,
+                                          ),
+                                          label: const Text('Open Store'),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(20)),
+                    border: Border(top: BorderSide(color: Color(0xFFE2E8F0))),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: const Color(0xFF0F2942),
+                          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
+                        ),
+                        onPressed: () => Navigator.of(context).pop(),
+                        child: const Text('Close'),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   void _openArticleDialog(BuildContext context, ContentItem item) {
@@ -821,105 +1037,104 @@ While traditional academic routes often prioritize theory over execution, studen
                             );
                           },
                         ),
-                        const SizedBox(height: 44),
-                        _buildSectionHeading(
-                          title: 'CareerMap Curated Study Store',
-                          subtitle:
-                              'Selected European stationery and study planning brands. Purchases are completed directly on each official store.',
-                        ),
-                        const SizedBox(height: 18),
+                        const SizedBox(height: 40),
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(20),
+                          padding: const EdgeInsets.all(28),
                           decoration: BoxDecoration(
-                            color: const Color(0xFF0F2942).withValues(alpha: 0.92),
-                            borderRadius: BorderRadius.circular(16),
+                            gradient: const LinearGradient(
+                              colors: [Color(0xFF0F2942), Color(0xFF1E6B7B)],
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                            ),
+                            borderRadius: BorderRadius.circular(18),
                             border: Border.all(
-                              color: const Color(0xFFD4AF37).withValues(alpha: 0.55),
+                              color: const Color(0xFFD4AF37).withValues(alpha: 0.45),
                               width: 1.2,
                             ),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.14),
-                                blurRadius: 14,
-                                offset: const Offset(0, 6),
+                                color: Colors.black.withValues(alpha: 0.18),
+                                blurRadius: 18,
+                                offset: const Offset(0, 8),
                               ),
                             ],
                           ),
-                          child: const Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Wrap(
+                            alignment: WrapAlignment.spaceBetween,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            spacing: 20,
+                            runSpacing: 16,
                             children: [
-                              Icon(
-                                Icons.verified_user_rounded,
-                                color: Color(0xFFD4AF37),
-                                size: 24,
-                              ),
-                              SizedBox(width: 14),
-                              Expanded(
+                              ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 700),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(
-                                      'Ethical Curation & Affiliate Disclosure',
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 12,
+                                        vertical: 5,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: Colors.white.withValues(alpha: 0.18),
+                                        borderRadius: BorderRadius.circular(20),
+                                      ),
+                                      child: const Text(
+                                        'AFFILIATE PARTNER STORES',
+                                        style: TextStyle(
+                                          color: Colors.white,
+                                          fontSize: 11,
+                                          fontWeight: FontWeight.w700,
+                                          letterSpacing: 1.2,
+                                        ),
+                                      ),
+                                    ),
+                                    const SizedBox(height: 12),
+                                    const Text(
+                                      'CareerMap Study Tools & Productivity Store',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 15.5,
+                                        fontSize: 21,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    SizedBox(height: 6),
-                                    Text(
-                                      'All featured stores and study resources on CareerMap are carefully vetted to uphold public decency, ethical values, and mutual respect—ensuring they remain family-friendly, respectful of all religions and backgrounds, and free from racism, discrimination, or content incompatible with public morals.',
+                                    const SizedBox(height: 6),
+                                    const Text(
+                                      'Open the curated stores window to explore ethical study planning brands. Affiliate links redirect to official stores.',
                                       style: TextStyle(
                                         color: Colors.white70,
-                                        fontSize: 13.8,
-                                        height: 1.55,
-                                      ),
-                                    ),
-                                    SizedBox(height: 8),
-                                    Text(
-                                      'How Purchasing Works: CareerMap operates as a curated affiliate discovery platform. Clicking any store link directs you to the official brand website to complete your purchase securely, where shipping availability and regional delivery options apply.',
-                                      style: TextStyle(
-                                        color: Color(0xFFFDE68A),
-                                        fontSize: 13.2,
+                                        fontSize: 14.5,
                                         height: 1.5,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
+                              FilledButton.icon(
+                                style: FilledButton.styleFrom(
+                                  backgroundColor: Colors.white,
+                                  foregroundColor: const Color(0xFF0F2942),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 22,
+                                    vertical: 14,
+                                  ),
+                                  shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(12),
+                                  ),
+                                ),
+                                onPressed: () => _openStoreWindow(context),
+                                icon: const Icon(Icons.storefront_rounded, size: 20),
+                                label: const Text(
+                                  'Open Stores',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w700,
+                                    fontSize: 14.5,
+                                  ),
+                                ),
+                              ),
                             ],
                           ),
-                        ),
-                        const SizedBox(height: 22),
-                        LayoutBuilder(
-                          builder: (context, constraints) {
-                            if (constraints.maxWidth >= 860) {
-                              return Row(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: storeItems
-                                    .map(
-                                      (item) => Expanded(
-                                        child: Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                                          child: _buildStoreCard(context, item),
-                                        ),
-                                      ),
-                                    )
-                                    .toList(),
-                              );
-                            }
-                            return Column(
-                              children: storeItems
-                                  .map(
-                                    (item) => Padding(
-                                      padding: const EdgeInsets.only(bottom: 16),
-                                      child: _buildStoreCard(context, item),
-                                    ),
-                                  )
-                                  .toList(),
-                            );
-                          },
                         ),
                         const SizedBox(height: 40),
                         Container(
@@ -1260,99 +1475,6 @@ While traditional academic routes often prioritize theory over execution, studen
             onPressed: () => _launchExternalUrl(context, test.url),
             icon: const Icon(Icons.open_in_new_rounded, size: 16),
             label: const Text('Start Assessment'),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildStoreCard(BuildContext context, StoreItem item) {
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.08),
-            blurRadius: 14,
-            offset: const Offset(0, 6),
-          ),
-        ],
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Container(
-                padding: const EdgeInsets.all(10),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0F2942).withValues(alpha: 0.08),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Icon(item.icon, color: const Color(0xFF0F2942), size: 22),
-              ),
-              const SizedBox(width: 10),
-              Expanded(
-                child: Text(
-                  item.badge,
-                  style: const TextStyle(
-                    fontSize: 11,
-                    fontWeight: FontWeight.w700,
-                    color: Color(0xFF1E6B7B),
-                    letterSpacing: 0.8,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 14),
-          Text(
-            item.title,
-            style: const TextStyle(
-              fontSize: 17.5,
-              fontWeight: FontWeight.bold,
-              color: Color(0xFF0F2942),
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            item.subtitle,
-            style: const TextStyle(
-              fontSize: 14,
-              height: 1.5,
-              color: Color(0xFF475569),
-            ),
-          ),
-          const SizedBox(height: 10),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const Icon(Icons.local_shipping_outlined, size: 15, color: Color(0xFF1E6B7B)),
-              const SizedBox(width: 6),
-              Expanded(
-                child: Text(
-                  item.shippingNote,
-                  style: const TextStyle(
-                    fontSize: 12.5,
-                    fontWeight: FontWeight.w600,
-                    color: Color(0xFF1E6B7B),
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          FilledButton.icon(
-            style: FilledButton.styleFrom(
-              backgroundColor: const Color(0xFF0F2942),
-              foregroundColor: Colors.white,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            ),
-            onPressed: () => _launchExternalUrl(context, item.url),
-            icon: const Icon(Icons.open_in_new_rounded, size: 16),
-            label: Text(item.actionLabel),
           ),
         ],
       ),

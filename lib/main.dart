@@ -519,7 +519,7 @@ While traditional academic routes often prioritize theory over execution, studen
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              'CURATED AFFILIATE STORES',
+                              'RECOMMENDED STUDY RESOURCES',
                               style: TextStyle(
                                 color: Colors.white70,
                                 fontSize: 11,
@@ -566,7 +566,7 @@ While traditional academic routes often prioritize theory over execution, studen
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'Ethical Standards & Affiliate Disclosure',
+                                'Student Guidance & Ethical Standards',
                                 style: TextStyle(
                                   fontWeight: FontWeight.bold,
                                   fontSize: 14.5,
@@ -575,7 +575,7 @@ While traditional academic routes often prioritize theory over execution, studen
                               ),
                               SizedBox(height: 6),
                               Text(
-                                'Selected brands are curated to align with public decency, mutual respect, and non-discrimination across religions and backgrounds. CareerMap acts as an affiliate discovery guide; purchases, payments, and shipping are handled directly on each official store.',
+                                'CareerMap independently recommends helpful study planning stores and tools to support students in their academic journey. Selected brands are vetted to uphold public decency, mutual respect, and non-discrimination across all religions and backgrounds. Purchases, payments, and delivery are handled directly on each official store.',
                                 style: TextStyle(
                                   fontSize: 13.5,
                                   height: 1.5,
@@ -667,7 +667,7 @@ While traditional academic routes often prioritize theory over execution, studen
                                             Icons.open_in_new_rounded,
                                             size: 16,
                                           ),
-                                          label: const Text('Open Store'),
+                                          label: const Text('Open Official Store'),
                                         ),
                                       ],
                                     ),
@@ -1081,7 +1081,7 @@ While traditional academic routes often prioritize theory over execution, studen
                                         borderRadius: BorderRadius.circular(20),
                                       ),
                                       child: const Text(
-                                        'AFFILIATE PARTNER STORES',
+                                        'RECOMMENDED STUDY RESOURCES',
                                         style: TextStyle(
                                           color: Colors.white,
                                           fontSize: 11,
@@ -1101,7 +1101,7 @@ While traditional academic routes often prioritize theory over execution, studen
                                     ),
                                     const SizedBox(height: 6),
                                     const Text(
-                                      'Open the curated stores window to explore ethical study planning brands. Affiliate links redirect to official stores.',
+                                      'CareerMap independently recommends helpful study planning stores and tools to support students in their studies. Clicking any link directs you to the official store.',
                                       style: TextStyle(
                                         color: Colors.white70,
                                         fontSize: 14.5,

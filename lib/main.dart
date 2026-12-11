@@ -94,6 +94,8 @@ class ReferenceItem {
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
 
+  static const String contactEmail = 'careermapguide@gmail.com';
+
   static const List<ContentItem> leftColumnItems = [
     ContentItem(
       tag: 'ARTICLE 01',
@@ -805,7 +807,12 @@ While traditional academic routes often prioritize theory over execution, studen
     );
   }
 
-  void _openFooterInfoDialog(BuildContext context, String title, String body) {
+  void _openFooterInfoDialog(
+    BuildContext context,
+    String title,
+    String body, {
+    bool showEmailButton = false,
+  }) {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
@@ -825,6 +832,17 @@ While traditional academic routes often prioritize theory over execution, studen
           ),
         ),
         actions: [
+          if (showEmailButton)
+            FilledButton.icon(
+              style: FilledButton.styleFrom(
+                backgroundColor: const Color(0xFF0F2942),
+                foregroundColor: Colors.white,
+              ),
+              onPressed: () =>
+                  _launchExternalUrl(context, 'mailto:$contactEmail'),
+              icon: const Icon(Icons.email_outlined, size: 18),
+              label: const Text('Send Email'),
+            ),
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: const Text('Close'),
@@ -1227,7 +1245,7 @@ While traditional academic routes often prioritize theory over execution, studen
               Container(
                 width: double.infinity,
                 color: const Color(0xFF0F2942),
-                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 28),
+                padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 30),
                 child: Center(
                   child: ConstrainedBox(
                     constraints: const BoxConstraints(maxWidth: 1140),
@@ -1242,7 +1260,7 @@ While traditional academic routes often prioritize theory over execution, studen
                               onPressed: () => _openFooterInfoDialog(
                                 context,
                                 'About CareerMap',
-                                'CareerMap is an educational guidance platform dedicated to helping students align their academic strengths, personal passions, and practical skills with suitable university majors, technical tracks, and future career paths.',
+                                'CareerMap is a licensed educational and career guidance platform dedicated to helping students align their academic strengths, personal passions, and practical skills with suitable university majors, technical tracks, and future career paths.',
                               ),
                               child: const Text(
                                 'About Us',
@@ -1253,7 +1271,8 @@ While traditional academic routes often prioritize theory over execution, studen
                               onPressed: () => _openFooterInfoDialog(
                                 context,
                                 'Contact Us',
-                                'Have questions, suggestions, or partnership inquiries?\n\nReach out to our team at:\ninfo@careermap.edu',
+                                'Have questions, suggestions, or store partnership inquiries?\n\nReach out to CareerMap at:\n$contactEmail',
+                                showEmailButton: true,
                               ),
                               child: const Text(
                                 'Contact',
@@ -1273,7 +1292,44 @@ While traditional academic routes often prioritize theory over execution, studen
                             ),
                           ],
                         ),
+                        const SizedBox(height: 12),
+                        InkWell(
+                          onTap: () =>
+                              _launchExternalUrl(context, 'mailto:$contactEmail'),
+                          borderRadius: BorderRadius.circular(8),
+                          child: const Padding(
+                            padding: EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.email_outlined,
+                                  color: Color(0xFFFDE68A),
+                                  size: 17,
+                                ),
+                                SizedBox(width: 8),
+                                Text(
+                                  contactEmail,
+                                  style: TextStyle(
+                                    color: Color(0xFFFDE68A),
+                                    fontSize: 14,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                         const SizedBox(height: 10),
+                        const Text(
+                          'Licensed Commercial Activity: CareerMap',
+                          style: TextStyle(
+                            color: Colors.white70,
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 6),
                         const Text(
                           '© 2026 CareerMap. All rights reserved.',
                           style: TextStyle(color: Colors.white60, fontSize: 13),

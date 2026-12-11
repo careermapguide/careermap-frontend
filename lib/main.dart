@@ -63,6 +63,26 @@ class AssessmentItem {
   });
 }
 
+class StoreItem {
+  final String badge;
+  final String title;
+  final String subtitle;
+  final String shippingNote;
+  final String actionLabel;
+  final String url;
+  final IconData icon;
+
+  const StoreItem({
+    required this.badge,
+    required this.title,
+    required this.subtitle,
+    required this.shippingNote,
+    required this.actionLabel,
+    required this.url,
+    required this.icon,
+  });
+}
+
 class ReferenceItem {
   final String author;
   final String work;
@@ -399,6 +419,39 @@ While traditional academic routes often prioritize theory over execution, studen
           'Scientifically validated assessment identifying your core personal strengths to guide academic and leadership growth.',
       url: 'https://www.viacharacter.org/',
       icon: Icons.auto_awesome_rounded,
+    ),
+  ];
+
+  static const List<StoreItem> storeItems = [
+    StoreItem(
+      badge: 'EUROPEAN BRAND • ITALY',
+      title: 'Moleskine',
+      subtitle:
+          'Global Italian brand specializing in durable academic notebooks, annual planners, and clean writing tools for lectures and research.',
+      shippingNote: 'Direct purchase & delivery via official regional stores.',
+      actionLabel: 'Shop at Official Store',
+      url: 'https://www.moleskine.com',
+      icon: Icons.menu_book_rounded,
+    ),
+    StoreItem(
+      badge: 'EUROPEAN BRAND • GERMANY',
+      title: 'Leuchtturm1917',
+      subtitle:
+          'German stationery maker known for indexed notebooks, structured bullet journals, and systematic study note-taking tools.',
+      shippingNote: 'Direct purchase & international delivery via official store.',
+      actionLabel: 'Shop at Official Store',
+      url: 'https://www.leuchtturm1917.com',
+      icon: Icons.edit_note_rounded,
+    ),
+    StoreItem(
+      badge: 'EUROPEAN BRAND • UK',
+      title: 'Clever Fox',
+      subtitle:
+          'UK-registered brand specializing in student productivity planners, habit trackers, and project organization tools.',
+      shippingNote: 'Direct shipping in UK/US/CA & regional online availability.',
+      actionLabel: 'Shop at Official Store',
+      url: 'https://cleverfoxplanner.com',
+      icon: Icons.track_changes_rounded,
     ),
   ];
 
@@ -768,106 +821,105 @@ While traditional academic routes often prioritize theory over execution, studen
                             );
                           },
                         ),
-                        const SizedBox(height: 40),
+                        const SizedBox(height: 44),
+                        _buildSectionHeading(
+                          title: 'CareerMap Curated Study Store',
+                          subtitle:
+                              'Selected European stationery and study planning brands. Purchases are completed directly on each official store.',
+                        ),
+                        const SizedBox(height: 18),
                         Container(
                           width: double.infinity,
-                          padding: const EdgeInsets.all(28),
+                          padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            gradient: const LinearGradient(
-                              colors: [Color(0xFF0F2942), Color(0xFF1E6B7B)],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
+                            color: const Color(0xFF0F2942).withValues(alpha: 0.92),
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(
+                              color: const Color(0xFFD4AF37).withValues(alpha: 0.55),
+                              width: 1.2,
                             ),
-                            borderRadius: BorderRadius.circular(18),
                             boxShadow: [
                               BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.18),
-                                blurRadius: 18,
-                                offset: const Offset(0, 8),
+                                color: Colors.black.withValues(alpha: 0.14),
+                                blurRadius: 14,
+                                offset: const Offset(0, 6),
                               ),
                             ],
                           ),
-                          child: Wrap(
-                            alignment: WrapAlignment.spaceBetween,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            spacing: 20,
-                            runSpacing: 16,
+                          child: const Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ConstrainedBox(
-                                constraints: const BoxConstraints(maxWidth: 680),
+                              Icon(
+                                Icons.verified_user_rounded,
+                                color: Color(0xFFD4AF37),
+                                size: 24,
+                              ),
+                              SizedBox(width: 14),
+                              Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 12,
-                                        vertical: 5,
-                                      ),
-                                      decoration: BoxDecoration(
-                                        color: Colors.white.withValues(alpha: 0.18),
-                                        borderRadius: BorderRadius.circular(20),
-                                      ),
-                                      child: const Text(
-                                        'COMING SOON',
-                                        style: TextStyle(
-                                          color: Colors.white,
-                                          fontSize: 11,
-                                          fontWeight: FontWeight.w700,
-                                          letterSpacing: 1.2,
-                                        ),
-                                      ),
-                                    ),
-                                    const SizedBox(height: 12),
-                                    const Text(
-                                      'CareerMap Study Tools & Productivity Store',
+                                    Text(
+                                      'Ethical Curation & Affiliate Disclosure',
                                       style: TextStyle(
                                         color: Colors.white,
-                                        fontSize: 21,
+                                        fontSize: 15.5,
                                         fontWeight: FontWeight.bold,
                                       ),
                                     ),
-                                    const SizedBox(height: 6),
-                                    const Text(
-                                      'A curated selection of planners, study essentials, and student productivity resources to support your academic journey.',
+                                    SizedBox(height: 6),
+                                    Text(
+                                      'All featured stores and study resources on CareerMap are carefully vetted to uphold public decency, ethical values, and mutual respect—ensuring they remain family-friendly, respectful of all religions and backgrounds, and free from racism, discrimination, or content incompatible with public morals.',
                                       style: TextStyle(
                                         color: Colors.white70,
-                                        fontSize: 14.5,
+                                        fontSize: 13.8,
+                                        height: 1.55,
+                                      ),
+                                    ),
+                                    SizedBox(height: 8),
+                                    Text(
+                                      'How Purchasing Works: CareerMap operates as a curated affiliate discovery platform. Clicking any store link directs you to the official brand website to complete your purchase securely, where shipping availability and regional delivery options apply.',
+                                      style: TextStyle(
+                                        color: Color(0xFFFDE68A),
+                                        fontSize: 13.2,
                                         height: 1.5,
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 20,
-                                  vertical: 12,
-                                ),
-                                decoration: BoxDecoration(
-                                  color: Colors.white.withValues(alpha: 0.14),
-                                  borderRadius: BorderRadius.circular(12),
-                                  border: Border.all(
-                                    color: Colors.white.withValues(alpha: 0.35),
-                                  ),
-                                ),
-                                child: const Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Icon(Icons.storefront_rounded, color: Colors.white, size: 20),
-                                    SizedBox(width: 8),
-                                    Text(
-                                      'Launching Soon',
-                                      style: TextStyle(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.w600,
-                                        fontSize: 14,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
                             ],
                           ),
+                        ),
+                        const SizedBox(height: 22),
+                        LayoutBuilder(
+                          builder: (context, constraints) {
+                            if (constraints.maxWidth >= 860) {
+                              return Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: storeItems
+                                    .map(
+                                      (item) => Expanded(
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(horizontal: 8),
+                                          child: _buildStoreCard(context, item),
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
+                              );
+                            }
+                            return Column(
+                              children: storeItems
+                                  .map(
+                                    (item) => Padding(
+                                      padding: const EdgeInsets.only(bottom: 16),
+                                      child: _buildStoreCard(context, item),
+                                    ),
+                                  )
+                                  .toList(),
+                            );
+                          },
                         ),
                         const SizedBox(height: 40),
                         Container(
@@ -997,7 +1049,7 @@ While traditional academic routes often prioritize theory over execution, studen
                               onPressed: () => _openFooterInfoDialog(
                                 context,
                                 'Privacy Policy',
-                                'CareerMap respects student privacy. We do not collect sensitive personal data or store assessment answers on our servers. External personality assessments are hosted on their respective official platforms.',
+                                'CareerMap respects student privacy. We do not collect sensitive personal data or store assessment answers on our servers. External personality assessments and recommended stores are hosted on their respective official platforms.',
                               ),
                               child: const Text(
                                 'Privacy Policy',
@@ -1208,6 +1260,99 @@ While traditional academic routes often prioritize theory over execution, studen
             onPressed: () => _launchExternalUrl(context, test.url),
             icon: const Icon(Icons.open_in_new_rounded, size: 16),
             label: const Text('Start Assessment'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildStoreCard(BuildContext context, StoreItem item) {
+    return Container(
+      padding: const EdgeInsets.all(22),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.08),
+            blurRadius: 14,
+            offset: const Offset(0, 6),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFF0F2942).withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(item.icon, color: const Color(0xFF0F2942), size: 22),
+              ),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                  item.badge,
+                  style: const TextStyle(
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
+                    color: Color(0xFF1E6B7B),
+                    letterSpacing: 0.8,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          Text(
+            item.title,
+            style: const TextStyle(
+              fontSize: 17.5,
+              fontWeight: FontWeight.bold,
+              color: Color(0xFF0F2942),
+            ),
+          ),
+          const SizedBox(height: 8),
+          Text(
+            item.subtitle,
+            style: const TextStyle(
+              fontSize: 14,
+              height: 1.5,
+              color: Color(0xFF475569),
+            ),
+          ),
+          const SizedBox(height: 10),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Icon(Icons.local_shipping_outlined, size: 15, color: Color(0xFF1E6B7B)),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  item.shippingNote,
+                  style: const TextStyle(
+                    fontSize: 12.5,
+                    fontWeight: FontWeight.w600,
+                    color: Color(0xFF1E6B7B),
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              backgroundColor: const Color(0xFF0F2942),
+              foregroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+            ),
+            onPressed: () => _launchExternalUrl(context, item.url),
+            icon: const Icon(Icons.open_in_new_rounded, size: 16),
+            label: Text(item.actionLabel),
           ),
         ],
       ),

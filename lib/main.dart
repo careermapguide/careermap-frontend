@@ -112,15 +112,15 @@ There is a well-known adage in the worlds of business and personal development, 
 The Origin and Interpretation of This Concept in the Business World
 
 This idea is based on an analysis of differences in skills and mindsets that students develop during their education—factors that help shape their subsequent career paths:
-• 'A' Students: They often excel at adhering to rules, following instructions precisely, and working independently to achieve high standards. This often prepares them well for specialized or technical roles—such as medicine, engineering, and accounting—where precision matters and risk tolerance may be lower.
-• 'B' Students: They tend to balance academics with social engagement and often possess strong communication, coordination, and teamwork skills, which can qualify them for managerial and supervisory roles.
-• 'C' Students: They do not always conform to traditional molds; some think outside the box, tolerate setbacks, take calculated risks, and delegate tasks—traits often associated with entrepreneurship and building ventures.
+- 'A' Students: They often excel at adhering to rules, following instructions precisely, and working independently to achieve high standards. This often prepares them well for specialized or technical roles—such as medicine, engineering, and accounting—where precision matters and risk tolerance may be lower.
+- 'B' Students: They tend to balance academics with social engagement and often possess strong communication, coordination, and teamwork skills, which can qualify them for managerial and supervisory roles.
+- 'C' Students: They do not always conform to traditional molds; some think outside the box, tolerate setbacks, take calculated risks, and delegate tasks—traits often associated with entrepreneurship and building ventures.
 
 What Do Research and Real-World Statistics Say?
 
 Studies on career and financial success present a more balanced picture, refuting the idea that academic excellence prevents leadership:
-• Academic achievement does not preclude leadership: Statistical data on self-made millionaires shows that 41% were "very good" students, 29% were "satisfactory" (average) students, and 21% were "excellent" students—suggesting that leadership and financial success are accessible across different academic profiles rather than belonging exclusively to lower grades.
-• Emotional intelligence and soft skills: Research in organizational psychology—such as studies by Daniel Goleman—indicates that reaching managerial and leadership roles depends heavily on emotional intelligence, negotiation skills, and relationship-building alongside academic performance.
+- Academic achievement does not preclude leadership: Statistical data on self-made millionaires shows that 41% were "very good" students, 29% were "satisfactory" (average) students, and 21% were "excellent" students—suggesting that leadership and financial success are accessible across different academic profiles rather than belonging exclusively to lower grades.
+- Emotional intelligence and soft skills: Research in organizational psychology—such as studies by Daniel Goleman—indicates that reaching managerial and leadership roles depends heavily on emotional intelligence, negotiation skills, and relationship-building alongside academic performance.
 
 In short, university grades largely reflect mastery of coursework and adherence to a curriculum, whereas management and leadership rely on communication, risk management, and working effectively with others.
 ''',
@@ -138,22 +138,22 @@ What Does a Student Gain During Their Studies?
 During their studies, students build a blend of practical skills and mindsets—such as lifelong learning, critical thinking, adaptability, and communication—that shape how they solve problems, collaborate with others, and grow in their careers.
 
 Key Mindsets
-• Lifelong learning and curiosity: Treating school or university as a launchpad rather than a finish line, staying curious, and learning how to pick up new tools independently.
-• Growth and entrepreneurial mindset: Viewing challenges as opportunities to improve rather than threats to confidence, and taking initiative instead of waiting for what to do.
-• Adaptability and resilience: Adjusting smoothly when plans, teams, or industries shift, and bouncing back effectively from setbacks.
-• Accountability and ethical judgment: Owning mistakes, honoring commitments, and making fair, responsible decisions.
+- Lifelong learning and curiosity: Treating school or university as a launchpad rather than a finish line, staying curious, and learning how to pick up new tools independently.
+- Growth and entrepreneurial mindset: Viewing challenges as opportunities to improve rather than threats to confidence, and taking initiative instead of waiting for what to do.
+- Adaptability and resilience: Adjusting smoothly when plans, teams, or industries shift, and bouncing back effectively from setbacks.
+- Accountability and ethical judgment: Owning mistakes, honoring commitments, and making fair, responsible decisions.
 
 Core Skills
-• Critical thinking and problem-solving: Breaking down complex problems, evaluating information objectively, and making sound decisions.
-• Communication and teamwork: Writing and speaking clearly, listening actively, and collaborating across diverse personalities and backgrounds.
-• Time management and organization: Balancing deadlines, prioritizing tasks, and keeping projects moving without burnout.
-• Digital and data literacy: Using modern software, AI tools, and basic data analysis to work smarter and stay current.
-• Emotional intelligence and relationship building: Reading team dynamics, handling feedback constructively, and building genuine connections with peers and mentors.
+- Critical thinking and problem-solving: Breaking down complex problems, evaluating information objectively, and making sound decisions.
+- Communication and teamwork: Writing and speaking clearly, listening actively, and collaborating across diverse personalities and backgrounds.
+- Time management and organization: Balancing deadlines, prioritizing tasks, and keeping projects moving without burnout.
+- Digital and data literacy: Using modern software, AI tools, and basic data analysis to work smarter and stay current.
+- Emotional intelligence and relationship building: Reading team dynamics, handling feedback constructively, and building genuine connections with peers and mentors.
 
 How They Shape Your Career
-• Faster adaptation in new roles: Knowing how to learn on the go helps you get up to speed quickly when starting a job or switching fields.
-• Stronger trust and leadership: Reliability, clear communication, and calm problem-solving make leaders and teams more confident entrusting you with larger responsibilities.
-• Long-term career durability: Technical tools can become outdated over time, while strong habits, adaptability, and sound judgment keep you relevant as workplaces evolve.
+- Faster adaptation in new roles: Knowing how to learn on the go helps you get up to speed quickly when starting a job or switching fields.
+- Stronger trust and leadership: Reliability, clear communication, and calm problem-solving make leaders and teams more confident entrusting you with larger responsibilities.
+- Long-term career durability: Technical tools can become outdated over time, while strong habits, adaptability, and sound judgment keep you relevant as workplaces evolve.
 ''',
     ),
     ContentItem(
@@ -169,18 +169,18 @@ University Majors
 At the undergraduate level, specializations are often referred to as academic majors or concentrations and commonly include four primary degree tracks:
 
 1. Bachelor of Science (B.Sc. / B.S.)
-• Focus: STEM, technical, and quantitative subjects featuring structured coursework, laboratory work, and research.
-• Common Majors: Computer science, engineering, biology, nursing, mathematics, and data science.
-• Typical Length: Usually 3 to 4 years, depending on the country and institution.
+- Focus: STEM, technical, and quantitative subjects featuring structured coursework, laboratory work, and research.
+- Common Majors: Computer science, engineering, biology, nursing, mathematics, and data science.
+- Typical Length: Usually 3 to 4 years, depending on the country and institution.
 
 2. Bachelor of Arts (B.A.)
-• Focus: Humanities, social sciences, and creative disciplines offering broader elective flexibility, communication, and critical analysis.
-• Common Majors: Psychology, economics, history, English, political science, and communications.
-• Typical Length: Usually 3 to 4 years, depending on the country and institution.
+- Focus: Humanities, social sciences, and creative disciplines offering broader elective flexibility, communication, and critical analysis.
+- Common Majors: Psychology, economics, history, English, political science, and communications.
+- Typical Length: Usually 3 to 4 years, depending on the country and institution.
 
 3. Bachelor of Business Administration (B.B.A.)
-• Focus: Practical and applied aspects of the corporate and economic world, commonly offered by colleges of business and administrative sciences (such as the College of Administrative Sciences at Kuwait University, or private universities like AUM and GUST).
-• Common Majors:
+- Focus: Practical and applied aspects of the corporate and economic world, commonly offered by colleges of business and administrative sciences (such as the College of Administrative Sciences at Kuwait University, or private universities like AUM and GUST).
+- Common Majors:
   - Accounting: Financial auditing, taxation, and budgeting.
   - Finance and Investment: Investment portfolio management, banking, and financial markets.
   - Marketing: Consumer behavior, advertising, and digital marketing.
@@ -188,8 +188,8 @@ At the undergraduate level, specializations are often referred to as academic ma
   - Management Information Systems (MIS): Bridging technology and data management within organizations.
 
 4. Bachelor of Fine Arts (B.F.A.)
-• Focus: Creative and technical skills—relying heavily on studio work and hands-on application rather than the theoretical focus found in B.A. programs—typically offered by colleges of architecture, arts, and design.
-• Common Majors:
+- Focus: Creative and technical skills—relying heavily on studio work and hands-on application rather than the theoretical focus found in B.A. programs—typically offered by colleges of architecture, arts, and design.
+- Common Majors:
   - Graphic Design & Visual Communication: Designing visual identities, print media, and digital interfaces.
   - Interior Design: Planning interior spaces, decor, and lighting.
   - Fine Arts: Drawing, sculpture, and ceramics.
@@ -198,19 +198,19 @@ At the undergraduate level, specializations are often referred to as academic ma
 
 Quick Comparison of Undergraduate Degrees
 
-• B.Sc. (Bachelor of Science)
+- B.Sc. (Bachelor of Science)
   - Primary Focus: Scientific research, laboratory work, and mathematics.
   - Key Examples: Computer science, engineering, biology, and physics.
 
-• B.A. (Bachelor of Arts / Humanities)
+- B.A. (Bachelor of Arts / Humanities)
   - Primary Focus: Humanities, languages, and social sciences.
   - Key Examples: English literature, history, psychology, and media studies.
 
-• B.B.A. (Bachelor of Business Administration)
+- B.B.A. (Bachelor of Business Administration)
   - Primary Focus: Market applications, finance, and corporate management.
   - Key Examples: Accounting, finance, and marketing.
 
-• B.F.A. (Bachelor of Fine Arts)
+- B.F.A. (Bachelor of Fine Arts)
   - Primary Focus: Intensive artistic practice and studio work.
   - Key Examples: Graphic design, interior design, and painting.
 ''',
@@ -234,26 +234,26 @@ Here is a practical, four-step plan to help any student identify the path best s
 
 1. Self-Discovery and Ability Assessment (Internal Evaluation)
 Before exploring specific fields of study, a student must understand their own personality and innate strengths:
-• Identify your strengths: Ask yourself which subjects or activities you grasp quickly and execute proficiently without excessive effort—whether working with numbers and analysis, writing and communication, design and visual creativity, or solving technical problems.
-• Take vocational aptitude tests: Use reliable assessments—such as the Holland Codes (RIASEC) or the Myers-Briggs Type Indicator (MBTI)—to gain a clearer picture of the work environments that align with your nature (office-based, field-based, creative, or social).
-• Pay attention to what drains your energy: Recognizing what you dislike or what quickly bores you is just as important as identifying what you enjoy; it helps you rule out unsuitable paths early on.
+- Identify your strengths: Ask yourself which subjects or activities you grasp quickly and execute proficiently without excessive effort—whether working with numbers and analysis, writing and communication, design and visual creativity, or solving technical problems.
+- Take vocational aptitude tests: Use reliable assessments—such as the Holland Codes (RIASEC) or the Myers-Briggs Type Indicator (MBTI)—to gain a clearer picture of the work environments that align with your nature (office-based, field-based, creative, or social).
+- Pay attention to what drains your energy: Recognizing what you dislike or what quickly bores you is just as important as identifying what you enjoy; it helps you rule out unsuitable paths early on.
 
 2. Exploring Reality and the Job Market (External Evaluation)
 Once you have narrowed down the fields that align with your abilities, connect them to the practical realities of the professional world:
-• Research the future outlook for the field: Familiarize yourself with in-demand skills for the coming years—such as technology, artificial intelligence, healthcare, management, and the green economy—while being cautious of sectors where opportunities are declining.
-• Research the actual job description: Do not be swayed merely by an appealing-sounding major; examine the daily tasks and responsibilities that a graduate in that field actually performs.
+- Research the future outlook for the field: Familiarize yourself with in-demand skills for the coming years—such as technology, artificial intelligence, healthcare, management, and the green economy—while being cautious of sectors where opportunities are declining.
+- Research the actual job description: Do not be swayed merely by an appealing-sounding major; examine the daily tasks and responsibilities that a graduate in that field actually performs.
 
 3. Gain Practical Experience Before Making a Final Decision
 Theoretical knowledge alone is not enough to determine whether a path is the right fit for you:
-• Volunteer and seek summer internships: Try volunteering or completing a short field internship in a sector that interests you to get a firsthand look at the profession in action.
-• Consult with experienced individuals (informational interviews): Reach out to upper-year students or professionals working in your target field, and ask about both the rewards and the toughest daily challenges they encounter.
-• Take short introductory courses: Explore introductory lectures covering the fundamentals of the field; enjoying the learning process and grasping core concepts is a strong positive indicator.
+- Volunteer and seek summer internships: Try volunteering or completing a short field internship in a sector that interests you to get a firsthand look at the profession in action.
+- Consult with experienced individuals (informational interviews): Reach out to upper-year students or professionals working in your target field, and ask about both the rewards and the toughest daily challenges they encounter.
+- Take short introductory courses: Explore introductory lectures covering the fundamentals of the field; enjoying the learning process and grasping core concepts is a strong positive indicator.
 
 4. Avoid Common Pitfalls When Making Your Choice
 Ensure that your decision is not driven by any of the following:
-• Following your friends: Everyone has different strengths and circumstances; what suits a friend may not be the right fit for you.
-• Solely trying to fulfill your parents' wishes: Listen respectfully to your parents' advice and draw upon their experience, then engage in a calm discussion about your true capabilities to reach common ground that satisfies you and reassures them.
-• Being dazzled solely by job titles or potential earnings: Lasting success and prosperity stem from mastery and excellence in a field where you genuinely excel—not merely from a prestigious title.
+- Following your friends: Everyone has different strengths and circumstances; what suits a friend may not be the right fit for you.
+- Solely trying to fulfill your parents' wishes: Listen respectfully to your parents' advice and draw upon their experience, then engage in a calm discussion about your true capabilities to reach common ground that satisfies you and reassures them.
+- Being dazzled solely by job titles or potential earnings: Lasting success and prosperity stem from mastery and excellence in a field where you genuinely excel—not merely from a prestigious title.
 
 Summary for Making the Right Decision
 Create a shortlist of your top three options that satisfy all three criteria:
@@ -278,24 +278,24 @@ In the modern era, success is no longer defined solely by memorizing curricula o
 
 First: The Importance of Skill Development for Students
 Life and leadership skills give students a clear competitive edge and prepare them for the future. Their importance is reflected in:
-• Boosting Self-Confidence: Students with a diverse skill set face challenges with confidence and resilience, without letting fear of failure hold them back.
-• Job Market Readiness: Modern organizations value initiative, practical competence, and problem-solving abilities alongside academic credentials.
-• Adaptability: Rapid technological and professional shifts require high flexibility and a continuous capacity for self-directed learning.
+- Boosting Self-Confidence: Students with a diverse skill set face challenges with confidence and resilience, without letting fear of failure hold them back.
+- Job Market Readiness: Modern organizations value initiative, practical competence, and problem-solving abilities alongside academic credentials.
+- Adaptability: Rapid technological and professional shifts require high flexibility and a continuous capacity for self-directed learning.
 
 Second: Key Skills Students Need for a Successful Future
-• Communication Skills
+- Communication Skills
   - Practical Examples: Public speaking, active listening, and persuasion.
   - Impact on the Student's Future: Building strong professional relationships and excelling in interviews and team settings.
 
-• Leadership Skills
+- Leadership Skills
   - Practical Examples: Teamwork, time management, and taking responsibility.
   - Impact on the Student's Future: Qualifying for supervisory roles and managing projects effectively.
 
-• Cognitive Skills
+- Cognitive Skills
   - Practical Examples: Critical thinking, creativity, and problem-solving.
   - Impact on the Student's Future: Making sound decisions and fostering innovation in the workplace.
 
-• Technical Skills
+- Technical Skills
   - Practical Examples: Working with artificial intelligence, digital research, and foundational programming.
   - Impact on the Student's Future: Keeping pace with modern workplace demands and boosting productivity.
 
@@ -311,7 +311,7 @@ Conclusion
 The finest investment that secures a bright future for any student is an investment in oneself. While academic degrees may open the door to an initial interview, it is character, adaptability, and a diverse skill set that sustain long-term excellence and leadership.
 
 Reference Note
-• The Future of Jobs Report (World Economic Forum) highlights critical thinking, complex problem-solving, resilience, leadership, and working effectively with artificial intelligence among the core competencies shaping the global labor market.
+- The Future of Jobs Report (World Economic Forum) highlights critical thinking, complex problem-solving, resilience, leadership, and working effectively with artificial intelligence among the core competencies shaping the global labor market.
 ''',
     ),
     ContentItem(
@@ -327,68 +327,68 @@ Technical Education & Applied Career Pathways
 Technical education—often part of Technical and Vocational Education and Training (TVET) or Career and Technical Education (CTE)—focuses on practical, hands-on skills and applied knowledge that prepare students for specific trades, technical roles, and engineering professions.
 
 What It Covers
-• Hands-on learning: Labs, workshops, simulations, and real-world projects alongside core theory.
-• Common fields: Information technology and cybersecurity, engineering and manufacturing, healthcare, skilled trades (such as electrical, welding, or automotive), and applied business.
-• Where it happens: Secondary/high school tracks, trade and vocational schools, polytechnics, community and technical colleges, and university applied programs.
+- Hands-on learning: Labs, workshops, simulations, and real-world projects alongside core theory.
+- Common fields: Information technology and cybersecurity, engineering and manufacturing, healthcare, skilled trades (such as electrical, welding, or automotive), and applied business.
+- Where it happens: Secondary/high school tracks, trade and vocational schools, polytechnics, community and technical colleges, and university applied programs.
 
 Why Students Choose It
-• Direct career readiness: Builds job-specific skills and practical experience suited to immediate entry-level work or apprenticeships.
-• Flexible pathways: Many programs offer diplomas, certificates, or integrated pathways into bachelor's degrees.
-• In-demand skills: Aligns closely with technical and operational roles needed across modern industries.
+- Direct career readiness: Builds job-specific skills and practical experience suited to immediate entry-level work or apprenticeships.
+- Flexible pathways: Many programs offer diplomas, certificates, or integrated pathways into bachelor's degrees.
+- In-demand skills: Aligns closely with technical and operational roles needed across modern industries.
 
 While traditional academic routes often prioritize theory over execution, students who excel at building, optimizing, and solving tangible problems can gain tremendous global market value through cooperative engineering programs, elite polytechnic degrees, and dual-study models that combine rigorous applied training with direct industry experience.
 
 1. Core Educational Pathways
-• Cooperative (Co-op) Education
+- Cooperative (Co-op) Education
   - Structure: Alternates full-time academic semesters with full-time paid industry placements (12–20 months total).
   - Best For: Engineering, Computer Science, and Applied Sciences.
   - Global Prestige & ROI: Graduates enter the job market with nearly two years of experience at leading global firms.
 
-• Dual Studies (Duales Studium)
+- Dual Studies (Duales Studium)
   - Structure: Combines university lectures with structured vocational training inside a sponsoring corporation.
   - Best For: Mechatronics, Industrial Engineering, and Manufacturing.
   - Global Prestige & ROI: Often includes tuition sponsorship, a paid stipend from day one, and strong management-track placement.
 
-• Applied Polytechnic Degrees
+- Applied Polytechnic Degrees
   - Structure: Focuses heavily on laboratory work, prototyping, and industry-sponsored capstone projects.
   - Best For: Robotics, Energy Systems, and Advanced Manufacturing.
   - Global Prestige & ROI: High employability with rapid progression into technical leadership roles.
 
-• Accelerated Technical Fellowships
+- Accelerated Technical Fellowships
   - Structure: Intensive, project-based programs bypassing traditional lecture formats in favor of real-world sprints.
   - Best For: Software Engineering, AI Systems, and Hardware Startups.
   - Global Prestige & ROI: Direct access to innovation ecosystems and high-growth global tech hubs.
 
 2. Premier Global & Regional Institutions
-• North America (Co-op & Applied Engineering)
+- North America (Co-op & Applied Engineering)
   - University of Waterloo (Canada): Runs the world's largest co-op program, feeding directly into Silicon Valley, global fintech, and hardware leaders.
   - Georgia Institute of Technology (USA): Renowned for hands-on makerspaces, an extensive co-op network, and top-tier industrial and mechanical engineering programs.
   - Purdue University (USA): Deep ties to global aerospace, defense, and advanced manufacturing, emphasizing practical lab execution.
 
-• Europe (Polytechnics & Dual-Study Powerhouses)
+- Europe (Polytechnics & Dual-Study Powerhouses)
   - ETH Zurich (Switzerland): Bridges world-leading technical rigor with industry spin-offs and precision engineering laboratories.
   - TU Delft (Netherlands): Emphasizes design-based engineering, civil infrastructure, aerospace, and renewable energy systems through practical team challenges.
   - TU Munich & Baden-Württemberg Cooperative State University (Germany): Offers direct integration with German industrial leaders (such as Siemens, Bosch, and BMW) through applied engineering and dual-study tracks.
 
-• Asia-Pacific (Innovation & Industrial Execution)
+- Asia-Pacific (Innovation & Industrial Execution)
   - Nanyang Technological University (Singapore): Features deep industry partnerships in smart manufacturing, clean energy, and applied robotics.
   - KAIST (South Korea): Focuses on rapid prototyping, semiconductor hardware, and applied technology commercialization.
 
-• Kuwait & Regional Applied Pathways
+- Kuwait & Regional Applied Pathways
   - Australian University (AU) in Kuwait: Offers an internationally validated applied engineering curriculum bridging technical diplomas with bachelor's degrees.
   - Kuwait College of Science and Technology (KCST): Focuses on practical technology, electronics, and cybersecurity with modern laboratory infrastructure.
   - Scholarship Pathways (MOHE / KPC): Utilizing Kuwait's Ministry of Higher Education or Kuwait Petroleum Corporation scholarships to attend top-tier global polytechnics (such as Purdue, Georgia Tech, or UK Russell Group engineering schools) offers funded entry into global technical leadership.
 
 3. Step-by-Step Career Roadmap
-• Phase 1: Foundation & Portfolio (High School / Early Undergrad)
+- Phase 1: Foundation & Portfolio (High School / Early Undergrad)
   - Build Tangible Proof: Replace passive extracurriculars with physical or digital builds (robotics competitions, open-source contributions, CAD designs, or functional hardware).
   - Target Industry Certifications: Acquire early credentials in cloud architecture, industrial automation, or data systems to stand out for early internships.
 
-• Phase 2: Execution & Industry Integration (University Years)
+- Phase 2: Execution & Industry Integration (University Years)
   - Prioritize Co-op Semesters: Choose institutions that allow you to pause classes for 4-to-8-month full-time engineering placements.
   - Compete Globally: Join international engineering teams (such as Formula Student, Solar Car Challenge, or RoboCup), which act as direct recruiting pipelines for multinational firms.
 
-• Phase 3: Specialization & Global Mobility (Early Career)
+- Phase 3: Specialization & Global Mobility (Early Career)
   - Enter Rotational Leadership Programs: Target Technical Rotational Programs at multinational corporations (such as Siemens, SLB, GE, or Schneider Electric) that rotate high-potential technical graduates across different countries every 6–12 months.
   - Bridge Tech and Business: After 3–5 years of hands-on technical execution, add a specialized Master of Engineering Management (MEM) or executive certification to transition into Chief Technology Officer (CTO) or VP of Engineering tracks.
 ''',
@@ -1287,6 +1287,17 @@ While traditional academic routes often prioritize theory over execution, studen
                               ),
                               child: const Text(
                                 'Privacy Policy',
+                                style: TextStyle(color: Colors.white, fontSize: 14),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () => _openFooterInfoDialog(
+                                context,
+                                'Terms of Use',
+                                'CareerMap provides educational articles, academic pathway guides, and links to third-party assessments and external study stores for informational purposes only. External links direct you to official third-party platforms operating under their own terms and privacy policies. Some store links may be affiliate recommendations at no extra cost to you.',
+                              ),
+                              child: const Text(
+                                'Terms of Use',
                                 style: TextStyle(color: Colors.white, fontSize: 14),
                               ),
                             ),

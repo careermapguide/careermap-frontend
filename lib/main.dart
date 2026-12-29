@@ -1309,7 +1309,7 @@ While traditional academic routes often prioritize theory over execution, studen
                         child: const Text(
                           'Affiliate Disclosure',
                           style: TextStyle(color: Colors.white, fontSize: 14),
-                        ),  ),
+                         ),
                           ],
                         ),
                         const SizedBox(height: 12),

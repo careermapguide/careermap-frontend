@@ -1301,6 +1301,17 @@ While traditional academic routes often prioritize theory over execution, studen
                                 style: TextStyle(color: Colors.white, fontSize: 14),
                               ),
                             ),
+                            TextButton(
+                              onPressed: () => _openFooterInfoDialog(
+                                context,
+                                'Affiliate Disclosure & Disclaimer',
+                                'CareerMap provides career assessments, aptitude tests, and educational guides for general informational and self-discovery purposes only, and does not guarantee employment or academic admission outcomes. Some links to external stores, books, or educational platforms may be affiliate links, meaning CareerMap may earn a commission at no extra cost to you if you make a purchase or sign up.',
+                              ),
+                              child: const Text(
+                                'Affiliate Disclosure',
+                                style: TextStyle(color: Colors.white, fontSize: 14),
+                              ),
+                            ),
                           ],
                         ),
                         const SizedBox(height: 12),

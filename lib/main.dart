@@ -456,7 +456,7 @@ While traditional academic routes often prioritize theory over execution, studen
       subtitle:
           'UK-registered brand specializing in student productivity planners, habit trackers, and project organization tools.',
       shippingNote: 'Check regional shipping availability on the official store.',
-      url: 'https://cleverfoxplanner.com',
+      url:  AffiliateLinks.cleverFox,
       icon: Icons.track_changes_rounded,
     ),
   ];

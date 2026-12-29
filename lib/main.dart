@@ -1,5 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
+class AffiliateLinks {
+  // 1. Levanta (بانتظار موافقة الحساب وتوليد رابط التتبع)
+  static const String cleverFox = 'https://cleverfoxplanner.com';
+
+  // 2. Rakuten Advertising (بانتظار قبول الطلبات واستخراج روابط Deep Link)
+  static const String pearsonInformIT = 'https://www.informit.com';
+  static const String alibris = 'https://www.alibris.com';
+  static const String cottonOn = 'https://cottonon.com/US/';
+}
 
 void main() {
   runApp(const CareerMapApp());

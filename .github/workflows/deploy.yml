@@ -33,6 +33,10 @@ jobs:
       - name: Build web app
         run: flutter build web --release --base-href "/" --dart-define=API_BASE_URL=https://careermap-backend-n4gg.onrender.com
 
+     
+
+      - name: Copy static PDF to build output
+        run: cp web/CareerMap_Study_Worksheet_4_Steps.pdf build/web/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -593,6 +593,15 @@ While traditional academic routes often prioritize theory over execution, studen
                                   color: Color(0xFF334155),
                                 ),
                               ),
+                              const SizedBox(height: 8),
+const Text(
+  'Affiliate Disclosure: Some links to external stores or tools may generate a commission for CareerMap at no additional cost to you.',
+  style: TextStyle(
+    fontSize: 12.5,
+    fontWeight: FontWeight.w600,
+    color: Color(0xFF0F2942),
+  ),
+),
                             ],
                           ),
                         ),
@@ -1351,6 +1360,19 @@ While traditional academic routes often prioritize theory over execution, studen
                             ),
                           ),
                         ),
+ const SizedBox(height: 6),
+TextButton.icon(
+  onPressed: () => _launchExternalUrl(context, 'https://www.instagram.com/careermapguide/'),
+  icon: const Icon(Icons.camera_alt_outlined, color: Color(0xFFFDE68A), size: 17),
+  label: const Text(
+    'Instagram: @careermapguide',
+    style: TextStyle(
+      color: Color(0xFFFDE68A),
+      fontSize: 14,
+      fontWeight: FontWeight.w600,
+    ),
+  ),
+),
                         const SizedBox(height: 10),
                         const Text(
                           'Licensed Commercial Activity: CareerMap',
@@ -1362,7 +1384,7 @@ While traditional academic routes often prioritize theory over execution, studen
                         ),
                         const SizedBox(height: 6),
                         const Text(
-                          '© 2026 CareerMap. All rights reserved.',
+                         '© 2026–2027 CareerMap. All rights reserved.',
                           style: TextStyle(color: Colors.white60, fontSize: 13),
                         ),
                       ],

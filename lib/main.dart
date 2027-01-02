@@ -414,7 +414,7 @@ While traditional academic routes often prioritize theory over execution, studen
       icon: Icons.compass_calibration_rounded,
     ),
     AssessmentItem(
-      badge: 'PERSONALITY TYPE (MBTI)',
+      badge: 'PERSONALITY FRAMEWORK',
       title: '16Personalities Assessment',
       subtitle:
           'Discover your communication style, learning preferences, and ideal team environment in under 12 minutes.',
@@ -1038,10 +1038,10 @@ const Text(
                                 .toList(),
                           ),
                         const SizedBox(height: 36),
-                        _buildSectionHeading(
-                          title: 'Personality & Career Assessments',
-                          subtitle:
-                              'Take scientifically backed assessments to understand your interests, work style, and natural strengths.',
+ _buildSectionHeading(
+            title: 'Personality & Career Assessments',
+            subtitle:
+                'Take scientifically backed assessments to understand your interests, work style, and natural strengths. Direct links to official external assessment platforms.',
                         ),
                         const SizedBox(height: 20),
                         LayoutBuilder(
